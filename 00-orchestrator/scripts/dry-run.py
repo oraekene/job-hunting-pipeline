@@ -403,7 +403,11 @@ def static_checks(root: Path):
     # raw=final there is the 2026-08-13 inflation bug (77=77, 68=68, 75=75).
     # The applications DB's role_title is the source of truth for the JD's
     # title; the artifact path's app_N maps to the row id.
-    SENIORITY_RE = re.compile(r"\b(?:Senior|Lead|Manager|Principal|Staff)\b", re.IGNORECASE)
+    # "Manager" inside "Product Manager" is NOT a seniority qualifier — the
+    # app_11/13/16 precedent in job-hunting-build-artifacts is explicit.
+    # Only Senior/Lead/Principal/Staff demand the 25% penalty. Including
+    # "Manager" here made every plain PM posting look under-penalized.
+    SENIORITY_RE = re.compile(r"\b(?:Senior|Lead|Principal|Staff)\b", re.IGNORECASE)
     penalty_issues = []
     try:
         import sqlite3 as _sqlite3
@@ -421,7 +425,12 @@ def static_checks(root: Path):
             continue
         ana = data.get("analysis", {})
         raw = ana.get("raw_match_score_percentage")
-        final = ana.get("match_score_percentage")
+        # Per keyword-json-schema, match_score_percentage IS the raw; the
+        # penalized value lives in penalized_score_percentage. Reading the
+        # raw as the "final" made this check fire on every correctly-
+        # encoded package that carried a penalty (it compared 69 to 52 and
+        # called 69 wrong), so a green run was impossible to earn.
+        final = ana.get("penalized_score_percentage") or ana.get("match_score_percentage")
         applied = ana.get("seniority_penalty_applied")
         # Legacy files (pre-raw schema) are not flagged — the check guards
         # the new schema's contract, it doesn't demand a mass re-score.

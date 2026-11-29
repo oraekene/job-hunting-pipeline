@@ -79,9 +79,11 @@ REQUIRED_SHARED = [
 # covers every migration on disk.
 #
 # The previous range(2, 15) stopped four short of README step 4.
+# range(2, 24) covers _22 AND _23 — _23 (the rejected_by_gate rename)
+# landed without this range moving, and dry-run.py caught it.
 SCHEMA_FILES = ["shared/applications_db_schema_addendum.sql"] + [
     f"shared/applications_db_schema_addendum_{i}.sql"
-    for i in range(2, 23)
+    for i in range(2, 24)
     if i != 3
 ]
 
