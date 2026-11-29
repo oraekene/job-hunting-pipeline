@@ -85,8 +85,8 @@ curl -sSL https://raw.githubusercontent.com/pimalaya/himalaya/master/install.sh 
 ```toml
 [accounts.gmail]
 default = true
-email = "kene@gmail.com"
-display-name = "Kenechukwu"
+email = "you@gmail.com"
+display-name = "Your Name"
 
 [accounts.gmail.folder.aliases]
 inbox = "INBOX"
@@ -96,13 +96,13 @@ processed = "JobHunt/Processed"
 [accounts.gmail.imap]
 host = "imap.gmail.com"
 port = 993
-login = "kene@gmail.com"
+login = "you@gmail.com"
 passwd.cmd = "pass show gmail-app-password"   # or any secure secret store
 
 [accounts.gmail.smtp]
 host = "smtp.gmail.com"
 port = 587
-login = "kene@gmail.com"
+login = "you@gmail.com"
 passwd.cmd = "pass show gmail-app-password"
 ```
 
