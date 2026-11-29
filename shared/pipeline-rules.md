@@ -33,19 +33,31 @@ else in the pipeline.
 
 Every skill in this pipeline may search, parse, score, draft, rewrite,
 fill in a web form, and stage output. **None of them may press submit,
-send an email, or send a message to a recruiter.** The only skill allowed
-to move an application from "staged" to "sent" is `10-approval-and-submit`,
-and it may only do so after receiving an explicit approval reply from
-Kenechukwu's paired Telegram account for that specific application.
+send an email, or send a message to a recruiter.** The only step that
+moves an application from "staged" to "sent" is the one a named human has
+explicitly approved for that specific application.
 
-This is enforced two ways, not one:
+The authority is the record, not the channel. Whatever carried the
+request — Telegram, a CLI prompt, a chat bridge, a file — the decision
+lands in `shared/applications.db` via
+`00-orchestrator/scripts/approval.py --record`, with the deciding human's
+name attached. An approval with no named human is not an approval.
+`10-approval-and-submit` submits only for rows carrying one, and the
+enforcement check is channel-independent:
+
+    python security/hooks/verify-submit-approval.py --check <id>
+
+It exits 0 only when that exact application has an explicit human approval
+and has not already been sent, and it fails closed on every other outcome.
+
+This is enforced three ways, not one:
 - **Procedurally**: every other skill's output ends in a "STAGED — awaiting
   approval" state, never a "SENT" state.
-- **Technically**: the browser/form-fill tool calls used to prepare an
-  application run, but the final submit action is wrapped in Hermes's
-  dangerous-command approval gate (see `security/security-setup.md`) so
-  that even if a skill's logic had a bug, the platform itself stops the
-  click.
+- **By contract**: the record above is the only authority, so no agent can
+  inherit an approval from "it looked approved in the conversation".
+- **Technically**: the submit-guate hook and the `--check` subcommand both
+  read the database rather than the conversation, so even if a skill's logic
+  had a bug, the boundary itself stops the click.
 
 ## Rule 2 — No claim goes out without evidence, by default
 

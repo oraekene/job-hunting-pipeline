@@ -68,6 +68,17 @@ REQUIRED_SHARED = [
     "shared/applications_db_schema.sql",
 ]
 
+# The portable entry points PLUGIN.md documents. An agent reads that file
+# and then runs these; a missing one is a documented command that does not
+# exist, which is worse than an undocumented feature.
+REQUIRED_ENTRYPOINTS = [
+    "00-orchestrator/scripts/approval.py",
+    "00-orchestrator/scripts/generate_resume.py",
+    "00-orchestrator/scripts/pipeline_processor.py",
+    "08-application-qa/scripts/verify_app_artifacts.py",
+    "security/hooks/verify-submit-approval.py",
+]
+
 # Applied in order at install step 4. _3 is superseded by _4 and is
 # deliberately absent from a fresh install, so it is not listed.
 #
@@ -374,6 +385,43 @@ def check_shared():
         )
     else:
         record(OK, "shared-files", "Rule 0 files present.")
+
+    missing_entry = [rel for rel in REQUIRED_ENTRYPOINTS
+                     if not (SKILL_ROOT / rel).exists()]
+    if missing_entry:
+        record(
+            CRITICAL,
+            "entrypoints",
+            "Documented CLI entry points missing from disk: "
+            + ", ".join(missing_entry)
+            + ". PLUGIN.md tells an agent to run these; a command that does "
+            "not exist reads as an agent error rather than a broken install.",
+            "Reinstall the package whole.",
+        )
+    else:
+        record(OK, "entrypoints",
+               f"All {len(REQUIRED_ENTRYPOINTS)} documented entry points present.")
+
+    # candidate.yaml.example is the structure a new candidate copies. Its
+    # absence means Stage 5 has nothing to copy and no career record can
+    # exist, which is the same silent-degradation shape as the rest.
+    if not (SKILL_ROOT / "shared" / "candidate.yaml.example").exists():
+        record(
+            CRITICAL,
+            "candidate-template",
+            "shared/candidate.yaml.example is missing. Stage 5 reads "
+            "shared/candidate.yaml and that file is gitignored, so without "
+            "the example no candidate record can be created.",
+            "Reinstall the package whole.",
+        )
+    elif not (SKILL_ROOT / "shared" / "candidate.yaml").exists():
+        record(
+            WARNING,
+            "candidate-record",
+            "shared/candidate.yaml does not exist yet (only the .example). "
+            "Resume generation will refuse until it is created.",
+            "cp shared/candidate.yaml.example shared/candidate.yaml and fill it in.",
+        )
 
     # A skill directory with no SKILL.md is the signature of a partial
     # or interrupted install.
