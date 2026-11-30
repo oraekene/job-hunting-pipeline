@@ -55,6 +55,14 @@ schema_query.sql
 # normally. Untracked, but ignore it so "git add -A" never picks it up.
 /NUL
 
+# Outreach drafts and local port working notes carry the real contact
+# details and are not publishable. The .scratch/*/ negation above makes
+# directories trackable for the issue tracker, so these paths need their
+# own rule -- "git add -A" swept them in once and pushed a live email and
+# phone number to a public repository.
+14-social-discovery-outreach/insert_dm_outreach.py
+.scratch/plugin-port/
+
 # Stray generated resume at repo root (regenerable, personal)
 tailored_resume.docx
 
