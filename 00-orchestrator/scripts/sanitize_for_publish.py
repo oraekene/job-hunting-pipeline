@@ -12,10 +12,14 @@ Anyone who forks this pipeline needs the same tool, so it ships rather
 than being a one-off paste.
 
     python 00-orchestrator/scripts/sanitize_for_publish.py --dest <dir> [--dry-run]
+    python 00-orchestrator/scripts/sanitize_for_publish.py --in-place [--dry-run]
 
-It COPIES the tree first and edits the copy. The source is never touched.
-Exit 0 means the copy passed the post-check; exit 1 means identity
-markers survived and the copy must not be published.
+By default it COPIES the tree first and edits the copy. With --in-place it
+edits the tracked files where they stand, which is the right mode when the
+repository itself is the public artifact. Either way the source's
+untracked, personal files are never touched.
+Exit 0 means the result passed the post-check; exit 1 means identity
+markers survived and the result must not be published or committed.
 
 Replacements are an explicit, auditable list below. Nothing is guessed at:
 a term not listed is left alone and, if it looks personal, reported.
@@ -187,15 +191,21 @@ _ARCHIVE_TEMP = []
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--dest", required=True,
+    ap.add_argument("--dest", default=None,
                     help="destination directory; must not exist or be empty")
+    ap.add_argument("--in-place", action="store_true",
+                    help="edit the tracked files where they stand instead of "
+                         "producing a separate copy")
     ap.add_argument("--dry-run", action="store_true",
                     help="report what would change without writing anything")
     args = ap.parse_args()
 
+    if not args.in_place and not args.dest:
+        ap.error("either --dest <dir> or --in-place is required")
+
     src = Path(__file__).resolve().parents[2]
-    dest = Path(args.dest)
-    if dest.exists() and any(dest.iterdir()):
+    dest = None if args.in_place else Path(args.dest)
+    if dest is not None and dest.exists() and any(dest.iterdir()):
         print(f"ERROR: {dest} exists and is not empty.", file=sys.stderr)
         return 1
 
@@ -204,7 +214,7 @@ def main():
     print(f"Publish set: {len(files)} tracked text files "
           f"(of {len(tracked_files(src))} tracked overall)")
 
-    if not args.dry_run:
+    if dest is not None and not args.dry_run:
         dest.mkdir(parents=True, exist_ok=True)
         # Copy the tracked set only — gitignored local material is personal
         # by definition and must never reach the publish copy.
@@ -225,9 +235,12 @@ def main():
             total_hits += len(changed)
             report.append(f"  {rel}: {', '.join(sorted(set(changed)))}")
             if not args.dry_run:
-                target = dest / rel
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_text(new_text, encoding="utf-8")
+                if args.in_place:
+                    path.write_text(new_text, encoding="utf-8")
+                else:
+                    target = dest / rel
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_text(new_text, encoding="utf-8")
         leaks = identity_leaks(new_text)
         for leak in leaks:
             failed_leaks.append(f"{rel}: {leak}")
@@ -253,6 +266,8 @@ def main():
     print("\nPost-check passed: no name, city, machine path or contact detail.")
     if args.dry_run:
         print("Dry run — nothing written.")
+    elif args.in_place:
+        print("Tracked files edited in place. Review with `git diff` before committing.")
     else:
         print(f"Publishable copy at: {dest}")
     for tmp in _ARCHIVE_TEMP:
