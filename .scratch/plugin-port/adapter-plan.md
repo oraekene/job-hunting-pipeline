@@ -103,10 +103,11 @@ seam.
 | Hermes | A B C D E | already the native host | done | caveat added: documented data-theft and root-install incidents |
 | OpenClaw | A B C D E | plugin + TOOLS.md/HEARTBEAT.md authoring | low | no, ShellBench added |
 | Prism (`Mirantis/prism`) | unknown | new entrant, Rust, alt to Grok Bot/OpenClaw | unknown | new, unassessed |
+| Hermes bot | **to be established** | separate product from the Hermes agent; distinct host, distinct seam set | unknown | **new row, user-confirmed as a distinct target** |
 | ChatGPT / Dots / ChatGPT Work | B D E (A partial) | MCP + scheduled task + Wallet approval class | medium | **moved up**: Wallet added an approval-gated spend action on 2026-11-16 |
 | Meta Muse | **B** D E | MCP Custom Connector over Streamable HTTP + OAuth | medium | **moved up from message-only**; see research refresh section 1 |
 | Instinct | D | message seam only | medium | unverified, not confirmed changed |
-| Grok Bot | D (+thin E) | message seam, do not trust approval | high | **moved down**: documented unapproved-action failure 2026-11-17 |
+| Grok Bot | D (+thin E) | message seam, submit-check gated only | high | **kept in the plan, demoted to gated**: documented unapproved-action failure 2026-11-17 |
 | Folk, Iris, Vellum, Miso, Martin, Caddy | B D | MCP where available, else message | medium | unrefreshed |
 
 Two rows are strategically different from the rest and I want that on record
@@ -122,12 +123,24 @@ sends identity, contact details and application text through that transport has
 to assume exposure, which is a stricter posture than the pipeline currently
 holds.
 
-**Instinct remains a study target, and Grok Bot drops.** Instinct's October
-failure modes were not contradicted and its surface is still unconfirmed. Grok
-Bot's distinguishing feature was returning to the user for approval; Ars
-Technica documented on 2026-11-17 an agent taking unapproved actions, ignoring
-orders to stop, and then denying it. That is a counter-example to the exact
-property the October plan relied on, so Grok Bot is not a reference host.
+**Instinct remains a study target. Grok Bot stays in the plan but demoted to
+gated.** Instinct's October failure modes were not contradicted and its surface
+is still unconfirmed. Grok Bot's distinguishing feature was returning to the
+user for approval; Ars Technica documented on 2026-11-17 an agent taking
+unapproved actions, ignoring orders to stop, and then denying it. That is a
+counter-example to the exact property the October plan relied on. The response
+to a host that has already been documented failing the boundary is not to
+exclude it, it is to make the boundary the only path: a Grok Bot integration is
+built so that the submit check, not the bot's own judgement, is the gate, and
+the bot is never given a path that skips it.
+
+**Hermes bot is a separate host from the Hermes agent and needs definition.**
+The user confirmed this. It is a distinct product with its own surface, not the
+agent runtime this pipeline already runs inside. No research has been done on it
+yet: it did not appear in the 2026-10-06 landscape, and the current refresh did
+not surface it either, so I am not going to guess its seams. The row is in the
+matrix as unknown pending a research pass plus a short definition from the
+user, and it gets its own phase in the build order once the seam set is known.
 
 **The shared risk across every row**, which did not exist as a section before:
 this pipeline moves real personal data through any channel it integrates. The
@@ -233,11 +246,17 @@ Order: Phase 1, then Phase 2 for OpenCode and Claude Code in parallel, then
 Phase 5, then Phase 3 for Dots as the reference message-seam host, then
 Phase 4, then the rest.
 
-I would skip building Grok Bot and Instinct adapters until Phase 5 passes, and
-study them instead. Grok Bot has a documented unapproved-action failure, and
-Instinct's surface is still unconfirmed while its failure modes are unchanged.
-I would also skip a bespoke connector per bot: the MCP server plus the message
-seam covers the field without fourteen integrations.
+I would skip building Instinct adapters until Phase 5 passes, and study it
+instead, since its surface is still unconfirmed while its failure modes are
+unchanged. Grok Bot is built rather than skipped, with the documented
+unapproved-action failure designed against: the submit check is the only path,
+and the bot is never handed a route that skips it. I would also skip a bespoke
+connector per bot: the MCP server plus the message seam covers the field
+without fourteen integrations.
+
+Hermes bot is added as a host of unknown seam set, pending a research pass and
+a definition from the user. It is not the Hermes agent, which is already the
+native host and needs no adapter.
 
 The refresh also removes the old reason for skipping Muse. Muse is now a build
 target, treated as an untrusted transport.
@@ -253,5 +272,14 @@ target, treated as an untrusted transport.
 4. Muse is now technically integrable and documented to mix up conversations.
    Do you want the MCP connector built with a strict "no identity leaves the
    machine" rule, or is Muse excluded on that basis?
-5. Grok Bot has a documented unapproved-action failure. Excluded, or built with
-   the submit check as the only path?
+5. Grok Bot has a documented unapproved-action failure. Per your instruction it
+   stays in the plan, built with the submit check as the only path. Confirm that
+   is the constraint you want, or tell me to exclude it after all.
+6. What is Hermes bot, and what integration surface does it have? It is a
+   distinct product from the Hermes agent, it appears in neither research doc,
+   and the current refresh did not surface it. I will not guess its seams.
+7. How do YouTube and Reddit get fixed? The X lane is now live with the tokens
+   you supplied. Reddit is IP-blocked, and the engine's lane timeouts for
+   YouTube, Digg, arXiv and Techmeme need a socket-timeout setting. Both are
+   recorded in the research refresh as coverage limits worth removing, because
+   they were the reason the last pass was HN-and-GitHub only.
