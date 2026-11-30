@@ -2,7 +2,7 @@
 """Extract job listings from Remotive's product category page."""
 import urllib.request, json, re, sqlite3, datetime, html as html_module
 
-DB_PATH = "C:/Users/rotim/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
+DB_PATH = "C:$HOME/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'}
 
 # --- Load DB state for dedup ---

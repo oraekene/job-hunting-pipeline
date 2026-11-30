@@ -2,7 +2,7 @@
 import json, re, os, urllib.request, ssl
 from datetime import datetime, timezone
 
-OUT_DIR = r"C:/Users/rotim/AppData/Local/hermes/skills/job-hunting/01-job-discovery/scripts/scan_2026_08_24"
+OUT_DIR = r"C:$HOME/AppData/Local/hermes/skills/job-hunting/01-job-discovery/scripts/scan_2026_08_24"
 os.makedirs(OUT_DIR, exist_ok=True)
 now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 print("now:", now_iso)

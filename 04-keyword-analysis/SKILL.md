@@ -15,9 +15,9 @@ metadata:
 
 ## When this skill applies
 
-Use this skill to run a strict ATS-style keyword extraction and match analysis between a job description and Kenechukwu's resume, producing a weighted JSON score. Triggers: 'run keyword analysis', 'ATS score this', or being handed a JD + resume by the orchestrator after 03-resume-match. Do NOT use this for the holistic fit narrative (that's 03-resume-match) or for deciding what to actually change in the resume (that's 05-resume-customizer, which consumes this skill's JSON output).
+Use this skill to run a strict ATS-style keyword extraction and match analysis between a job description and the candidate's resume, producing a weighted JSON score. Triggers: 'run keyword analysis', 'ATS score this', or being handed a JD + resume by the orchestrator after 03-resume-match. Do NOT use this for the holistic fit narrative (that's 03-resume-match) or for deciding what to actually change in the resume (that's 05-resume-customizer, which consumes this skill's JSON output).
 
-Origin: Kenechukwu's original "Chat 3A," unchanged in method — it was already
+Origin: the candidate's original "Chat 3A," unchanged in method — it was already
 built to simulate an ATS closely. What's new is *why* this stage matters
 more than it looks: the Splendor thread's central, best-evidenced claim
 is that a generic resume typically hits ~30-40% of a posting's keywords
@@ -55,4 +55,4 @@ This is the single most useful field for
 `11-analytics-and-learning`'s self-improvement loop, since it's the
 number the thread's central claim is actually about - track whether
 higher keyword-match scores really do correlate with higher response
-rates in Kenechukwu's own outcome data, not just in the thread's anecdote.
+rates in the candidate's own outcome data, not just in the thread's anecdote.

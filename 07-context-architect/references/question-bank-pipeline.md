@@ -1,13 +1,13 @@
 # Question Bank Pipeline — Crawling Real Application Questions
 
-Origin: Kenechukwu's request to build a bank of ~100 context-interview
+Origin: the candidate's request to build a bank of ~100 context-interview
 questions sourced from real, currently-open job postings, refreshed in
 batches (100, then another 100, then another 100) and drawn down to a
 diverse top-100, rather than hand-written by guesswork.
 
 **Yes, this is buildable, and the honest version of "yes" needs one
 caveat up front**: it has to run from an environment with open internet
-access — Kenechukwu's own machine or the Hermes box on Oracle Cloud — not from
+access — the candidate's own machine or the Hermes box on Oracle Cloud — not from
 inside a sandboxed chat tool. The script in this folder
 (`question_bank_crawler.py`) is written to be handed to Hermes directly
 ("run this crawl") or run manually with `python question_bank_crawler.py`.
@@ -75,12 +75,12 @@ gap-analysis system, not the literal question bank.
 ### Source 3: opportunistic capture from 01-job-discovery
 
 `01-job-discovery` is already going to be reading real postings for
-Kenechukwu's own applications, several times a day, forever. The cheapest
+the candidate's own applications, several times a day, forever. The cheapest
 addition to this whole system is having that skill **log every distinct
 custom application-question string it encounters** into
 `question_bank_raw.jsonl` as a side effect of its normal run — zero extra
 crawl infrastructure, and it's automatically weighted toward the roles
-Kenechukwu actually applies to. This won't be diverse on its own (it's
+the candidate actually applies to. This won't be diverse on its own (it's
 scoped to his target roles), which is exactly why it's a *supplement*
 to the deliberate crawl below, not a replacement for it.
 
@@ -93,13 +93,13 @@ a hope. Stratify the seed list across:
 
 - **Industry/sector** — tech, healthcare, finance/fintech, retail,
   manufacturing, education, nonprofit, government/public sector,
-  hospitality, logistics, energy/solar (relevant to Kenechukwu's own
+  hospitality, logistics, energy/solar (relevant to the candidate's own
   portfolio), agriculture.
 - **Seniority band** — entry-level/new-grad, individual contributor
   (2–5 yr), senior IC, first-line manager, director+.
 - **Function** — engineering, product, sales, marketing, operations,
   finance, HR/people, customer support, design — not just the roles
-  Kenechukwu personally targets, since the bank should generalize to
+  the candidate personally targets, since the bank should generalize to
   question *patterns*, not just his own titles.
 - **Geography/market** — US, UK, EU, and explicitly Nigeria/African
   market postings where they exist on these platforms (smaller sample,
@@ -117,17 +117,17 @@ by these tags, and the batch runner pulls a fixed quota per tag combo
 per 100-question batch, rather than first-N-results.
 
 **Why broad, rather than scoped to `target-profile.yaml` from the
-start**: it's tempting to only crawl industries/seniority bands Kenechukwu
+start**: it's tempting to only crawl industries/seniority bands the candidate
 is actually targeting right now — less wasted crawl effort on
 questions he'll never see. Deliberately not doing that, for a
 durability reason: the bank would need a full re-crawl every time
-Kenechukwu's target profile changes (a career pivot, a new industry he
+the candidate's target profile changes (a career pivot, a new industry he
 starts targeting), whereas a broad bank filtered for relevance at
 gap-analysis time (`gap-analysis-engine.md`'s relevance score) stays
 useful across profile changes — only the filter has to be rerun, not
 the crawl. The cost of this choice is bounded anyway: irrelevant
 questions get skipped at Phase 1.5, cheaply, without ever reaching
-Kenechukwu, so "wasted" crawl effort here just means slightly more rows in
+the candidate, so "wasted" crawl effort here just means slightly more rows in
 `question_bank_raw.jsonl`, not a longer interview.
 
 ## The three-batch-to-one-hundred process
@@ -156,7 +156,7 @@ Kenechukwu, so "wasted" crawl effort here just means slightly more rows in
    "the 100 most common questions overall" (which would over-index on
    whatever's most common in tech/US/mid-level, since that's the
    easiest data to get).
-5. **Human pass**: Kenechukwu reviews the curated 100 once before it becomes
+5. **Human pass**: the candidate reviews the curated 100 once before it becomes
    the live bank — this is a cheap, high-value manual step precisely
    because everything downstream (the interview loop, the gap-analysis
    engine) trusts this list.
@@ -197,9 +197,9 @@ the cron wiring in `bank-refresh-automation.md`:
   seed* is a judgment call about coverage, not something worth
   automating.
 
-Also re-run (either cadence, immediately) when: Kenechukwu pivots target
+Also re-run (either cadence, immediately) when: the candidate pivots target
 roles/industries significantly (per `07-context-architect` Phase 0's
 re-run trigger), or the gap-analysis engine repeatedly hits real
 interview questions that aren't well-represented in the current bank —
-a sign the bank itself has a coverage gap, distinct from Kenechukwu having an
+a sign the bank itself has a coverage gap, distinct from the candidate having an
 *answer* gap.

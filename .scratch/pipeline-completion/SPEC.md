@@ -6,7 +6,7 @@
 
 ## Problem Statement
 
-Kenechukwu cannot get a single job application through the full pipeline. The
+the candidate cannot get a single job application through the full pipeline. The
 pipeline currently stalls or destroys work at three distinct choke points:
 
 1. **Apps die before staging.** The sweep claims `discovered` rows even when no
@@ -44,7 +44,7 @@ bug, not an environment fact.
 
 ## Solution
 
-From Kenechukwu's perspective:
+From the candidate's perspective:
 
 - Every application that has a complete build reaches `staged`, and every
   staged application is offered for approval (Telegram ping) exactly once,
@@ -59,43 +59,43 @@ From Kenechukwu's perspective:
 
 ## User Stories
 
-1. As Kenechukwu, I want queued postings to be staged rather than silently
+1. As the candidate, I want queued postings to be staged rather than silently
    failed, so that applications I'm actually interested in don't die from
    infrastructure hiccups.
-2. As Kenechukwu, I want a build attempt to be consumed only when real
+2. As the candidate, I want a build attempt to be consumed only when real
    building work happened, so that rate-limit deaths don't permanently kill
    an application.
-3. As Kenechukwu, I want complete build artifacts preserved when the commit
+3. As the candidate, I want complete build artifacts preserved when the commit
    step fails, so that a fixable processor bug doesn't destroy hours of
    tailoring work.
-4. As Kenechukwu, I want terminal-failed applications with complete artifacts
+4. As the candidate, I want terminal-failed applications with complete artifacts
    recoverable, so that app 2 (Apera AI) can be salvaged without rebuilding.
-5. As Kenechukwu, I want the sweep to exit with a non-zero code when it fails
+5. As the candidate, I want the sweep to exit with a non-zero code when it fails
    to stage anything, so that cron can detect and surface pipeline failures.
-6. As Kenechukwu, I want `keyword_match_score` in the DB to equal the score
+6. As the candidate, I want `keyword_match_score` in the DB to equal the score
    the keyword-analysis stage actually computed, so that analytics and
    approval decisions see real numbers.
-7. As Kenechukwu, I want the overqualification verdict recorded whenever the
+7. As the candidate, I want the overqualification verdict recorded whenever the
    resume-match stage stated one, so that no gate is silently NULL.
-8. As Kenechukwu, I want the displayed resume title stored in the DB to be
+8. As the candidate, I want the displayed resume title stored in the DB to be
    the honest title the customizer chose, so that the pipeline doesn't claim
    I inflated "Principal" when I didn't.
-9. As Kenechukwu, I want every staged application to trigger an approval
+9. As the candidate, I want every staged application to trigger an approval
    request to me, so that applications stop piling up un-reviewed.
-10. As Kenechukwu, I want the outbox to reject malformed files with a clear,
+10. As the candidate, I want the outbox to reject malformed files with a clear,
     actionable error instead of silently quarantining them forever, so that
     the stuck Sproxil file gets resolved.
-11. As Kenechukwu, I want artifact and DB content free of mojibake (naira
+11. As the candidate, I want artifact and DB content free of mojibake (naira
     symbol, em-dashes), so that my documents don't ship with `?` characters.
-12. As Kenechukwu, I want `dry-run.py` to pass, so that I can trust the
+12. As the candidate, I want `dry-run.py` to pass, so that I can trust the
     package before pointing it at real employers.
-13. As Kenechukwu, I want the rogue skill that the background curator created
+13. As the candidate, I want the rogue skill that the background curator created
     removed or made legitimate, so that package integrity checks can't be
     accidentally satisfied by deleting the check.
 14. As an agent picking up a ticket, I want a red-capable, deterministic,
     fast regression loop for the processor state machine, so that I can
     prove fixes without touching the live applications DB.
-15. As Kenechukwu, I want the pipeline to tolerate the free-tier model's rate
+15. As the candidate, I want the pipeline to tolerate the free-tier model's rate
     limiting, so that a 429 doesn't silently fail a cron job.
 
 ## Implementation Decisions

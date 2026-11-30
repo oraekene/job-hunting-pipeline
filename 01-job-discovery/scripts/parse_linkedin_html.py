@@ -7,7 +7,7 @@ import re
 import json
 from datetime import datetime, timezone
 
-HTML_PATH = "C:/Users/rotim/AppData/Local/hermes/cache/browser-use/workspace/linkedin_raw.html"
+HTML_PATH = "C:$HOME/AppData/Local/hermes/cache/browser-use/workspace/linkedin_raw.html"
 
 with open(HTML_PATH, "r", encoding="utf-8") as f:
     html = f.read()
@@ -152,6 +152,6 @@ valid_jobs = [j for j in jobs if j['title'] and j['company']]
 print(f"\nJobs with title+company: {len(valid_jobs)} / {len(jobs)}")
 
 # Save to JSON
-with open("C:/Users/rotim/AppData/Local/hermes/cache/browser-use/workspace/linkedin_jobs.json", "w") as f:
+with open("C:$HOME/AppData/Local/hermes/cache/browser-use/workspace/linkedin_jobs.json", "w") as f:
     json.dump(jobs, f, indent=2)
 print(f"\nSaved to linkedin_jobs.json")

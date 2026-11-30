@@ -21,7 +21,7 @@ allotments and pricing without much notice, and none of this is
 purchasable outside a subscription (LinkedIn's own help pages state
 directly that additional credits can't be bought outside the monthly
 allotment on Premium/Sales Navigator — only Recruiter's enterprise tier
-sells extra packs under contract terms, not relevant at Kenechukwu's scale).
+sells extra packs under contract terms, not relevant at the candidate's scale).
 
 **A credit is refunded if the recipient responds within 90 days** —
 accept, decline, or reply all count as a response for refund purposes;
@@ -50,7 +50,7 @@ reset date that isn't necessarily the 1st of the month).
 ```yaml
 # shared/inmail-credits.yaml — mirrors enrichment-tier-usage.yaml's
 # shape. Auto-updated by 14-social-discovery-outreach on send, not a
-# confirm-gated preference file. Kenechukwu sets plan/monthly_allowance once
+# confirm-gated preference file. the candidate sets plan/monthly_allowance once
 # (matches his actual LinkedIn subscription); everything else tracks
 # itself.
 
@@ -59,7 +59,7 @@ plan: null                    # premium_career | premium_business |
                                 # none — "none" means InMail routes are
                                 # simply unavailable, connection-flow.md
                                 # is the only LinkedIn-stranger path
-monthly_allowance: null        # set from the table above once Kenechukwu
+monthly_allowance: null        # set from the table above once the candidate
                                 # confirms his actual plan
 rollover_cap: null
 used_this_cycle: 0
@@ -97,7 +97,7 @@ resource, spent on primary targets):
 `routing.send_method` in the schema gains a LinkedIn-specific value:
 `inmail_api_pending_approval` doesn't exist (no self-serve send API for
 InMail was found for individual/Sales-Navigator-tier accounts — this
-stays a UI action Kenechukwu sends himself or via `computer-use` on his own
+stays a UI action the candidate sends himself or via `computer-use` on his own
 session, same approval-then-execute shape as the connection-request
 send in `linkedin-connection-flow.md`, not a new automation risk
 category). Record it as `send_method: computer_use_approved` or
@@ -115,12 +115,12 @@ and-learning`'s existing outcome-tracking pass already visits every
 `social_outreach` row with a pending outcome; this just adds one more
 field it checks while it's there.
 
-## Signup — this is a Kenechukwu decision, not an automated one
+## Signup — this is a the candidate decision, not an automated one
 
-Nothing here signs Kenechukwu up for a plan on its own initiative — same
+Nothing here signs the candidate up for a plan on its own initiative — same
 Rule 11 spirit `output-templates.yaml` already uses (a preference about
 how the pipeline operates, confirmed directly). The realistic flow:
-Kenechukwu decides whether the ROI of a Premium tier is worth it (weigh
+the candidate decides whether the ROI of a Premium tier is worth it (weigh
 against `11-analytics-and-learning`'s reply-rate data once enough
 connection-flow volume exists to know whether the connect-and-wait
 path is actually the bottleneck it might be), subscribes himself

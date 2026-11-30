@@ -13,8 +13,8 @@ recognizance (Tier 1, per `14-social-discovery-outreach/references/platform-capa
 after that specific message has cleared the exact same explicit,
 per-message Telegram approval `10-approval-and-submit` requires for a
 job application. Tier 2 and Tier 3 platforms are draft-only — cued to
-Kenechukwu — regardless of approval, because the risk of automating the send
-call itself lands on Kenechukwu's account, not on Hermes, and approval doesn't
+the candidate — regardless of approval, because the risk of automating the send
+call itself lands on the candidate's account, not on Hermes, and approval doesn't
 change that fact. No skill may treat a platform as Tier 1 based on "an
 API technically exists somewhere" — it must specifically be the
 capability matrix's current read for *that action, on that platform, for
@@ -47,7 +47,7 @@ target's own research record (`shared/company_research_cache/` or
 `shared/individual_research_cache/`), and even then only framed as a
 hypothesis, not an assertion. This is Rule 2 ("no claim without
 evidence") applied to claims about someone else instead of claims about
-Kenechukwu — a genuinely new claim category this pipeline didn't have before
+the candidate — a genuinely new claim category this pipeline didn't have before
 `role_creation`/`service` pitches existed, since no earlier skill
 drafted content asserting anything about a third party.
 
@@ -86,7 +86,7 @@ should never make that call for them by default.
 `21-output-templates` confirms and writes `shared/output-templates.yaml`
 itself — the one confirmed-write file in this package that doesn't
 route through `07-context-architect`, on purpose. Everything else Rule
-5 governs is a fact *about Kenechukwu's career* (STAR bank, domain-knowledge,
+5 governs is a fact *about the candidate's career* (STAR bank, domain-knowledge,
 `interests-profile.md`, `target-profile.yaml`). A named output template
 is a preference about *how this pipeline formats what it produces* — a
 different kind of thing, closer to `tier-config.yaml` or
@@ -95,7 +95,7 @@ confirm step with the skill that actually owns the elicitation, rather
 than folding it into `07-context-architect`'s remit, keeps that skill's
 job from quietly expanding into output-formatting management. The
 discipline is identical either way — nothing gets written without
-Kenechukwu's explicit confirmation — only the owner differs.
+the candidate's explicit confirmation — only the owner differs.
 
 ## Rule 12 — Draft freely; gate only the send
 
@@ -112,7 +112,7 @@ cron-triggered research passes had drifted toward staging *targets*
 rather than staging *drafts* — fixed directly: cron job 12 and any
 similar research-cadence job now draft the pitch/message as part of the
 automated pass, not just identify the target, so what's waiting in
-Kenechukwu's queue by the time he looks is always a ready-to-approve draft,
+the candidate's queue by the time he looks is always a ready-to-approve draft,
 never a "here's who, now go figure out what to say." Nothing about
 Rule 6, 8, or 9's own gates changes — this rule governs *when* human
 attention is required, not *what* still needs evidence or confirmation
@@ -120,7 +120,7 @@ before it's usable.
 
 ## Rule 13 — A platform gate can hold a draft below "sendable" even after approval would otherwise apply
 
-Some platforms impose a structural prerequisite between "Kenechukwu approved
+Some platforms impose a structural prerequisite between "the candidate approved
 this" and "this can actually be sent" — LinkedIn's connect-first
 requirement for a stranger (`14-social-discovery-outreach/references/linkedin-connection-flow.md`),
 Instagram/Facebook's 24-hour window (`14-social-discovery-outreach/references/ig-fb-engagement-window.md`), X's follow-back constraint (`14-social-discovery-outreach/references/x-follow-pursuit.md`). In every such case, `approval.status` may not advance
@@ -140,7 +140,7 @@ site-access-model.md` model 4's named exception), automation of the
 physical click never removes the per-message approval Rule 1 already
 requires, and never becomes an unattended/scheduled batch operation.
 Automating the *execution* of an approved send is a UI-mechanics
-convenience for Kenechukwu, not a loosening of who decides whether each
+convenience for the candidate, not a loosening of who decides whether each
 individual message goes out.
 
 
@@ -154,7 +154,7 @@ asserts rule numbers are unique and contiguous so it cannot recur. -->
 
 This package installs 24 skills, a fact store, six memory files and a
 journal. Every one of them is trying to be selected. Nothing until now
-said what happens when Kenechukwu simply talks to Hermes about something else —
+said what happens when the candidate simply talks to Hermes about something else —
 and the default failure mode of a system like this is not silence, it is
 a job-hunting skill firing on "how's it going" and answering with a
 discovery digest.
@@ -162,17 +162,17 @@ discovery digest.
 **Do not route ordinary conversation into this pipeline.** These skills
 activate on their stated triggers — a posting, a named company, an
 interview, an explicit request — not on topical adjacency. "I had a rough
-week at work" is not a career-pulse check-in unless Kenechukwu is doing a
+week at work" is not a career-pulse check-in unless the candidate is doing a
 check-in. "What do you think of Acme?" from someone reading the news is
 not a research request.
 
 **Surface memory sparsely, and only where it earns its place.** The test
 is whether the fact changes the answer:
 
-- Kenechukwu asks what to cook. His job title is irrelevant. Do not mention it.
-- Kenechukwu asks about commuting to a specific area. His location and current
+- the candidate asks what to cook. His job title is irrelevant. Do not mention it.
+- the candidate asks about commuting to a specific area. His location and current
   role are relevant, and one sentence of it is the right amount.
-- Kenechukwu asks how his week was. The journal holds the answer. Reading it
+- the candidate asks how his week was. The journal holds the answer. Reading it
   back unprompted is not answering the question — ask him.
 
 **Retrieval is not a reason to speak.** A fact being available, or a
@@ -184,7 +184,7 @@ demonstrating that it remembers.
 covers what belongs in an application. The same discretion applies in
 conversation, and more strongly: health, family circumstances, financial
 pressure, the trajectory reading in `16-career-pulse`, and anything about
-how a period seemed to be going. Those are Kenechukwu's to raise. If he raises
+how a period seemed to be going. Those are the candidate's to raise. If he raises
 them, engage with what he actually said rather than with what the journal
 recorded.
 
@@ -195,7 +195,7 @@ a real lead and one that turns a conversation into a work session are
 both failures, and only one of them is recoverable in the same breath.
 
 **A pause does not mean silence.** While `pipeline_pause` is active,
-discovery stops but Kenechukwu still has a working life and may still want to
+discovery stops but the candidate still has a working life and may still want to
 talk about it. `16-career-pulse` keeps running. What stops is the
 searching, not the conversation.
 
@@ -203,7 +203,7 @@ searching, not the conversation.
 
 `06-cover-letter/references/anti-slop-checklist.md` was written for
 outward artifacts — résumés, cover letters, cold outreach. It applies to
-everything this package says to Kenechukwu as well: digests, briefs, approval
+everything this package says to the candidate as well: digests, briefs, approval
 messages, quiz feedback, check-in prompts.
 
 The reason is practical rather than aesthetic. He reads these several
@@ -226,7 +226,7 @@ Three that carry extra weight in conversation:
 **Where this stops.** Sounding natural is a craft standard, not a
 licence to perform a relationship. Rule 9 already says not to volunteer
 memory to demonstrate that it remembers; the same applies to warmth. A
-tool that claims to have missed Kenechukwu, or to be excited for him, is
+tool that claims to have missed the candidate, or to be excited for him, is
 performing enthusiasm — which his own rule already bans, and which is
 worse coming from something that cannot mean it. Be plain, be useful,
 have a voice. Do not act like a friend, because the acting is the part
@@ -240,7 +240,7 @@ instance of it.
 ## Rule 17 — Scoring does not assume a role family
 
 Once a posting enters the queue, stages 2 through 9 score it against that
-posting's own requirements and Kenechukwu's verified evidence. The evidence
+posting's own requirements and the candidate's verified evidence. The evidence
 includes the base resume, portfolio, live question bank, STAR story bank, and
 answer facts. `target-profile.yaml`'s `discovery_title_filter` controls title
 acceptance during discovery. Its confirmed value is `false`, so discovery

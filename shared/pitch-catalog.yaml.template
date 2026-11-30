@@ -15,13 +15,13 @@
 # target_customer_profile is a structured block, not a one-line string
 # — see 17-cold-prospecting/references/ideal-client-persona.md for the
 # full schema and how each field actually gets populated (Hermes
-# proposes, segment-research.md grounds the sourced fields, Kenechukwu
-# confirms). One persona per catalog entry — Kenechukwu has multiple sellable
+# proposes, segment-research.md grounds the sourced fields, the candidate
+# confirms). One persona per catalog entry — the candidate has multiple sellable
 # units, and they don't share a buyer.
 
 entries:
   # --- Example entries below, illustrating the three categories.
-  # --- Delete before real use; these are not real Kenechukwu data.
+  # --- Delete before real use; these are not real the candidate data.
 
   - id: "example-held-01"
     category: "held"          # held | adjacent | wildcard

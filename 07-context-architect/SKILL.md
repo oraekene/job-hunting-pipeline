@@ -16,21 +16,21 @@ metadata:
 
 ## When this skill applies
 
-Use this skill to build or update Kenechukwu's durable career context — target profile, career timeline, STAR behavioral story bank, and domain-knowledge documentation — by ingesting his resume/portfolio and interviewing him to fill narrative gaps. Triggers: first-time pipeline setup, 'update my career story bank', 'update my target roles', 'I want to add a new story about X', or when 03-resume-match / 09-risk-tactics-gate flags a gap this skill needs to resolve. Do NOT use this for a single application's content (that's 05/06/08) — this skill produces the reusable source-of-truth that those skills read from.
+Use this skill to build or update the candidate's durable career context — target profile, career timeline, STAR behavioral story bank, and domain-knowledge documentation — by ingesting his resume/portfolio and interviewing him to fill narrative gaps. Triggers: first-time pipeline setup, 'update my career story bank', 'update my target roles', 'I want to add a new story about X', or when 03-resume-match / 09-risk-tactics-gate flags a gap this skill needs to resolve. Do NOT use this for a single application's content (that's 05/06/08) — this skill produces the reusable source-of-truth that those skills read from.
 
-Origin: Kenechukwu's original "Chat 5A." Same ingestion → gap-analysis →
+Origin: the candidate's original "Chat 5A." Same ingestion → gap-analysis →
 interview → synthesis structure, but the destination changes: instead of
 three one-off markdown documents, the output now lives in Hermes's actual
 memory system, so every later skill and every future session reads from
-it automatically instead of Kenechukwu re-pasting it per chat.
+it automatically instead of the candidate re-pasting it per chat.
 
 **Only this skill writes new facts into memory (Rule 5,
 `shared/pipeline-rules.md`).** Every other skill reads memory; none of
-them invent and persist claims about Kenechukwu's career on their own.
+them invent and persist claims about the candidate's career on their own.
 
 ## Where things live
 
-- **`~/.hermes/memories/USER.md`** — who Kenechukwu is, in the ~500-token
+- **`~/.hermes/memories/USER.md`** — who the candidate is, in the ~500-token
   budget Hermes reserves for durable user facts: role, location,
   seniority, target industries, non-negotiables (salary floor, remote
   preference). Keep this to the facts every single pipeline run needs.
@@ -46,7 +46,7 @@ them invent and persist claims about Kenechukwu's career on their own.
   any of its settings elsewhere — this file is the single source of
   truth for every one of them.
 - **`~/.hermes/memories/MEMORY.md`** — durable facts and lessons that
-  aren't strictly "who Kenechukwu is" but should always be in context: active
+  aren't strictly "who the candidate is" but should always be in context: active
   job-search constraints, current strategy adjustments from the
   self-improvement loop (see `11-analytics-and-learning`), standing
   instructions ("never apply to companies X/Y," "always ask before
@@ -92,7 +92,7 @@ them invent and persist claims about Kenechukwu's career on their own.
   without a fresh per-use yes.
 - **`memory/interests-profile.md`** — proposed by `20-interests-profile`,
   written only here, under Rule 5 as usual. Entries carry no quantification
-  bar, but a proposed entry is not evidence until Kenechukwu confirms it.
+  bar, but a proposed entry is not evidence until the candidate confirms it.
 - **`shared/question_bank.yaml`** — the curated bank of real application
   questions sourced from currently-open job postings (built and
   refreshed via `references/question-bank-pipeline.md` and its crawler
@@ -124,7 +124,7 @@ as references, same pattern as any other skill's `references/` folder.
 Produce `shared/target-profile.yaml` and the corresponding `USER.md`
 bullets together, in one pass:
 
-1. **Auto-suggest**: draft candidate values from Kenechukwu's resume/portfolio/
+1. **Auto-suggest**: draft candidate values from the candidate's resume/portfolio/
    notes and, if he mentions it, his recent job-search history — title
    variants he's actually held or applied to (`source: held` /
    `source: applied`), an inferred seniority band, a plausible salary
@@ -133,7 +133,7 @@ bullets together, in one pass:
 1.5. **Adjacent title expansion** (runs after Phase 1 ingestion has
    populated `domain-knowledge.md` and the STAR bank, so this step has
    real evidence to reason from — not a first-pass guess): cross-reference
-   Kenechukwu's actual skills, scope of responsibility, and STAR stories against
+   the candidate's actual skills, scope of responsibility, and STAR stories against
    `references/title-taxonomy.md`'s title-profile database to surface
    titles he's **never held or applied to** but could credibly target —
    e.g. "you've never held 'Product Marketing Manager,' but your STAR
@@ -142,7 +142,7 @@ bullets together, in one pass:
    variant?" Each suggestion carries `source: taxonomy_suggested`, a
    `confidence` score, and a one-line `rationale` citing the specific
    evidence — never just the title on its own. Same rule as everything
-   else in this phase: suggest, never write until Kenechukwu confirms. The
+   else in this phase: suggest, never write until the candidate confirms. The
    confirmed title list remains advisory input for title taxonomy, career
    planning, and source-query hints; with `discovery_title_filter: false`,
    it does not narrow the titles `01-job-discovery` can find. It changes
@@ -151,7 +151,7 @@ bullets together, in one pass:
    CV-title-matching check on its own merits before it's ever displayed on
    a resume for a specific posting. Full method in
    `references/title-taxonomy.md`.
-2. **Manual confirm/override**: ask Kenechukwu to confirm or correct each
+2. **Manual confirm/override**: ask the candidate to confirm or correct each
    field — this is the one place in the pipeline where a short, direct
    Q&A ("remote-only, or hybrid okay? visa sponsorship required, yes/no/
    don't know yet? how should job discovery search — only declared
@@ -165,24 +165,24 @@ bullets together, in one pass:
 3. **Write only after confirmation**, same as every other fact this
    skill handles (Rule 5). Stamp `last_confirmed_at`.
 4. **Re-run cadence**: once at first-time setup, and again only on an
-   explicit trigger — Kenechukwu asks to update it, or `03-resume-match`/
+   explicit trigger — the candidate asks to update it, or `03-resume-match`/
    `09-risk-tactics-gate` surfaces a repeated mismatch pattern that
    suggests the profile has drifted. This is deliberately *not* a
    background watcher on every memory change: target-profile facts
    (salary floor, visa status, title ambitions, discovery mode) are
-   deliberate, relatively rare decisions Kenechukwu should consciously make,
+   deliberate, relatively rare decisions the candidate should consciously make,
    not something silently re-inferred in the background. A
    repeated-mismatch signal should prompt Hermes to *suggest* a re-run in
    chat, not trigger one unattended. Adjacent-title expansion specifically
    also re-runs whenever `references/title-taxonomy.md`'s database
-   refreshes and flags a new high-confidence match against Kenechukwu's existing
+   refreshes and flags a new high-confidence match against the candidate's existing
    evidence — surfaced as a suggestion the next time Phase 0 runs, never
    applied unattended. Fidelity mode has its own, separate re-run rule —
    see Phase 0.5 and "When to re-run" below.
 
 ### Phase 0.5 — Fidelity mode (run once, right after Phase 0)
 
-This is a preference, not a fact about Kenechukwu's career — so unlike every
+This is a preference, not a fact about the candidate's career — so unlike every
 other field in this file, there's nothing to auto-suggest from the
 resume. Ask directly, and explain before asking, using something close
 to the wording below (adapt tone, keep the content):
@@ -214,15 +214,15 @@ to the wording below (adapt tone, keep the content):
 > asking me to re-run this step.
 
 **Side-by-side, so the choice is concrete rather than abstract** — same
-posting, same gap (JD wants "stakeholder management," Kenechukwu's resume/
+posting, same gap (JD wants "stakeholder management," the candidate's resume/
 story bank has nothing that directly says that):
 
 | | `strict` output | `balanced` output | `embellish` output |
 |---|---|---|---|
 | Resume bullet | Left as-is; no stakeholder-management line added. | May add a bullet along the lines of "Managed cross-functional stakeholder relationships across product and engineering" if that's a plausible read of documented project work — never invented from nothing. | Same as `balanced` — added if plausible, never invented from nothing. |
-| Change-log Kenechukwu sees | `[FAIL] "Stakeholder management" — no evidence found, left as genuine gap` | `[UNVERIFIED] "Stakeholder management" — no direct evidence, applied anyway — you're vouching for this one yourself` | Same `[UNVERIFIED]` line, recorded for the audit trail — but `10-approval-and-submit` doesn't hold up approval on it the way `balanced` does. |
+| Change-log the candidate sees | `[FAIL] "Stakeholder management" — no evidence found, left as genuine gap` | `[UNVERIFIED] "Stakeholder management" — no direct evidence, applied anyway — you're vouching for this one yourself` | Same `[UNVERIFIED]` line, recorded for the audit trail — but `10-approval-and-submit` doesn't hold up approval on it the way `balanced` does. |
 | `open_gaps` table row | Same entry logged regardless of mode. | Same entry logged regardless of mode. | Same entry logged regardless of mode. |
-| What Kenechukwu is approving | A resume that says only what's already backed by memory. | A resume with one clearly-marked claim he's personally standing behind, unbacked by a logged story — reviewed and vouched for at approval time. | A resume with one clearly-logged claim he already agreed, by choosing this mode, to stand behind without a separate per-application review. |
+| What the candidate is approving | A resume that says only what's already backed by memory. | A resume with one clearly-marked claim he's personally standing behind, unbacked by a logged story — reviewed and vouched for at approval time. | A resume with one clearly-logged claim he already agreed, by choosing this mode, to stand behind without a separate per-application review. |
 
 Every mode still runs the check — see `09-risk-tactics-gate`'s own
 "Fidelity mode" section for exactly how the branch works downstream.
@@ -233,10 +233,10 @@ some of that certainty for a fuller-looking application on genuine
 gray-area skills; the risk they introduce is specifically an
 interview-credibility risk, on whatever's tagged UNVERIFIED, not a
 paperwork risk — it doesn't get caught by an ATS, it gets caught by a
-follow-up question from a human. `balanced` keeps Kenechukwu reviewing that
+follow-up question from a human. `balanced` keeps the candidate reviewing that
 trade-off application by application; `embellish` means he's already
 made the call in advance, for every application, until he changes the
-setting. That's Kenechukwu's call to make with the trade-off named plainly,
+setting. That's the candidate's call to make with the trade-off named plainly,
 not a default the pipeline should quietly pick for him.
 
 Write the choice to `shared/target-profile.yaml`'s `fidelity_mode`
@@ -248,13 +248,13 @@ not defaults into by declining to answer.
 
 ### Phase 1 — Ingestion
 
-Read base resume, portfolio, any notes Kenechukwu provides.
+Read base resume, portfolio, any notes the candidate provides.
 
 ### Phase 1.5 — Question-bank cross-reference & gap analysis
 
 Full method in `references/gap-analysis-engine.md`; summary here:
 
-Before interviewing Kenechukwu about anything, silently attempt to synthesize
+Before interviewing the candidate about anything, silently attempt to synthesize
 an answer to every *relevant* question in `shared/question_bank.yaml`
 (relevance filtered against `shared/target-profile.yaml` — don't even
 attempt industries/stages he isn't targeting) from what Phase 1 just
@@ -270,7 +270,7 @@ instead of walking the whole bank out loud.
   3's worklist, alongside the existing gap sources (unexplained
   transitions, missing STAR categories, quantification gaps).
 - **Low relevance** → log for the bank's own coverage report; never
-  surfaces to Kenechukwu.
+  surfaces to the candidate.
 
 For any bank question tagged with `variant_dimensions`
 (`references/answer-variants.md`), score and gap-check each relevant
@@ -305,7 +305,7 @@ skills actually need to use it:
   bank verbatim — it does not invent detail on the spot — so if the bank
   entry is vague, every answer built from it inherits that vagueness.
 
-If Kenechukwu states an achievement in vague terms ("grew sales a lot,
+If the candidate states an achievement in vague terms ("grew sales a lot,
 quickly, and it helped revenue"), that is a **flagged gap**, exactly like
 an unexplained transition — not something to write to the bank as-is and
 let a downstream skill discover the gap later. Note precisely what's
@@ -313,7 +313,7 @@ missing (the metric, the timeframe, or the downstream result) so the
 interview loop asks for the specific missing piece, not a repeat of the
 whole story.
 
-The only acceptable resolution other than a real number is Kenechukwu
+The only acceptable resolution other than a real number is the candidate
 explicitly confirming no number exists or was ever tracked — that's a
 legitimate answer (not every achievement is quantifiable, especially in
 the Team Collaboration & Conflict category), and it gets written as an
@@ -328,7 +328,7 @@ missing figure(s) directly ("What was the percentage growth, and over
 what time period?"), not a re-ask of the whole story. Continue until
 every target document has enough material **to satisfy the schemas above
 verbatim** — not a subjective "enough," but "05/06's own requirements are
-met, or Kenechukwu has explicitly said no number exists" — then ask for
+met, or the candidate has explicitly said no number exists" — then ask for
 confirmation before writing anything.
 
 The worklist itself now comes from Phase 1.5 (question-bank gaps) as
@@ -343,7 +343,7 @@ interview.
 
 **Input mode**: questions are delivered as text by default (skimmable,
 rereadable — several bank questions are dense enough to benefit from
-that). Kenechukwu can answer by typing or by sending a voice note
+that). the candidate can answer by typing or by sending a voice note
 interchangeably, turn by turn, with no mode switch required — Hermes
 transcribes incoming voice messages automatically whenever `stt` is
 configured, regardless of the reply-mode setting. See
@@ -364,12 +364,12 @@ only at the final write.
 
 ### Phase 4 — Synthesis
 
-Only after Kenechukwu confirms, write the confirmed material into the files
+Only after the candidate confirms, write the confirmed material into the files
 above. Nothing goes into memory from inference alone — inferred "Key
 Learnings" get surfaced as a question in the interview loop, not written
 straight to memory. A STAR bank entry does not get written with an
 unresolved quantification gap silently left blank; it either carries the
-number, or carries Kenechukwu's explicit "no number exists" confirmation.
+number, or carries the candidate's explicit "no number exists" confirmation.
 
 **If the Holographic memory layer is configured** (optional — see
 `references/holographic-memory-layer.md`, off by default): once a story
@@ -396,12 +396,12 @@ conclusion above).
 - Whenever `03-resume-match` or `09-risk-tactics-gate` hits a gap with no
   supporting evidence in memory — query `open_gaps WHERE resolved = 0`
   first; that's the standing worklist, not something to rediscover from
-  scratch each time. Once Kenechukwu supplies the missing evidence (or
+  scratch each time. Once the candidate supplies the missing evidence (or
   explicitly confirms none exists) and it's written into the STAR bank /
   `domain-knowledge.md`, mark that row `resolved = 1, resolved_at = now()`
   — the row stays as a historical record, it just stops showing up in the
   worklist.
-- Whenever Kenechukwu mentions a new project, story, or transition unprompted.
+- Whenever the candidate mentions a new project, story, or transition unprompted.
 - Whenever a live draft works for a question that keeps recurring. A live
   draft is allowed under Rule 5b in `shared/pipeline-rules.md`, provided it
   quotes the source line it relied on, but the second time the same question
@@ -489,7 +489,7 @@ quantification gate asks whether a claim carries the number that makes it
 real. An OCR'd resume can drop or corrupt exactly those numbers — a
 "32%" that reads as "3.2%" is worse than one that failed to read at all,
 because it is confidently wrong and will be reused for years. When a
-figure comes from OCR, confirm it against Kenechukwu before it is written under
+figure comes from OCR, confirm it against the candidate before it is written under
 Rule 5, rather than treating it as ingested fact.
 
 Offer letters at `10-approval-and-submit` are the third PDF surface, and

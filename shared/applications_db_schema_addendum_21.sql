@@ -1,7 +1,7 @@
 -- Addendum 21 — rotation_week on skill_self_edits
 --
 -- The weekly self-improvement review (11-analytics-and-learning, cron job #5)
--- uses a four-week rotation to stagger when proposals reach Kenechukwu for
+-- uses a four-week rotation to stagger when proposals reach the candidate for
 -- approval (see 11-analytics-and-learning/references/metrics-schema.md
 -- Section E, "Proposal release — staggered, not filtered"). Each check's
 -- result row carries a rotation_week field (1=Content signal, 2=Match

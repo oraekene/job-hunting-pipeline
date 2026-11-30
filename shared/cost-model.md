@@ -95,7 +95,7 @@ model_spend:
   thresholds:
     warn_at_pct: 70                # notify once
     throttle_at_pct: 85            # low-priority jobs stop
-    halt_at_pct: 100               # only Kenechukwu-initiated work runs
+    halt_at_pct: 100               # only the candidate-initiated work runs
 
   priority:
     always: [approval-and-submit, interview-prep, offer-comparison]
@@ -138,8 +138,8 @@ At each threshold, in order:
    warning repeated daily is a budget warning nobody reads.
 2. **85%** — `throttled` jobs stop. Discovery drops to once daily instead
    of six times. `deferred` jobs stop entirely. `always` jobs untouched.
-   Kenechukwu is told what stopped and what it would take to resume.
-3. **100%** — only Kenechukwu-initiated work runs. No cron job fires. The
+   the candidate is told what stopped and what it would take to resume.
+3. **100%** — only the candidate-initiated work runs. No cron job fires. The
    pipeline still responds normally to anything he asks for directly.
 
 **A single run is never killed mid-flight.** A build halted at stage 5
@@ -147,7 +147,7 @@ leaves exactly the half-built application that addendum 15 exists to
 clean up, and spending the remaining three stages is cheaper than
 producing a mess. The breaker stops *new* work; in-flight work finishes.
 
-**Nothing here can stop `10-approval-and-submit`.** An application Kenechukwu
+**Nothing here can stop `10-approval-and-submit`.** An application the candidate
 has approved gets submitted regardless of budget state. A cost control
 that could silently block a submission would be a worse bug than any
 overspend it prevented.
@@ -174,5 +174,5 @@ figure is answerable rather than split across two systems that don't talk.
 - **It does not optimise anything.** No prompt shortening, no model
   downgrading under pressure, no automatic switch to a cheaper model.
   Quietly degrading output quality to stay under budget is a decision
-  Kenechukwu should make deliberately, if at all — a pipeline that gets worse
+  the candidate should make deliberately, if at all — a pipeline that gets worse
   without saying so is worse than one that stops and explains why.

@@ -16,15 +16,15 @@ metadata:
 
 ## When this skill applies
 
-Use this skill to score how well Kenechukwu's base resume matches a parsed job description's requirements, identify gaps, and recommend what to emphasize. Triggers: 'how well do I match this role', 'score this against my resume', or being handed a JD analysis by 02-jd-parser. Do NOT use this for ATS keyword scoring specifically (that's the separate, stricter 04-keyword-analysis) — this skill is a holistic human-style fit assessment, not a keyword count.
+Use this skill to score how well the candidate's base resume matches a parsed job description's requirements, identify gaps, and recommend what to emphasize. Triggers: 'how well do I match this role', 'score this against my resume', or being handed a JD analysis by 02-jd-parser. Do NOT use this for ATS keyword scoring specifically (that's the separate, stricter 04-keyword-analysis) — this skill is a holistic human-style fit assessment, not a keyword count.
 
-Origin: Kenechukwu's original "Chat 2," unchanged in substance. This stage is
+Origin: the candidate's original "Chat 2," unchanged in substance. This stage is
 deliberately the harshest one in the pipeline — it's the reality check
 that keeps every later, more persuasive stage honest.
 
 ## Process
 
-Given the JD analysis (from `02-jd-parser`) and Kenechukwu's base resume /
+Given the JD analysis (from `02-jd-parser`) and the candidate's base resume /
 memory profile (from `07-context-architect`):
 
 1. Score match 0–100% per requirement: direct skill match, transferable
@@ -79,14 +79,14 @@ Read `match_score.minimum` and `match_score.stretch.floor`:
   not staged.
 - Between `stretch.floor` and `minimum`, stretch enabled → staged,
   tagged `[STRETCH]`. `10-approval-and-submit`'s Telegram message
-  surfaces that tag, so Kenechukwu sees it before tapping approve.
+  surfaces that tag, so the candidate sees it before tapping approve.
 - At or above `minimum` → staged normally, untagged.
 
 ### Gate 2 — Overqualification
 
 Compute the two axes:
 
-- `title_delta` — Kenechukwu's current O*NET `job_zone` (already computed by
+- `title_delta` — the candidate's current O*NET `job_zone` (already computed by
   `07-context-architect` as part of the profile embedding Phase 1.5
   uses) minus the posting's `job_zone`, taken from the
   `title-taxonomy.md` record where the title appears in it, otherwise
@@ -110,7 +110,7 @@ drift from.
 
 ### Gate 2 requires inputs that do not always exist
 
-Both axes assume an employment history. `title_delta` needs Kenechukwu's
+Both axes assume an employment history. `title_delta` needs the candidate's
 *current* O*NET `job_zone`; `comp_delta` needs `salary_floor` or a last
 confirmed comp. Three `profile_stage` values can leave one or both
 undefined, and `first_time` leaves both.

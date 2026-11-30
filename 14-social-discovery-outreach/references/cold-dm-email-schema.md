@@ -1,6 +1,6 @@
 # Cold DM / Email / Reply Record — official schema
 
-**Status: confirmed, and now extended.** Kenechukwu reviewed the original
+**Status: confirmed, and now extended.** the candidate reviewed the original
 shape and it stands as the official schema going forward — extend it
 (new fields, new enum values) rather than replace it, which is what
 everything below does. The content-generation formula that was the one

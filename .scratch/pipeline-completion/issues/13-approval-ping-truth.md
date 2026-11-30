@@ -2,7 +2,7 @@
 
 **What to build:** The 2026-08-13 sweep recorded `approval_sent_at` for all
 7 staged rows while delivering the approval digest only in the desktop chat
-session — no Telegram message was ever sent to Kenechukwu. The timestamp is
+session — no Telegram message was ever sent to the candidate. The timestamp is
 the pipeline's "ping actually fired" marker, so it now lies. Fix: the
 approval-submit protocol must treat a Telegram send (verified) as the only
 thing that earns the mark, and the 7 false timestamps are cleared so the

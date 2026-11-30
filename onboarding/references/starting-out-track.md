@@ -2,7 +2,7 @@
 
 The dedicated pass flagged as owed in `20-interests-profile/SKILL.md`.
 Worth being precise about what's actually being solved before the
-mechanics, because the audience Kenechukwu named (secondary schools,
+mechanics, because the audience the candidate named (secondary schools,
 universities, youth groups, churches and mosques, and adults with thin
 history, long gaps, or a stale career) is really **three different
 situations**, and conflating them would produce a worse design than
@@ -72,7 +72,7 @@ empty or education-only is a reasonable trigger to *suggest*
 never a silent inference, same Rule 5 discipline as everything else
 this pipeline writes.
 
-**Institutional/facilitator context, flagged not built**: Kenechukwu's named
+**Institutional/facilitator context, flagged not built**: the candidate's named
 audience includes schools, universities, youth groups, and religious
 organizations — settings where a counselor, teacher, or group leader
 may be setting this up for many people at once, not each person
@@ -170,7 +170,7 @@ session 1 same as Track A's:
    widened Phase 1 source list.
 4. At least one `19-career-path-planner` mode (e) plan, generated and
    taken through Step 5 — either "search for this now" or "keep this as
-   a plan I'm building toward," Kenechukwu's — sorry, *the person's* — choice
+   a plan I'm building toward," the candidate's — sorry, *the person's* — choice
    either way.
 
 A first staged application becomes available once a target exists, and
@@ -196,7 +196,7 @@ they have "nothing to put on a resume." Concretely:
 
 ## A consideration that deserves its own dedicated attention, flagged plainly rather than folded in here
 
-Kenechukwu's named audience includes secondary schools — meaning some real
+the candidate's named audience includes secondary schools — meaning some real
 share of users in that setting are minors. That's a genuine, separate
 product requirement, not an extension of anything above: parental/
 guardian consent flows before a minor's data is collected at all, data

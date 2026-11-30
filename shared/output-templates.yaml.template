@@ -18,7 +18,7 @@ templates: []
   #   artifact_type: ""    # cover_letter | application_answer | resume |
   #                          # cold_email | cold_dm | social_reply |
   #                          # social_post
-  #   name: ""              # Kenechukwu's own name for it
+  #   name: ""              # the candidate's own name for it
   #   input_method: ""       # strict_outline | general_instructions |
   #                          # writing_samples
   #   application_mode: ""   # append | replace — independent of input_method

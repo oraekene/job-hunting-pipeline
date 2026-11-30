@@ -100,7 +100,7 @@ CREATE TABLE IF NOT EXISTS profile_monitor_events (
     id                          INTEGER PRIMARY KEY AUTOINCREMENT,
     channel                      TEXT NOT NULL,    -- linkedin | github | portfolio | blog | other
     checked_at                    TIMESTAMP NOT NULL,
-    diff_summary                  TEXT NOT NULL,    -- Kenechukwu-readable, e.g. "2 new
+    diff_summary                  TEXT NOT NULL,    -- the candidate-readable, e.g. "2 new
                                                      -- merged PRs on repo X"
     surfaced_to_context_architect  INTEGER DEFAULT 0,
     surfaced_at                   TIMESTAMP
@@ -108,7 +108,7 @@ CREATE TABLE IF NOT EXISTS profile_monitor_events (
 
 -- 15-interview-prep: post-interview debrief, distinct from the outcome
 -- fields already on applications (those are status/timing; this is
--- Kenechukwu's own qualitative read, the exact kind of detail the README's
+-- the candidate's own qualitative read, the exact kind of detail the README's
 -- "cross-session recall" section already flags as easy to lose).
 CREATE TABLE IF NOT EXISTS interview_debrief (
     id                          INTEGER PRIMARY KEY AUTOINCREMENT,

@@ -2,7 +2,7 @@
 """Debug: check Wellfound HTML for PM job listings."""
 import re
 
-html_path = "C:/Users/rotim/AppData/Local/hermes/cache/web/wellfound-jobs-today.html"
+html_path = "C:$HOME/AppData/Local/hermes/cache/web/wellfound-jobs-today.html"
 with open(html_path, 'r', errors='replace') as f:
     content = f.read()
 

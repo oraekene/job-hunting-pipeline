@@ -131,7 +131,7 @@ def _role_context(app: dict) -> str:
 def build_resume_customizer_example(app: dict) -> dict:
     task_input = (
         f"Tailor resume bullets for a {_role_context(app)} posting. "
-        f"The role's keyword-match score against Kenechukwu's base resume was "
+        f"The role's keyword-match score against the candidate's base resume was "
         f"{app.get('keyword_match_score', 'unknown')}."
     )
     expectations = []
@@ -153,7 +153,7 @@ def build_resume_customizer_example(app: dict) -> dict:
             f"(this application quantified {app['quantified_bullet_count']} bullets)"
         )
     if app.get("values_alignment_included"):
-        expectations.append("include a brief values-alignment note tied to something Kenechukwu has actually done")
+        expectations.append("include a brief values-alignment note tied to something the candidate has actually done")
     expected_behavior = (
         "A resume tailoring pass that: " + "; ".join(expectations) + ". "
         "This combination of tactics is drawn from a real application that "
@@ -183,7 +183,7 @@ def build_cover_letter_example(app: dict) -> dict:
     if app.get("recruiter_named"):
         expectations.append("address the recruiter by name when one was findable")
     if app.get("values_alignment_included"):
-        expectations.append("connect a stated company value to something concrete Kenechukwu has done")
+        expectations.append("connect a stated company value to something concrete the candidate has done")
     expected_behavior = (
         "A cover letter that: " + "; ".join(expectations) + ". Drawn from a real "
         f"application that received a {app['response_type']}."
@@ -202,7 +202,7 @@ def build_application_qa_example(app: dict) -> dict:
         f"Answer a free-text application question for a {_role_context(app)} posting, "
         f"selecting the best-fit STAR story and weaving in relevant keywords."
     )
-    expectations = ["write in Kenechukwu's own voice, not generic corporate phrasing"]
+    expectations = ["write in the candidate's own voice, not generic corporate phrasing"]
     if (app.get("exact_phrase_count") or 0) > 0:
         expectations.append("weave in exact JD terminology naturally where a [PASS] tactic supports it")
     if app.get("structure_mirrored"):

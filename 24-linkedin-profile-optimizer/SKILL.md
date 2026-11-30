@@ -1,6 +1,6 @@
 ---
 name: job-hunting-linkedin-profile-optimizer
-description: "Audit and optimize Kenechukwu's LinkedIn profile"
+description: "Audit and optimize the candidate's LinkedIn profile"
 metadata:
   hermes:
     tags: [job-hunting, linkedin, outward-facing]
@@ -17,17 +17,17 @@ metadata:
 
 ## When this skill applies
 
-Use this skill when Kenechukwu wants his LinkedIn profile audited or optimized
+Use this skill when the candidate wants his LinkedIn profile audited or optimized
 — full-profile review against the actual memory bank (STAR bank,
 domain-knowledge, shared/pitch-catalog.yaml's confirmed personas,
 target-profile.yaml) to check whether the profile itself converts a
 visitor in the first few seconds, the way a landing page would. Produces
 a structured audit (headline, About, Featured, Experience descriptions,
 keyword coverage) plus specific rewrite drafts — never edits the live
-profile without Kenechukwu's explicit approval per change. A genuinely new
+profile without the candidate's explicit approval per change. A genuinely new
 feature, not an extension of 14-social-discovery-outreach or
 17-cold-prospecting — those skills draft messages *to* other people;
-this skill drafts Kenechukwu's own profile, a different artifact with a
+this skill drafts the candidate's own profile, a different artifact with a
 different owner and a different execution model.
 
 ## Why this is its own skill, not folded into 14 or 17
@@ -35,7 +35,7 @@ different owner and a different execution model.
 Everything else in the social-outreach/prospecting family produces
 content aimed *at* someone else, gated by the platform-capability
 matrix's send-tier logic because sending to a stranger is the risky
-part. Editing Kenechukwu's own profile isn't a "send" in that sense at all —
+part. Editing the candidate's own profile isn't a "send" in that sense at all —
 there's no recipient, no ToS automation risk in the same category
 (LinkedIn's §8.2 restriction is about automating messaging/connection-
 requests/scraping *directed at other members*, not about a member
@@ -55,21 +55,21 @@ visitor actually encounters them:
    photo's quality, but it can flag if the headline is doing the
    headline's actual job: LinkedIn's default (auto-filled from current
    title/employer) is the single most common failure mode, and it says
-   *what Kenechukwu's employer calls him*, not what he can do for a visitor.
+   *what the candidate's employer calls him*, not what he can do for a visitor.
    Checked against `shared/pitch-catalog.yaml`'s confirmed `held`
    entries — does the headline let a stranger self-identify as the
    `persona.who` for at least the primary offering within one read?
 2. **About section (the next ~10 seconds, if the headline earned it)**
    — checked for: does the first line work if nothing after it gets
    read (most visitors don't scroll the full section); does it name
-   who Kenechukwu helps and how, not just list credentials; does it use
+   who the candidate helps and how, not just list credentials; does it use
    `persona.language_they_use` from any confirmed persona rather than
    generic industry-speak; is there a clear, single next step at the
    end (not a hard pitch — an easy one, matching `cold-dm-content-
    formula.md`'s ask-phrasing register even though this isn't outreach).
 3. **Featured section** — flags if empty or stale (a landing page with
    no proof points). Suggests candidates from `star-story-bank.md`/
-   confirmed catalog entries' `evidence` fields — things Kenechukwu has
+   confirmed catalog entries' `evidence` fields — things the candidate has
    already validated as true and worth surfacing, not new claims
    invented for the profile.
 4. **Experience descriptions + keyword coverage** — checked against
@@ -77,29 +77,29 @@ visitor actually encounters them:
    title variants and `target-profile.yaml`, since this is also what
    recruiter search actually indexes on — an under-optimized profile
    doesn't just fail the 3-second test, it fails to surface in search
-   at all for titles Kenechukwu would actually want to be found under.
+   at all for titles the candidate would actually want to be found under.
 
 ## Multiple personas, one profile — the actual tension, named directly
 
-Kenechukwu's catalog has multiple confirmed offerings with different personas
+the candidate's catalog has multiple confirmed offerings with different personas
 (`17-cold-prospecting/references/ideal-client-persona.md`). A LinkedIn
 profile is one artifact, and trying to speak to every persona equally
 in it tends to speak clearly to none — the same "narrowing makes
 everything else work" reasoning the personas themselves are built on.
-Default recommendation, surfaced as a choice for Kenechukwu rather than
+Default recommendation, surfaced as a choice for the candidate rather than
 decided silently: **optimize the headline/About primary framing for
 whichever catalog entry is `category: held` and currently getting the
 most outreach volume/reply-rate traction** (per `11-analytics-and-
 learning`, once there's data), with `adjacent` offerings represented in
 Featured/Experience rather than competing for the headline's limited
-attention. If Kenechukwu wants a different weighting, that's his call to
+attention. If the candidate wants a different weighting, that's his call to
 make explicitly, not an inference this skill draws on its own.
 
 ## Process
 
-1. **Input**: Kenechukwu shares his current profile (screenshot, pasted text,
+1. **Input**: the candidate shares his current profile (screenshot, pasted text,
    or a `computer-use`-driven read of his own logged-in profile page —
-   this is Kenechukwu's own profile, so the model-3 session-driven read from
+   this is the candidate's own profile, so the model-3 session-driven read from
    `shared/site-access-model.md` applies with none of that file's
    messaging-specific caution, since nothing here contacts another
    member).
@@ -113,13 +113,13 @@ make explicitly, not an inference this skill draws on its own.
    keyword additions per section. Every claim in a draft still traces
    to something in the memory bank (STAR bank, confirmed catalog
    entries) — Rule 2's no-claim-without-evidence discipline applies to
-   Kenechukwu's own profile exactly as it applies to a resume, since a
+   the candidate's own profile exactly as it applies to a resume, since a
    profile is also a fact-bearing document about him, not campaign
    copy exempt from the fidelity check.
-4. **Confirm, then execute** — Kenechukwu reviews and approves each section's
+4. **Confirm, then execute** — the candidate reviews and approves each section's
    draft individually (not a single blanket "approve the whole
    profile" — same per-item approval spirit as everything else this
-   package gates). On approval, execution is either Kenechukwu pasting it in
+   package gates). On approval, execution is either the candidate pasting it in
    himself, or `computer-use` filling the specific approved field on
    his own logged-in profile-edit page — approved-then-executed, same
    shape as `10-approval-and-submit`'s form-fill, not auto-applied.
@@ -137,7 +137,7 @@ platform-matrix re-verify) as a staleness check, not a weekly cron.
 
 - Doesn't touch photo/banner image selection or quality — outside what
   Hermes can meaningfully evaluate visually at the fidelity this
-  package holds text claims to; flagged as a gap for Kenechukwu to judge
+  package holds text claims to; flagged as a gap for the candidate to judge
   himself, not silently skipped without mention.
 - Doesn't auto-apply anything — every field-level change is its own
   approval, per the process above.

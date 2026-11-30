@@ -7,7 +7,7 @@ import re
 from datetime import datetime, timezone
 
 # Read the RemoteOK JSON cache file
-cache_file = '/c/Users/rotim/AppData/Local/hermes/cache/web/remoteok.com-c064fd7833.md'
+cache_file = '/c$HOME/AppData/Local/hermes/cache/web/remoteok.com-c064fd7833.md'
 
 with open(cache_file, 'r') as f:
     content = f.read()

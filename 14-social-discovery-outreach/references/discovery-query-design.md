@@ -1,6 +1,6 @@
 # Discovery Query Design
 
-How `social_listening` actually decides what to search for. Kenechukwu's own
+How `social_listening` actually decides what to search for. the candidate's own
 framing is the right one to start from: social posts don't use job-board
 language, the phrasing space indicating "I need someone" is close to
 unbounded, and a fixed keyword list will systematically miss the
@@ -10,7 +10,7 @@ thread. Query generation has to be genuinely creative, not just broad.
 
 ## Three sources, always coexisting
 
-### 1. Manual (Kenechukwu-set)
+### 1. Manual (the candidate-set)
 
 Exact queries, hashtags, subreddits, or accounts to watch — entered
 directly, full control, no generation involved. Always available
@@ -19,10 +19,10 @@ fallback that gets deprecated once auto-generation works.
 
 ### 2. Hermes-generated
 
-Drafted from Kenechukwu's full profile (`target-profile.yaml`'s titles/
+Drafted from the candidate's full profile (`target-profile.yaml`'s titles/
 variants, `domain-knowledge.md`, the STAR bank) — not literal keyword
 matching against his title, deliberately expansive: role synonyms,
-task-phrased variants ("need someone who can build X" for a skill Kenechukwu
+task-phrased variants ("need someone who can build X" for a skill the candidate
 has, not just "hiring for X"), industry-specific phrasing, and informal/
 oblique phrasings a recruiter would never use but an individual founder
 or small-team lead might. Generation should explicitly optimize for
@@ -33,13 +33,13 @@ worse failure mode here.
 
 ### 3. Example-guided
 
-Kenechukwu pastes real posts he's seen — leads, near-misses, or even posts he
+the candidate pastes real posts he's seen — leads, near-misses, or even posts he
 wishes had been caught earlier. Hermes generates queries by
 **generalizing the pattern**, not by re-searching the example's literal
 words: if the example is "ugh I really need someone who can just take
 this off my plate, anyone free?", the useful generalization is the
 *shape* (informal, first-person overwhelm framing, no job-posting
-vocabulary at all) applied across Kenechukwu's own skill areas, not a query
+vocabulary at all) applied across the candidate's own skill areas, not a query
 for that exact sentence. This is the source most directly responsive to
 "the model has to be broadly creative" — real examples are the best
 grounding for what "broad" should actually mean for this specific
@@ -48,7 +48,7 @@ Hermes-generated alone.
 
 ## Self-improvement loop — recommended, tying into what already exists
 
-Kenechukwu's own instinct here is right, and it's not a new mechanism to
+the candidate's own instinct here is right, and it's not a new mechanism to
 build — it's the same propose-and-approve loop `11-analytics-and-
 learning` already runs for tactics, applied to queries instead. Track,
 per query: posts returned, how many cleared CTA classification as
@@ -61,7 +61,7 @@ proposed for retirement or rewording; high-yield ones get proposed as
 templates for generating *more* queries in the same shape — same
 `skill_self_edits` staging, same "propose, don't silently change,"
 regardless of source (auto-generated queries get tuned automatically;
-Kenechukwu's own manual queries get the same performance visibility but are
+the candidate's own manual queries get the same performance visibility but are
 never auto-edited without him choosing to accept a suggestion — his
 queries are his queries).
 

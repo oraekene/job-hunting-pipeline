@@ -91,7 +91,7 @@ KEYWORD_JSON = {
     "recommendation": "Honest gaps remain.",
 }
 
-RESUME_MATCH = """# Resume Match Analysis - FixtureCorp vs Kenechukwu Oraelosi
+RESUME_MATCH = """# Resume Match Analysis - FixtureCorp vs the candidate
 
 ## Overall Match Score: 53%
 
@@ -162,13 +162,13 @@ COVER_LETTER = """Hi FixtureCorp team,
 
 I have owned product strategy end to end, from discovery through launch.
 
-Kenechukwu Oraelosi
+the candidate
 """
 
 APPLICATION_QA = """# Application Q&A - FixtureCorp
 
 ## Q1: Why this role?
-Answer draft pending Kenechukwu's input.
+Answer draft pending the candidate's input.
 """
 
 JD_ANALYSIS = """# JD Analysis - FixtureCorp | Principal Product Manager
@@ -195,7 +195,7 @@ def make_docx(path):
 </Relationships>"""
     document = """<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
-  <w:body><w:p><w:r><w:t>Kenechukwu Oraelosi - Product Manager</w:t></w:r></w:p></w:body>
+  <w:body><w:p><w:r><w:t>the candidate - Product Manager</w:t></w:r></w:p></w:body>
 </w:document>"""
     with zipfile.ZipFile(path, "w") as z:
         z.writestr("[Content_Types].xml", content_types)

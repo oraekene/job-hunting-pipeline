@@ -18,7 +18,7 @@ metadata:
 
 Use this skill to produce a fully tailored, ATS-formatted resume for a specific job posting, using the keyword analysis JSON, the JD analysis, and the match analysis. Triggers: 'customize my resume for this job', 'tailor my CV', or being handed the outputs of 02-04 by the orchestrator. Do NOT use this to write the cover letter (06-cover-letter) or to decide whether a risky tactic is evidence-backed (that already happened one step earlier, in 09-risk-tactics-gate — this skill only applies tactics that already passed the gate).
 
-Origin: Kenechukwu's original "Chat 3B," restructured around the Splendor
+Origin: the candidate's original "Chat 3B," restructured around the Splendor
 thread's tactics, and **the output format is changed on purpose** — see
 "Format change" below, it's the most important edit in this file.
 
@@ -75,10 +75,10 @@ stripped under `strict` mode; that means don't use it, full stop:
 - **Terminology swaps**: resume says "GitHub," JD wants "Git" → use the
   JD's exact term.
 - **Exact-phrase mirroring (Splendor thread)**: where the gate confirms
-  Kenechukwu genuinely has the skill, use the JD's exact wording rather than a
+  the candidate genuinely has the skill, use the JD's exact wording rather than a
   paraphrase — e.g. if the posting says "Strong SQL skills, with the
   ability to query, join, and manipulate large and complex datasets,"
-  and Kenechukwu's evidence supports it, that phrase (or the operative clause
+  and the candidate's evidence supports it, that phrase (or the operative clause
   of it) goes in verbatim. Do not get creative with synonyms here — ATS
   matching is literal, and paraphrasing loses the match.
 - **Priority 3 (Hard Skills)**: explicitly add to Skills section or
@@ -93,7 +93,7 @@ stripped under `strict` mode; that means don't use it, full stop:
 ## Phase 2 — Structural mirroring (Splendor thread)
 
 If the JD analysis (`02-jd-parser`) captured named section headers
-(e.g. "Data Governance & Quality"), and Kenechukwu has genuinely relevant
+(e.g. "Data Governance & Quality"), and the candidate has genuinely relevant
 experience for that category, create a matching section using that exact
 header instead of a generic chronological layout. This does two things:
 satisfies ATS structural keyword matching, and makes the human reviewer's
@@ -103,7 +103,7 @@ asked for.
 ## Phase 3 — Role title alignment (Splendor thread, gated)
 
 If `09-risk-tactics-gate` has cleared the title change — either a genuine
-`[PASS]` because Kenechukwu's actual responsibilities in his current/most
+`[PASS]` because the candidate's actual responsibilities in his current/most
 relevant role genuinely match the target title, or an `[UNVERIFIED]` tag
 under `balanced`/`embellish` mode — the resume's job title line may be
 adjusted toward the posting's title (e.g. "Data Governance Specialist" if
@@ -111,13 +111,13 @@ that's what he applied for and, for a `[PASS]`, what he actually did).
 **This skill never makes that call itself** — it only applies a title
 change the gate already cleared, tagged the way the gate returned it, and
 it always keeps a `title_original` / `title_displayed` pair in the
-application record so the difference is visible to Kenechukwu at approval time,
+application record so the difference is visible to the candidate at approval time,
 not buried.
 
 ## Phase 4 — Values alignment section (Splendor thread)
 
 If `02-jd-parser` captured stated company values, add a short "Values
-Alignment" section: one line per value, connecting it to something Kenechukwu
+Alignment" section: one line per value, connecting it to something the candidate
 has actually done (pull from the STAR bank / memory, don't invent). Skip
 this section entirely if the posting states no values — don't manufacture
 one.
@@ -127,7 +127,7 @@ one.
 Every major bullet should carry a number where the evidence supports one
 — percentage, dollar amount, time saved, records processed, team size,
 scope. If memory has an estimate rather than an exact figure, say so
-plainly to Kenechukwu rather than presenting an estimate as measured fact.
+plainly to the candidate rather than presenting an estimate as measured fact.
 This is what `07-context-architect`'s Quantification gate exists to make
 possible — if a STAR bank entry lacks a number, that's a memory-side gap
 to fix there, not something this skill should paper over at write time.
@@ -172,7 +172,7 @@ before handing off to `09-risk-tactics-gate`. This is a phrasing pass
 only — it strips generic LLM-tell constructions ("leveraged synergies
 to drive," stock transition phrases, the kind of sentence that reads
 fine once and generic the fifth time an ATS reviewer sees it this week)
-and tightens toward how Kenechukwu actually talks, without touching any
+and tightens toward how the candidate actually talks, without touching any
 number, claim, or fact this skill's earlier phases already set. If a
 humanizer suggestion would change what a bullet actually claims (not
 just how it's phrased), don't apply it — that's out of scope for this
@@ -182,7 +182,7 @@ pass and back in `09-risk-tactics-gate`'s territory, not this one's.
 
 A `.docx` file per `references/ats-formatting-rules.md`, plus a short
 change-log (what keywords were added, what title/phrase decisions were
-applied and why) that `10-approval-and-submit` shows Kenechukwu alongside the
+applied and why) that `10-approval-and-submit` shows the candidate alongside the
 file at review time.
 
 ## Fixing a typo without regenerating (S7)
@@ -191,7 +191,7 @@ When `08-application-qa` catches a typo in an already-generated PDF, use
 `productivity/nano-pdf` to edit the text in place rather than
 regenerating the document.
 
-The reason is not speed. Regeneration re-rolls wording Kenechukwu already read
+The reason is not speed. Regeneration re-rolls wording the candidate already read
 and approved — a bullet he signed off on comes back phrased differently,
 and now he has to re-review the whole document to find out what else
 moved. A one-word fix should change one word.

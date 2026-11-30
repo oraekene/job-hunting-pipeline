@@ -5,7 +5,7 @@ Single-context map of the job-hunting pipeline. Read this before exploring.
 ## What this repo is
 
 `github.com/oraekene/job-hunting-pipeline` — a Hermes skill package that turns
-Kenechukwu's job-hunting prompts and tactics into a pipeline: discovers
+the candidate's job-hunting prompts and tactics into a pipeline: discovers
 postings, tailors every application, stops for a one-tap Telegram approval
 before anything is ever sent, and improves over time. **This is the single
 base repository and the only tree Hermes runs the pipeline from.**
@@ -29,7 +29,7 @@ base repository and the only tree Hermes runs the pipeline from.**
 - **Sweep** — a scheduled pass of the pipeline: reconcile, then claim at
   most 3 applications to build.
 - **Stage / staging** — a completed build ready for approval. Nothing is
-  ever sent without Kenechukwu's approval (Rule 1, `shared/pipeline-rules.md`).
+  ever sent without the candidate's approval (Rule 1, `shared/pipeline-rules.md`).
 - **Submit gate** — the one-tap Telegram approval step; enforced by the
   `pre_tool_call` submit-gate hook as the third enforcement layer of Rule 1.
 - **Outbox** — `shared/.outbox/` — JSON records agents write for the

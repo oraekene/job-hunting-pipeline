@@ -19,13 +19,13 @@ They apply to the next one. This file specifies the next one.
 
 ## 1. The distinction the old design was missing
 
-Step 2's gap analysis produces requirements Kenechukwu doesn't yet evidence.
+Step 2's gap analysis produces requirements the candidate doesn't yet evidence.
 Step 3 turns each into a roadmap item. The bullet that was missing:
 **not every gap can be closed outside a role.**
 
 | Class | Definition | Closed by | Example |
 |---|---|---|---|
-| `self_closable` | Acquirable through Kenechukwu's own effort, on his own time, without anyone's permission | A roadmap item | A certification, a shipped side project, a portfolio piece, a published write-up, a language |
+| `self_closable` | Acquirable through the candidate's own effort, on his own time, without anyone's permission | A roadmap item | A certification, a shipped side project, a portfolio piece, a published write-up, a language |
 | `role_gated` | Acquirable **only** by holding a role that grants it | A stepping stone | Direct reports, budget/P&L authority, a regulated-sector reference, vendor-negotiation history, on-call ownership of a production system at scale, board or exec exposure |
 | `tenure_gated` | Acquirable only by elapsed time in a role at a level | Time, in the current role or a hop | "Five years post-qualification", "two full annual planning cycles" |
 | `credential_gated` | Requires a sponsor, employer, or institution to act | Either, depending on who sponsors | Visa sponsorship, security clearance, an employer-funded programme, licensure requiring supervised hours |
@@ -38,9 +38,9 @@ and a plan whose gaps are all `self_closable` does not need one no matter
 how many `job_zone` bands it crosses.
 
 Classification is a judgement call, so it is surfaced, not asserted: each
-requirement's class is shown to Kenechukwu with its reasoning and is
+requirement's class is shown to the candidate with its reasoning and is
 correctable before candidates are generated. A misclassified
-`role_gated` gap produces a plan that quietly cannot work, and Kenechukwu will
+`role_gated` gap produces a plan that quietly cannot work, and the candidate will
 usually spot it faster than the taxonomy will.
 
 ---
@@ -67,7 +67,7 @@ Four independent triggers. **Any one fires the engine**; the old
 4. **Gap density** — the count of unresolved Step 2 requirements exceeds
    `stepping_stone.gap_density_threshold` (default 8). Not a proxy for
    difficulty so much as for planning horizon: a roadmap with fifteen
-   open items is not a plan Kenechukwu can start on Monday, and splitting it at
+   open items is not a plan the candidate can start on Monday, and splitting it at
    a real intermediate role is what makes the first third of it
    actionable.
 
@@ -97,7 +97,7 @@ satisfying **all** of:
 ### 3.2 Two-sided scoring — the core of the engine
 
 A stepping stone is not "the most similar title in between." It has to be
-**reachable from where Kenechukwu is** *and* **carry him toward the target**.
+**reachable from where the candidate is** *and* **carry him toward the target**.
 Those are different measurements and a candidate strong on only one is
 worthless — which is exactly why a single similarity ranking, the thing
 the old bullet implied, cannot produce one.
@@ -107,7 +107,7 @@ For each candidate `S`, between current `C` and target `T`:
 ```
 reachability(C → S)   = transferable_skill_score(C, S)
                         adjusted by the count of S's own requirements
-                        Kenechukwu already evidences, from a gap analysis of
+                        the candidate already evidences, from a gap analysis of
                         S run the same way Step 2 runs one for T
 
 bridge_value(S → T)   = |{ role_gated ∪ credential_gated gaps of T
@@ -139,7 +139,7 @@ Structural provision is evidenced, not assumed: S provides "manages
 people" because S's O*NET tasks/`market_signals` say so, and the
 supporting element is carried forward as `evidence_ref` the same way
 `content-model-overlap.md` §101–115 requires for mode (c) results.
-No bare numbers reach Kenechukwu.
+No bare numbers reach the candidate.
 
 ### 3.3 Depth
 
@@ -150,7 +150,7 @@ in §6 will regenerate it anyway.
 
 Generate a second hop only when the first hop's `residual_gap` still
 trips a trigger from §2. Chain the same scoring: hop 2's `reachability`
-is measured from hop 1, not from Kenechukwu's current position.
+is measured from hop 1, not from the candidate's current position.
 
 ### 3.4 Community-reported paths
 
@@ -184,7 +184,7 @@ histories and nowhere in O*NET.
 ## 4. Validating a candidate — four checks, all disqualifying
 
 A generated path is a hypothesis. These are the checks that stop the
-engine handing Kenechukwu a plausible-reading route that does not work.
+engine handing the candidate a plausible-reading route that does not work.
 
 ### 4.1 Monotonicity — is the hop even worth taking?
 
@@ -199,7 +199,7 @@ door than either end.
 
 ### 4.2 Non-regression — what does the hop cost?
 
-Compare S's `market_signals.salary_band_observed` against Kenechukwu's current
+Compare S's `market_signals.salary_band_observed` against the candidate's current
 `salary_floor` from `shared/dynamic-target-calibration.yaml`.
 
 A stepping stone paying below the current floor is **not disqualified** —
@@ -207,11 +207,11 @@ sector switches and management-track entry both routinely cost money for
 a year or two, and a system that refuses to show that path is less honest
 than one that prices it. But it is never presented silently. It is
 surfaced as an explicit cost with a number attached, the plan records
-`comp_regression_accepted`, and Kenechukwu answers it as its own question
+`comp_regression_accepted`, and the candidate answers it as its own question
 rather than as a detail inside a roadmap.
 
 **Interaction with `seniority_floor` (addendum 13).** That table exists to
-stop discovery surfacing roles below a level Kenechukwu has already held. A
+stop discovery surfacing roles below a level the candidate has already held. A
 deliberate stepping stone below the floor is the one legitimate exception
 to it, and it is exception-by-record rather than by override: the hop
 carries `seniority_floor_exemption = 1`, `01-job-discovery` honours the
@@ -220,14 +220,14 @@ plan is active and `active_search_status = 'searching'`, and the floor
 stays fully in force for everything else. Nothing about the exemption
 survives the plan being abandoned or the hop being achieved.
 
-### 4.3 Market liquidity — does this role exist where Kenechukwu is?
+### 4.3 Market liquidity — does this role exist where the candidate is?
 
 A stepping stone nobody is hiring for is not a plan. Two signals:
 
 - `market_signals.source_count` and `current_title_strings_seen` from the
   taxonomy record — is the title string in current use at all?
 - A live probe: run the candidate title through `01-job-discovery`'s
-  configured sources as a **read-only count**, scoped to Kenechukwu's actual
+  configured sources as a **read-only count**, scoped to the candidate's actual
   location and remote preferences from `target-profile.yaml`. No rows are
   written and nothing enters the queue; this is a census, not a search.
 
@@ -260,7 +260,7 @@ counted too early?
 
 ---
 
-## 5. Per-hop gap analysis — the roadmap Kenechukwu can actually start
+## 5. Per-hop gap analysis — the roadmap the candidate can actually start
 
 **This is the change with the most day-to-day effect.**
 
@@ -281,7 +281,7 @@ With hops present:
 - **The active roadmap is the current hop's roadmap.** Target-level items
   stay visible and stay tracked, in their own section, clearly marked as
   belonging to a later hop. They are not deleted, hidden, or deferred out
-  of the record — they are just not what Kenechukwu is being asked to work on
+  of the record — they are just not what the candidate is being asked to work on
   this month.
 - **An item required by both a hop and the target gets flagged
   `carries_forward`.** These are the highest-leverage items on the whole
@@ -304,7 +304,7 @@ plan.
 | `in_progress` | Actively searching for or working toward this hop |
 | `achieved` | Hop role held, dwell time not yet met |
 | `matured` | Hop held **and** `estimated_dwell_months` elapsed **and** its `role_gated` gaps evidenced — this, not `achieved`, is what closes the hop |
-| `skipped` | Kenechukwu reached the next hop or the target without this one. Not a failure; record it and re-plan |
+| `skipped` | the candidate reached the next hop or the target without this one. Not a failure; record it and re-plan |
 | `substituted` | A different role than the planned one served the same bridging purpose — the common real case. Records `substituted_by_title` and re-scores `bridge_value` against what he actually took |
 | `abandoned` | Deliberately dropped, with a reason |
 
@@ -317,14 +317,14 @@ three months into a hop chosen for a two-year credential.
 
 A stepping-stone path is regenerated, not merely re-scored, when:
 
-- A hop reaches `matured` — Kenechukwu's profile has genuinely changed, and
+- A hop reaches `matured` — the candidate's profile has genuinely changed, and
   every downstream `reachability` and `bridge_value` was computed against
   a profile that no longer exists.
 - A hop is `skipped` or `substituted` — the remaining path assumed a
   different starting point.
 - `16-career-pulse`'s career-event cascade confirms a profile change big
   enough to move a classification in §1 (most often: a `role_gated` gap
-  is now closed because Kenechukwu's current role quietly grew into it — the
+  is now closed because the candidate's current role quietly grew into it — the
   single most common way a stepping stone becomes unnecessary).
 - The target's taxonomy record changes materially on a monthly refresh —
   new required credential, a shifted `job_zone`.
@@ -340,7 +340,7 @@ an answerable question.
 
 ### 6.3 Opportunistic advancement
 
-Kenechukwu takes a role that was on no path. Detect it from the
+the candidate takes a role that was on no path. Detect it from the
 `16-career-pulse` cascade, then score it against every active plan the
 same way any candidate is scored, and report one of three findings, plain
 and unhedged:
@@ -372,7 +372,7 @@ Generate and present **three paths**, always including the direct one:
    the direct path has to be on the table for that answer to be available.
 2. **Recommended hop path** — highest `reachability × bridge_value`.
 3. **Alternative hop path** — the best candidate that differs from (2) on
-   a dimension Kenechukwu might weigh differently: faster but higher residual
+   a dimension the candidate might weigh differently: faster but higher residual
    gap, or slower with a comp regression but a much stronger
    `bridge_value`. A near-identical second-ranked title is not an
    alternative; if no genuinely different path exists, present two and
@@ -394,7 +394,7 @@ existing "Read the journal before advising a move" section. A hop that
 requires two more years in a role `16-career-pulse` shows as stalled and
 unhappy is a materially different proposition from the same hop offered
 to someone content where they are, and the engine should not present the
-first as though it were the second. Evidence for Kenechukwu's judgement, not an
+first as though it were the second. Evidence for the candidate's judgement, not an
 input to a verdict.
 
 ---
@@ -443,20 +443,20 @@ over-trusted.
   taxonomy, today's market signal, and today's profile. A two-hop path is
   a current best route, not a forecast, which is why §6.2 regenerates
   rather than tracks.
-- **It does not know Kenechukwu's constraints.** Family, location, visa,
+- **It does not know the candidate's constraints.** Family, location, visa,
   health, financial runway, and how much risk this particular year can
   absorb are all invisible to it and all frequently decisive. It produces
-  candidates; the constraints are Kenechukwu's, and a path he rejects for
+  candidates; the constraints are the candidate's, and a path he rejects for
   reasons the engine cannot see is not a path the engine got wrong.
 - **It does not write anything.** Rule 5 holds without exception here.
   The engine proposes paths, hops, and gap classifications; every one is
-  confirmed by Kenechukwu, and `07-context-architect` remains the only writer
+  confirmed by the candidate, and `07-context-architect` remains the only writer
   of memory. Nothing reaches `target-profile.yaml`'s `title_variants`
   except through Step 5's explicit question.
 - **It does not model internal moves well.** A promotion or transfer
   inside a current employer is often the cheapest real stepping stone and
   the taxonomy has almost nothing to say about it — internal titles are
   not standardised and internal openings are not posted anywhere it can
-  read. `17-cold-prospecting`'s warm-network path and Kenechukwu's own
+  read. `17-cold-prospecting`'s warm-network path and the candidate's own
   knowledge of his employer are both better sources here, and the engine
   should say so rather than fill the space with a market-derived guess.

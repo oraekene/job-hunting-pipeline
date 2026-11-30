@@ -20,7 +20,7 @@ actually touches running behavior.
 
 ## Why `match_score` isn't a policy lever
 
-Kenechukwu's original framing was thresholds that "keep rising" as the profile
+the candidate's original framing was thresholds that "keep rising" as the profile
 improves — the intuition is right, but the mechanism is cleaner modeled
 as two separate things than as one number that drifts:
 
@@ -32,7 +32,7 @@ as two separate things than as one number that drifts:
    No calibration logic required for this part; it falls out of how
    `03-resume-match` already works.
 2. **The threshold is a policy stance**, not a measurement. "70% and up"
-   is Kenechukwu (or, in `auto`/`hybrid` mode, the schedule below) deciding
+   is the candidate (or, in `auto`/`hybrid` mode, the schedule below) deciding
    where the bar sits — a genuinely separate decision from how any one
    job happens to score against him today.
 
@@ -42,9 +42,9 @@ same mechanism, you'd get a system where getting better at your job
 never actually opens up more roles, because the bar chases the score
 upward in lockstep. Separating them means profile growth does what it
 should — surface previously-out-of-reach roles as newly in-reach — while
-the threshold stays a lever Kenechukwu (or the schedule) controls independently.
+the threshold stays a lever the candidate (or the schedule) controls independently.
 
-## Worked example, using Kenechukwu's own numbers
+## Worked example, using the candidate's own numbers
 
 A posting scores 60% today, `title_delta: +1` (mildly overqualified —
 see below), sitting in the stretch band (50-70) under `balanced`
@@ -71,7 +71,7 @@ Proposed here as two independent axes, deliberately not blended into one
 opaque number, so an approval message can say *which* kind of
 overqualified a role is instead of just flagging it:
 
-**`title_delta`** = Kenechukwu's current O*NET job_zone (already computed by
+**`title_delta`** = the candidate's current O*NET job_zone (already computed by
 `07-context-architect` as part of building his profile embedding for
 `title-taxonomy.md`'s Phase 1.5) minus the posting's job_zone (from the
 taxonomy record if the title's in it, or `02-jd-parser`'s own seniority
@@ -80,7 +80,7 @@ read otherwise).
 - +1 = mildly overqualified
 - +2 or more = significantly overqualified
 
-**`comp_delta`** = Kenechukwu's `salary_floor` (or last confirmed comp, if
+**`comp_delta`** = the candidate's `salary_floor` (or last confirmed comp, if
 higher) minus the posting's disclosed/estimated salary, as a percentage.
 Tracked separately from `title_delta` because the two genuinely diverge:
 a loosely-titled role can pay fine despite looking senior on paper, and a
@@ -108,7 +108,7 @@ work?"** It already exists, just not framed as "scoring" — it's
 `07-context-architect/references/title-taxonomy.md`: an O*NET-anchored
 (plus ESCO, plus live market-signal crawl) database of tens of thousands
 of real title strings, each with a `job_zone` seniority band, queried by
-embedding similarity against Kenechukwu's own profile (STAR bank +
+embedding similarity against the candidate's own profile (STAR bank +
 domain-knowledge + resume). Every suggestion is confirm-before-write
 (Rule 5) and tagged with the specific evidence that produced it. This
 file's job isn't to replace that system — it's to (a) give it a
@@ -121,14 +121,14 @@ monthly/quarterly refresh cadence.
 inference — see `16-career-pulse/SKILL.md`'s "Tracking employment
 status" section. Soft signals (an accepted-offer outcome, something said
 in passing, a long quiet stretch) only ever justify *asking*, and the
-answer is written only once Kenechukwu confirms it, same as every other memory
+answer is written only once the candidate confirms it, same as every other memory
 fact.
 
 **"Manual or automatic calibration?"** Both, as `calibration_mode` —
-`manual` and `auto` are the two ends Kenechukwu described, `hybrid` is the
+`manual` and `auto` are the two ends the candidate described, `hybrid` is the
 recommended default and isn't a compromise so much as reapplying a
 pattern this pipeline already trusts: `11-analytics-and-learning`
-already proposes-and-stages skill edits for Kenechukwu's approval rather than
+already proposes-and-stages skill edits for the candidate's approval rather than
 silently rewriting other skills' behavior (`skill_self_edits`). Threshold
 recalibration is the same kind of self-tuning claim about "what's
 working," so it gets the same treatment rather than a new, less-audited

@@ -18,7 +18,7 @@ Three subcommands:
 
 Read-only except for `record` and `seed`. Never writes to memory, never
 touches an application row — this is instrumentation, and Rule 5 owns
-what may write facts about Kenechukwu.
+what may write facts about the candidate.
 
 Usage:
   python cron/executions.py --db ../shared/applications.db record --job 1 \

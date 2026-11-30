@@ -2,7 +2,7 @@
 """Live discovery scan — fetches from accessible sources, dedupes against DB, cheap-filters against target profile."""
 import sqlite3, json, re, datetime, urllib.request, urllib.parse, sys, os
 
-SKILL_ROOT = r"C:/Users/rotim/AppData/Local/hermes/skills/job-hunting"
+SKILL_ROOT = r"C:$HOME/AppData/Local/hermes/skills/job-hunting"
 DB_PATH = f"{SKILL_ROOT}/shared/applications.db"
 TARGET_PATH = f"{SKILL_ROOT}/shared/target-profile.yaml"
 GATE_PATH = f"{SKILL_ROOT}/shared/.discovery_gate_state.json"

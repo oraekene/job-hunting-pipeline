@@ -39,12 +39,12 @@ optional, or only matters once a specific addendum feature gets used.
   is a fine default.
 - `fidelity_mode` — **SIMPLE to have a value** (every application needs
   one), but genuinely **defaults to `strict` without being asked** if
-  Kenechukwu doesn't have a strong preference — Phase 0.5 already documents 
+  the candidate doesn't have a strong preference — Phase 0.5 already documents 
   this exact default behavior.
 - `discovery_mode` — **SIMPLE to have a value**, defaults to 
   `poll_only`.
 - `discovery_title_filter` — **SIMPLE**, defaults to `false` so discovery
-  accepts every non-empty title. Set it to `true` only when Kenechukwu
+  accepts every non-empty title. Set it to `true` only when the candidate
   confirms a title gate.
 - `title_variants` — **ADVANCED** when `discovery_title_filter` is `false`.
   The entries remain confirmed preferences for title taxonomy, career
@@ -126,7 +126,7 @@ optional, or only matters once a specific addendum feature gets used.
 - Journal cadence — **ADVANCED**, defaults to a reasonable few-times- 
   a-week rhythm if never explicitly set.
 - Explicit-channel monitoring list (which profiles to watch) —
-  **ADVANCED**, empty list is valid — nothing to monitor until Kenechukwu
+  **ADVANCED**, empty list is valid — nothing to monitor until the candidate
   names something. 
 - Voice STT/TTS provider (`stt.provider`/`local.model`/`tts.provider`) 
   — **ADVANCED**, `local`/`small`/`edge` (free, no API key) is a 
@@ -145,7 +145,7 @@ pipeline preference.
 ## `shared/output-templates.yaml` (owned by `21-output-templates`)
 
 - Every named template — **ADVANCED**, and never even a default-empty
-  question at onboarding: this is authored entirely on Kenechukwu's own
+  question at onboarding: this is authored entirely on the candidate's own
   initiative, whenever he wants a specific structure for a specific 
   kind of output, not something onboarding proactively elicits like it
   does `title_variants` or `fidelity_mode`. Empty is the correct 
@@ -156,7 +156,7 @@ pipeline preference.
 - Connecting a paid provider API key — **ADVANCED**, entirely opt-in, 
   never elicited proactively (same posture as `output-templates.yaml` 
   above). The free-tier cascade works with zero connected keys; paid 
-  providers only ever become reachable once Kenechukwu explicitly connects
+  providers only ever become reachable once the candidate explicitly connects
   one via `22-contact-enrichment/references/api-key-setup.md`'s flow.
 - `tier3_monthly_budget_usd` — **ADVANCED**, defaults to `$0` (Tier 3 
   spend is opt-in by design, not a setting onboarding surfaces). 

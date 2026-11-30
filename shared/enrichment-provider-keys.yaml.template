@@ -1,5 +1,5 @@
 # shared/enrichment-provider-keys.yaml — which paid enrichment
-# providers Kenechukwu has connected, and where the actual credential lives.
+# providers the candidate has connected, and where the actual credential lives.
 # Stores a 1Password item reference only, never a raw key value — see
 # 22-contact-enrichment/references/api-key-setup.md for the full setup
 # flow (uses the official Hermes `security/1password` optional skill).

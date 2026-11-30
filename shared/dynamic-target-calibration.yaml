@@ -1,19 +1,19 @@
 # shared/dynamic-target-calibration.yaml — governs how strict/loose the
 # pipeline is about what counts as "worth staging," and how that
 # strictness is allowed to move over time.
-# Copy of template, seeded with confirmed values for Kenechukwu Oraelosi.
+# Copy of template, seeded with confirmed values for the candidate.
 
 calibration_mode: "hybrid"
-#   manual - only Kenechukwu's confirmed edits move anything. Nothing here changes on its own.
+#   manual - only the candidate's confirmed edits move anything. Nothing here changes on its own.
 #   auto   - system recalculates thresholds on schedule and applies directly, logged for audit.
 #   hybrid - (recommended) system recalculates on schedule, but every proposed
 #            change is staged into skill_self_edits — same pattern as
 #            11-analytics-and-learning's skill-edit proposals — and only takes
-#            effect once Kenechukwu approves. Auto's math, manual's control.
+#            effect once the candidate approves. Auto's math, manual's control.
 
 match_score:
   minimum: 65          # lowered from 70 because profile_stage is returning_after_gap
-                        # and Kenechukwu is targeting mid-level with openness to junior/entry.
+                        # and the candidate is targeting mid-level with openness to junior/entry.
   stretch:
     enabled: true
     floor: 50           # 50-65 = stretch band, flagged [STRETCH] for review
@@ -26,7 +26,7 @@ overqualification_tolerance: "balanced"
 employment_status: "between_roles"
   # unemployed | between_roles | returning_after_gap | freelance_between_contracts
   # | employed | unspecified
-  # Written by 16-career-pulse's periodic check-in, confirmed by Kenechukwu.
+  # Written by 16-career-pulse's periodic check-in, confirmed by the candidate.
   # Set to returning_after_gap per onboarding.
 
 status_changed_at: "2026-08-06T00:00:00Z"
@@ -54,7 +54,7 @@ auto_relax_schedule:
     overqualification_tolerance: "relaxed"
     also_widen_title_taxonomy_similarity_threshold: true
     note: "A year+ gap doesn't mean widen numeric gates further — it means
-      prompt Kenechukwu to re-examine profile currency (recent skills/projects,
+      prompt the candidate to re-examine profile currency (recent skills/projects,
       updated STAR bank). The profile, not the thresholds, is what ages."
 
 recalibration_log:

@@ -1,6 +1,6 @@
 # Title Taxonomy — Full JD-Profile Database for Adjacent-Title Expansion
 
-Origin: Kenechukwu's request that Phase 1.5's adjacent-title expansion not just
+Origin: the candidate's request that Phase 1.5's adjacent-title expansion not just
 match on title strings, but cross-reference his actual skills, scope, and
 experience against full job profiles per title — requirements, skills,
 seniority level, experience/education level, and other traits, at a scale
@@ -57,11 +57,11 @@ basic access) is the right anchor:
   titles — the database crosswalks each occupation to its actual
   alternate/sample titles, so the ~1,000 structured occupations expand to
   well over 50,000 specific title strings without any crawling at all.
-- Each occupation already carries almost everything Kenechukwu asked for in a
+- Each occupation already carries almost everything the candidate asked for in a
   "full profile": Tasks, Knowledge, Skills, Abilities, Work Activities,
   Work Context, Job Zone (a five-to-four-level education/experience/
   training banding — exactly the "seniority level" and "experience/
-  education requirements" fields Kenechukwu wants), and Related Occupations.
+  education requirements" fields the candidate wants), and Related Occupations.
 - It already does frequency-based market signal for one specific field:
   "Hot Technologies" are software/tools flagged specifically because
   they show up often in real employer job postings — this is O*NET's own
@@ -74,7 +74,7 @@ basic access) is the right anchor:
   instantaneous, but far more current than "static reference book."
 - It crosswalks to **ESCO** (the EU's multilingual skills/competences/
   occupations classification) directly — worth pulling in specifically
-  for non-US postings or when Kenechukwu's search expands outside the US/UK,
+  for non-US postings or when the candidate's search expands outside the US/UK,
   since ESCO's skills taxonomy is built to be language-independent in a
   way O*NET's isn't.
 
@@ -88,7 +88,7 @@ the validated base.
 
 ## Layer 2 — market-freshness enrichment via the existing crawl
 
-For each O*NET occupation Kenechukwu might plausibly care about (filtered by
+For each O*NET occupation the candidate might plausibly care about (filtered by
 relevance the same way Phase 1.5 already filters the question bank —
 don't enrich occupations wildly outside his domain), run the *existing*
 crawl infrastructure against its representative title strings:
@@ -161,7 +161,7 @@ it, both genuinely available, with a real tradeoff between them:
 
 **Recommendation: `fastembed` + `sqlite-vec`**, specifically for
 consistency with how the rest of this pipeline is built, not because
-Chroma is worse in general. If Kenechukwu is already comfortable with Chroma
+Chroma is worse in general. If the candidate is already comfortable with Chroma
 for something else, that's a fine reason to prefer it instead — this
 isn't a close-call-either-way situation reversed by convenience.
 
@@ -178,7 +178,7 @@ pip install fastembed sqlite-vec
 
 ## The actual cross-reference (Phase 1.5's adjacent-title expansion)
 
-1. Build one embedding from Kenechukwu's current `domain-knowledge.md` +
+1. Build one embedding from the candidate's current `domain-knowledge.md` +
    STAR-bank entries + resume — same embedding model as above, so the
    vectors are comparable.
 2. Query the `sqlite-vec` table for the top-K nearest title profiles by
@@ -238,7 +238,7 @@ The rule is precedence by evidence strength, strongest first:
 
 | Precedence | `source` | Why it wins |
 |---|---|---|
-| 1 | `held` | Kenechukwu actually held this title. Not a suggestion. |
+| 1 | `held` | the candidate actually held this title. Not a suggestion. |
 | 2 | `applied` | He chose to apply under it — a decision already made. |
 | 3 | `path_planned` | A deliberate target from a confirmed career-path plan. Intentional, but prospective. |
 | 4 | `taxonomy_suggested` | Inferred from embedding similarity. Weakest, and the only one nobody decided. |
@@ -250,7 +250,7 @@ Three consequences:
   later actually held becomes `held` — the record should reflect that.
 - **A weaker source never overwrites a stronger one**, and never
   re-proposes a title already present at higher precedence. Silently
-  dropping it is correct here: re-asking about a title Kenechukwu already
+  dropping it is correct here: re-asking about a title the candidate already
   confirmed is noise, not diligence.
 - **Same-precedence collisions in one batch collapse to one proposal**
   with both rationales shown, not two confirmations for one title.
@@ -262,7 +262,7 @@ path that writes `title_variants` unattended.
 ### A fourth `source` value
 
 `title_variants` entries may now carry `source: path_planned` alongside
-`held` / `applied` / `taxonomy_suggested`. It is proposed when Kenechukwu
+`held` / `applied` / `taxonomy_suggested`. It is proposed when the candidate
 deliberately decides to start actively searching for a target he built a
 career path toward (`19-career-path-planner`'s Step 5), rather than
 something the taxonomy noticed by itself or something he has already
@@ -280,14 +280,14 @@ re-crawl):
 
 - **Monthly, automated, staged**: re-pull O*NET's incremental occupation
   updates (it publishes what changed), re-crawl `market_signals` only for
-  occupations Kenechukwu's current target profile actually touches, diff
+  occupations the candidate's current target profile actually touches, diff
   against the live taxonomy, deliver as a digest — never auto-applied.
 - **Quarterly, deliberate**: full re-crawl of `market_signals` across a
-  wider occupation set (not just Kenechukwu's current targets — same
+  wider occupation set (not just the candidate's current targets — same
   "durability across profile pivots" reasoning `question-bank-pipeline.md`
   already uses for its own broad-crawl choice), plus a full O*NET
   database sync if a new full release shipped that quarter.
-- **Immediately, either cadence**: when Kenechukwu's target profile changes
+- **Immediately, either cadence**: when the candidate's target profile changes
   significantly, or when Phase 1.5 keeps failing to find a good match for
   a title he mentions by hand — a sign of a genuine coverage gap in the
   taxonomy, not just a search-tuning problem.

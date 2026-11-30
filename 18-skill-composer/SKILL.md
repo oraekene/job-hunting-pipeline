@@ -14,9 +14,9 @@ metadata:
 
 ## When this skill applies
 
-Use this skill when Kenechukwu describes a new workflow he wants this pipeline to handle, or points at a source (a directory, a URL, a walked-through session) and wants it turned into a working addition to the job-hunting skill package — 'turn this into a skill,' 'I want the pipeline to also do X,' or anything where the natural next step is authoring or modifying a SKILL.md. Wraps Hermes's native /learn command rather than reimplementing skill authoring — this skill's own job is entirely about making /learn's output conform to this package's house style and its safety rules, not about generating text from a workflow description, which /learn already does well on its own. Triggers before any file gets written: determine whether the request fits an existing skill's remit (extend via an ADDENDUM.md, this package's established pattern) or genuinely needs a new numbered skill. Never uses /learn's default full-rewrite behavior on an existing hand-tuned SKILL.md — see 'The overwrite risk' below.
+Use this skill when the candidate describes a new workflow he wants this pipeline to handle, or points at a source (a directory, a URL, a walked-through session) and wants it turned into a working addition to the job-hunting skill package — 'turn this into a skill,' 'I want the pipeline to also do X,' or anything where the natural next step is authoring or modifying a SKILL.md. Wraps Hermes's native /learn command rather than reimplementing skill authoring — this skill's own job is entirely about making /learn's output conform to this package's house style and its safety rules, not about generating text from a workflow description, which /learn already does well on its own. Triggers before any file gets written: determine whether the request fits an existing skill's remit (extend via an ADDENDUM.md, this package's established pattern) or genuinely needs a new numbered skill. Never uses /learn's default full-rewrite behavior on an existing hand-tuned SKILL.md — see 'The overwrite risk' below.
 
-Origin: Kenechukwu's request to generalize `/learn` — Hermes's own June 2026
+Origin: the candidate's request to generalize `/learn` — Hermes's own June 2026
 feature for turning a described workflow or pointed-at source into a
 SKILL.md — so that any new capability added to *this* package comes out
 matching its existing conventions well enough to "integrate and work
@@ -76,7 +76,7 @@ direct comparison, not a fuzzy guess):
   mode here — `23` collided once already, between `portfolio-onepager`
   and `linkedin-profile-optimizer`, and was resolved by renumbering the
   latter to `24`.)
-- **Genuinely ambiguous** → ask Kenechukwu directly rather than guessing. A
+- **Genuinely ambiguous** → ask the candidate directly rather than guessing. A
   wrong "modify" decision means a bloated addendum that doesn't belong
   where it landed; a wrong "create" decision means a near-duplicate
   skill competing with an existing one for the same trigger phrases.
@@ -135,17 +135,17 @@ direct comparison, not a fuzzy guess):
 
 ## Step 3 — The safety check every draft goes through
 
-Regardless of modify-or-create, before anything is proposed to Kenechukwu for
+Regardless of modify-or-create, before anything is proposed to the candidate for
 approval:
 
-- **Does this touch Rule 1** (nothing sends/submits without Kenechukwu's
+- **Does this touch Rule 1** (nothing sends/submits without the candidate's
   explicit per-item approval)? If the new capability sends, posts, or
   submits anything anywhere, it must route through the same approval
   discipline `10-approval-and-submit`/`14-social-discovery-outreach`
   already use — never invent a second, lighter-weight approval pattern.
 - **Does this touch Rule 5** (only `07-context-architect` writes
   confirmed facts to memory)? If the new capability could plausibly
-  learn something durable about Kenechukwu, it surfaces a proposal to
+  learn something durable about the candidate, it surfaces a proposal to
   `07-context-architect`, the same way `16-career-pulse` does — it does
   not write to `MEMORY.md`/`USER.md`/`target-profile.yaml` itself.
 - **Does this need a DB or config change?** Draft whichever apply,
@@ -180,11 +180,11 @@ approval pattern applies to this skill too).
 
 **Write through `skill_manage`, with `skills.write_approval` enabled.**
 That stages the edit under `~/.hermes/pending/skills/` rather than
-landing it, and Kenechukwu approves it there. Concretely:
+landing it, and the candidate approves it there. Concretely:
 
 1. The fold is *composed* first — the edit is written into the host
    `SKILL.md` at the point it applies, as a real diff.
-2. That diff is what stages, and that diff is what Kenechukwu approves. He is
+2. That diff is what stages, and that diff is what the candidate approves. He is
    not approving a description of a change; he is approving the change,
    in position, and can see where it went.
 3. Only then does it land. The draft `ADDENDUM.md` is archived under
@@ -220,7 +220,7 @@ theoretical one.
 
 **This is why Step 1 defaults to `ADDENDUM.md` over rewriting an
 existing base file**, and why nothing this skill drafts — new skill or
-addendum — gets written into the live skill directory without Kenechukwu
+addendum — gets written into the live skill directory without the candidate
 reviewing it first, same confirm-before-write posture as everything
 else in this package, applied here to the package's own source code.
 
@@ -230,5 +230,5 @@ Doesn't touch `hermes-agent-self-evolution`'s GEPA optimization pipeline
 (the ICLR 2026 offline optimizer that generates and multi-objective-
 scores skill variants) — that's a separate tool that doesn't run inside
 the Hermes runtime by default, and nothing about this skill's design
-assumes it's installed. If Kenechukwu wants that layered on later, it's a
+assumes it's installed. If the candidate wants that layered on later, it's a
 distinct, larger decision than what this skill covers.

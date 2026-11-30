@@ -6,7 +6,7 @@ Search for the actual data structure in the HTML.
 """
 import re
 
-HTML_PATH = "C:/Users/rotim/AppData/Local/hermes/cache/browser-use/workspace/linkedin_raw.html"
+HTML_PATH = "C:$HOME/AppData/Local/hermes/cache/browser-use/workspace/linkedin_raw.html"
 
 with open(HTML_PATH, "r", encoding="utf-8") as f:
     html = f.read()

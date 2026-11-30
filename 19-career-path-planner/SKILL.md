@@ -15,9 +15,9 @@ metadata:
 
 ## When this skill applies
 
-Use this skill when Kenechukwu wants to plan a path from where he is now to a specific target role — 'what would it take to become a [title]', 'show me a path to more senior roles', 'what jobs could I move into that I've never done', 'what career would actually suit me'. Distinct from 01-job-discovery/03-resume-match, which find and score postings against titles already in target-profile.yaml — this skill is for choosing a NEW target and mapping what closes the gap to it, before it's ever added as something to search for. Offers five ways to land on a target: higher seniority of the current title, an adjacent/variant role at a chosen seniority, a genuinely different role at a chosen seniority (via a real transferable-skills engine, not embedding similarity — see mode (c)), a title Kenechukwu types in directly, or a target suggested by his interests profile regardless of current title (mode (e), the one mode that doesn't require an existing title to anchor from). Produces a gap analysis and a roadmap, not just a title — reuses gap-analysis-engine.md's method and title-taxonomy.md's database for most of what it needs, extended with a new O*NET Content Model overlap engine and a RIASEC interest-fit engine specifically where those weren't the right tool.
+Use this skill when the candidate wants to plan a path from where he is now to a specific target role — 'what would it take to become a [title]', 'show me a path to more senior roles', 'what jobs could I move into that I've never done', 'what career would actually suit me'. Distinct from 01-job-discovery/03-resume-match, which find and score postings against titles already in target-profile.yaml — this skill is for choosing a NEW target and mapping what closes the gap to it, before it's ever added as something to search for. Offers five ways to land on a target: higher seniority of the current title, an adjacent/variant role at a chosen seniority, a genuinely different role at a chosen seniority (via a real transferable-skills engine, not embedding similarity — see mode (c)), a title the candidate types in directly, or a target suggested by his interests profile regardless of current title (mode (e), the one mode that doesn't require an existing title to anchor from). Produces a gap analysis and a roadmap, not just a title — reuses gap-analysis-engine.md's method and title-taxonomy.md's database for most of what it needs, extended with a new O*NET Content Model overlap engine and a RIASEC interest-fit engine specifically where those weren't the right tool.
 
-Origin: Kenechukwu asking directly whether this exists already. Honest
+Origin: the candidate asking directly whether this exists already. Honest
 answer: **not as its own feature.** Real building blocks exist —
 `title-taxonomy.md`'s O*NET-anchored database and embedding search
 (Phase 1.5), `gap-analysis-engine.md`'s confidence-scoring method, and
@@ -36,30 +36,30 @@ Five modes, all ending in one confirmed target title plus its
 
 ### (a) Higher seniority, same title/family
 
-Kenechukwu picks a seniority level above his current one (`job_zone` scale,
+the candidate picks a seniority level above his current one (`job_zone` scale,
 1-5, same axis `title-taxonomy.md` and the calibration addendum already
 use — no second seniority scale invented here). Resolves to the title
-string at that `job_zone` within Kenechukwu's **current occupational
+string at that `job_zone` within the candidate's **current occupational
 family** — the taxonomy record his current title already maps to, one
 or more `job_zone` bands up. Simplest mode: one family, one axis moved.
 
 ### (b) Adjacent/variant role at a chosen seniority
 
-Kenechukwu picks a seniority level first (not necessarily higher — could be
+the candidate picks a seniority level first (not necessarily higher — could be
 lateral), independent of any specific title. This skill queries
 `title-taxonomy.md`'s database for titles **at that `job_zone`**,
-ranked by embedding similarity to Kenechukwu's current title/skills, filtered
+ranked by embedding similarity to the candidate's current title/skills, filtered
 to a **high-similarity band** — genuinely adjacent, not just anything
-at that level. Presents a short list; Kenechukwu picks one. **Worth being
+at that level. Presents a short list; the candidate picks one. **Worth being
 precise about what's new here versus what Phase 1.5 already does**:
 Phase 1.5 (in `07-context-architect`) searches for titles similar to
-Kenechukwu's *skills*, regardless of seniority, to expand what he already
+the candidate's *skills*, regardless of seniority, to expand what he already
 targets. This mode fixes seniority *first*, then searches — a different
 query shape against the same database, not a new database.
 
 ### (c) Genuinely different role at a chosen seniority
 
-Kenechukwu asked directly whether a complete transferable-skills matching
+the candidate asked directly whether a complete transferable-skills matching
 system already existed for this mode. It didn't — `title-taxonomy.md`'s
 existing Phase 1.5 match is whole-profile text-embedding similarity,
 which is the right tool for mode (b) but the wrong one here by
@@ -75,7 +75,7 @@ queries for occupations at the chosen `job_zone` ranked by
 **high `transferable_skill_score` specifically where whole-text
 embedding similarity is low** — that divergence is the actual signal
 mode (c) needs, not an incidental side effect. Presents a short list;
-Kenechukwu picks one, with each candidate's rationale citing the specific
+the candidate picks one, with each candidate's rationale citing the specific
 element-level overlap and its evidence, not a bare similarity number.
 Flagged distinctly from modes (a)/(b) in the output regardless — even a
 principled transferable-skills case is still a bigger leap than "you've
@@ -83,7 +83,7 @@ basically already done a version of this."
 
 ### (d) Manual entry
 
-Kenechukwu types the title directly. Skip the taxonomy search; still resolve
+the candidate types the title directly. Skip the taxonomy search; still resolve
 it against the taxonomy database if a matching record exists (for
 `job_zone` and requirements data), or proceed with a lower-confidence,
 `02-jd-parser`-style seniority read if it doesn't.
@@ -91,16 +91,16 @@ it against the taxonomy database if a matching record exists (for
 ### (e) Suggested by interests — the one mode with no current-title anchor
 
 Modes (a)-(c) all anchor on a current title in some way; mode (d) skips
-the search but still assumes Kenechukwu already knows what he wants. This
+the search but still assumes the candidate already knows what he wants. This
 mode exists for neither of those — added specifically for `20-interests-
 profile`'s target audience, someone who may have no held title to
 anchor from at all. Queries every occupation at a chosen (or
 unspecified — see below) `job_zone` ranked purely by
-`20-interests-profile/references/riasec-mapping.md`'s `interest_fit_score` against Kenechukwu's
+`20-interests-profile/references/riasec-mapping.md`'s `interest_fit_score` against the candidate's
 derived RIASEC vector, independent of both the embedding-similarity and
 transferable-skill scores modes (b)/(c) use. Genuinely a discovery
 mode, not a refinement of an existing idea — the point is surfacing
-targets Kenechukwu might never have thought to search for.
+targets the candidate might never have thought to search for.
 
 **Where "current title" would normally set the seniority anchor**: for
 someone with a real employment history, `job_zone` still defaults from
@@ -108,7 +108,7 @@ the current title as usual. For someone with none, that default doesn't
 exist — `20-interests-profile/references/riasec-mapping.md`'s honest fallback is deriving a
 starting `job_zone` from education level/life stage instead (O*NET's
 own `job_zone` 1-2 bands are explicitly "little or no prior experience"
-territory, a reasonable anchor for this case), surfaced to Kenechukwu as an
+territory, a reasonable anchor for this case), surfaced to the candidate as an
 assumption to confirm or correct, not asserted silently.
 
 **For `target-profile.yaml`'s `profile_stage: first_time` specifically,
@@ -122,7 +122,7 @@ choose a target from a near-empty `title_variants` list.
 ## Step 1.5 — Interest-fit, applied across every mode
 
 Not its own mode — a scoring dimension layered onto whichever mode
-Kenechukwu actually used. Every candidate target, from any of the five modes
+the candidate actually used. Every candidate target, from any of the five modes
 above, gets `20-interests-profile/references/riasec-mapping.md`'s `interest_fit_score`
 attached alongside whatever score got it onto the list in the first
 place (embedding similarity for (b), `transferable_skill_score` for
@@ -139,7 +139,7 @@ scores well on both.
 
 Reuses `gap-analysis-engine.md`'s actual scoring method, pointed at a
 different input than it was originally built for: instead of scoring
-Kenechukwu's existing material against `question_bank.yaml` entries, it scores
+the candidate's existing material against `question_bank.yaml` entries, it scores
 his current profile (STAR bank, domain-knowledge, resume) against the
 **target occupation's own requirements record** (O*NET's skills/
 knowledge/tasks data, where the target resolved to a real taxonomy
@@ -169,13 +169,13 @@ requirement:
   is what decides whether a roadmap item can close the gap at all, or
   whether only a different role can. A `role_gated` gap ("has managed
   people", "has owned a budget") does not belong on a roadmap, because
-  no amount of Kenechukwu's own effort closes it — it belongs to Step 3.5.
+  no amount of the candidate's own effort closes it — it belongs to Step 3.5.
 - **Multi-hop check** — see Step 3.5 below. Previously a single bullet
   keyed off a `job_zone` delta; now a real engine, because the
   intermediate role is the part of a career plan people actually act on.
 - **Pay trajectory**: target's disclosed/estimated compensation band
   (where the taxonomy record or `12-company-research`-style market data
-  has it) against Kenechukwu's current `salary_floor` — a realistic number,
+  has it) against the candidate's current `salary_floor` — a realistic number,
   not a motivational one.
 - **Rough timeline**: qualitative, not a false-precision date — tied to
   how many roadmap items are open and their typical acquisition time,
@@ -200,10 +200,10 @@ close all of it from here" is a real finding, not a failure to produce
 one.
 
 **2. Candidates are scored on two sides, and the scores multiply.** A
-hop has to be reachable from where Kenechukwu is *and* carry him toward the
+hop has to be reachable from where the candidate is *and* carry him toward the
 target. `reachability × bridge_value`, a product rather than a sum, so
 that a candidate closing nothing cannot rank on easiness alone.
-`bridge_value` — of the gaps Kenechukwu cannot close where he is, how many does
+`bridge_value` — of the gaps the candidate cannot close where he is, how many does
 this role structurally hand him — is the term the old design had no
 equivalent of and where most of the value sits.
 
@@ -212,7 +212,7 @@ than the target is not a hop), non-regression (a hop paying below
 `salary_floor` is allowed but is priced explicitly and asked as its own
 question, and carries a scoped exemption from addendum 13's
 `seniority_floor`), market liquidity (a live read-only posting census in
-Kenechukwu's actual market, since a role nobody hires for is not a plan), and
+the candidate's actual market, since a role nobody hires for is not a plan), and
 dwell time (how long the hop must be held before it evidences what it was
 chosen for).
 
@@ -220,7 +220,7 @@ chosen for).
 for the target; `career_path_plan_roadmap_items` rows carry a `hop_id`,
 and **the active roadmap is the current hop's roadmap**. Target-level
 items stay visible and tracked in their own section. This is the change
-with the most day-to-day effect: it is the difference between a list Kenechukwu
+with the most day-to-day effect: it is the difference between a list the candidate
 can start on Monday and a list of things needed for a role two moves
 away.
 
@@ -276,7 +276,7 @@ in prose.
 A plan that's written once and never revisited is a snapshot, not a
 path. **Correction from an earlier pass, worth stating plainly**: this
 was originally described as "lightweight progress tracking" alongside a
-cache-file record — Kenechukwu asked for full tracking instead, and the
+cache-file record — the candidate asked for full tracking instead, and the
 earlier design genuinely was lightweight (one table, roadmap items
 packed into a single JSON column overwritten in place on every
 re-evaluation, no history of what changed or what evidence resolved
@@ -354,7 +354,7 @@ rather than being the tracked artifact itself:
 plan_id: [slug]
 created_at: 2026-07-25
 selection_mode: higher_seniority | adjacent | different | manual | interest_led
-current_title: [Kenechukwu's current title, or "none — job_zone assumed from
+current_title: [the candidate's current title, or "none — job_zone assumed from
   education/life stage, confirmed" for mode e with no work history]
   (job_zone: [N])
 target_title: [chosen target] (job_zone: [N])
@@ -392,7 +392,7 @@ target's — see Step 3.5 (4).]
 2. ...
 
 ## Roadmap — later hops and final target
-[Tracked, visible, and deliberately not what Kenechukwu is being asked to work
+[Tracked, visible, and deliberately not what the candidate is being asked to work
 on now. Same fields. Empty for a direct plan, in which case the section
 above is the whole roadmap.]
 
@@ -476,14 +476,14 @@ with the plan.
   value alongside `held`/`applied`/`taxonomy_suggested` — same
   confirm-before-write step, same audit trail, just a different origin
   worth being honest about: this one came from a chosen aspiration, not
-  from something Kenechukwu already did or the taxonomy noticing a skills
+  from something the candidate already did or the taxonomy noticing a skills
   match). With `discovery_title_filter: false`, this records the title
   preference but does not narrow discovery or change role-neutral scoring.
   Reasonable even with real gaps still open — plenty of people
   land a stretch role while still closing the last item or two.
 - **"Not yet — keep this as a plan I'm working toward"** — the plan
   stays in `career_path_plans/`, tracked and re-evaluated as usual, but
-  no confirmed title preference is added until Kenechukwu says otherwise,
+  no confirmed title preference is added until the candidate says otherwise,
   or until the gap analysis re-evaluates clean enough that this skill
   proactively asks again.
 
@@ -505,9 +505,9 @@ this package respects.
   candidate pool, and each candidate needs its own gap analysis,
   liquidity probe and market-signal read. One subagent per candidate,
   fanned out, is the difference between a usable Step 3.5 and one that
-  takes long enough that Kenechukwu stops running it. Same delegation caveat
+  takes long enough that the candidate stops running it. Same delegation caveat
   as everywhere else in this package: subagents never write memory, and
-  every candidate they return is a proposal Kenechukwu confirms. Also for
+  every candidate they return is a proposal the candidate confirms. Also for
   `references/role-transition-intel.md`'s
   secondary-source scrub specifically — one subagent per source
   category (aggregator sites, social/video, blogs/articles) run
@@ -518,7 +518,7 @@ this package respects.
   through a completed plan out loud rather than reading a document cold.
 - **Cron**, tied to the same cadence `16-career-pulse`'s profile-monitor
   jobs already run on, for periodic re-evaluation of an active plan
-  without Kenechukwu having to remember to ask.
+  without the candidate having to remember to ask.
 
 ## Reference
 
@@ -545,7 +545,7 @@ this package respects.
 
 ## Presenting a path choice (S11)
 
-Use `communication/one-three-one-rule` when this skill hands Kenechukwu a
+Use `communication/one-three-one-rule` when this skill hands the candidate a
 choice between paths: one issue, three options, one recommendation with
 its conditions stated.
 
@@ -568,7 +568,7 @@ to move without it.
 
 Before any path recommendation, ask `16-career-pulse` for its
 stay-or-go summary: what has grown, what has stalled, what recurs
-unresolved. Treat it as evidence for Kenechukwu's judgement, not as an input to
+unresolved. Treat it as evidence for the candidate's judgement, not as an input to
 a verdict — this skill names a preferred path and the conditions that
 would change it (see the one-three-one framing above), and "the journal
 says you are unhappy" is not a condition it is entitled to assert.

@@ -2,7 +2,7 @@
 """Check HN Who Is Hiring September thread for NEW comments since Sep 17."""
 import urllib.request, json, datetime, sqlite3
 
-DB_PATH = "C:/Users/rotim/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
+DB_PATH = "C:$HOME/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
 HEADERS = {"User-Agent": "Mozilla/5.0"}
 
 # Find the September "Who is Hiring" story

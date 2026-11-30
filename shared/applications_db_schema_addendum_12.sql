@@ -1,7 +1,7 @@
 -- Addendum 12 — journal-derived features
 --
 -- The journal has been a pipeline INPUT: it feeds the STAR bank, the
--- career-event cascade, calibration. Almost none of its value to Kenechukwu
+-- career-event cascade, calibration. Almost none of its value to the candidate
 -- directly was built. These tables back the features that change that.
 --
 -- Apply after applications_db_schema_addendum_11.sql.
@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS journal_collaborators (
   first_seen_at  TEXT NOT NULL,
   last_seen_at   TEXT NOT NULL,
   mention_count  INTEGER NOT NULL DEFAULT 1,
-  context_note   TEXT,          -- what they worked on together, in Kenechukwu's words
+  context_note   TEXT,          -- what they worked on together, in the candidate's words
   confirmed      INTEGER NOT NULL DEFAULT 0,
   -- Names are extracted heuristically and CONFIRMED before use. An
   -- unconfirmed row is a candidate, never a contact — reaching out to

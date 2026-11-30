@@ -14,7 +14,7 @@ metadata:
 
 ## When this skill applies
 
-Use this skill whenever 14-social-discovery-outreach or 17-cold-prospecting needs a specific person's contact details — a company/role is known, a name and email are not. Two jobs: (1) identify WHO the hiring manager and decision maker actually are, given only a company name and role; (2) enrich that person (and, as a secondary/parallel target, the recruiter/TA contact) with a verified email. Hiring manager and decision maker are the PRIMARY targets throughout — recruiter-track contacts are legitimate and handled, but never take priority over them. Runs a free-first cascade (public sources → self-hosted tools → free API tiers, rotated across providers → paid, budget-capped) rather than defaulting to a single paid tool. Also use this skill when Kenechukwu wants to connect his own paid provider API keys (Hunter, Apollo, etc.) — see references/api-key-setup.md. Every identification is a confidence-scored hypothesis, never an assertion — see the target-claim gate this skill inherits from 17-cold-prospecting.
+Use this skill whenever 14-social-discovery-outreach or 17-cold-prospecting needs a specific person's contact details — a company/role is known, a name and email are not. Two jobs: (1) identify WHO the hiring manager and decision maker actually are, given only a company name and role; (2) enrich that person (and, as a secondary/parallel target, the recruiter/TA contact) with a verified email. Hiring manager and decision maker are the PRIMARY targets throughout — recruiter-track contacts are legitimate and handled, but never take priority over them. Runs a free-first cascade (public sources → self-hosted tools → free API tiers, rotated across providers → paid, budget-capped) rather than defaulting to a single paid tool. Also use this skill when the candidate wants to connect his own paid provider API keys (Hunter, Apollo, etc.) — see references/api-key-setup.md. Every identification is a confidence-scored hypothesis, never an assertion — see the target-claim gate this skill inherits from 17-cold-prospecting.
 
 Origin: a direct correction worth restating here, not just in the
 conversation that produced it — an earlier example jumped straight from
@@ -98,7 +98,7 @@ Given only "Company X is hiring for [role]," no name yet:
    ("reports to the VP of Product"). `02-jd-parser`'s output already
    has this text; this skill reads it before doing anything else.
 2. **LinkedIn people search, filtered by title** matching what the JD
-   implies the role reports to. Driven through Kenechukwu's own already-
+   implies the role reports to. Driven through the candidate's own already-
    authenticated session via `computer-use` — see `shared/site-access-
    model.md` for why that's the model here rather than Hermes
    independently holding LinkedIn credentials, and for the same
@@ -229,7 +229,7 @@ spend ceiling in `shared/enrichment-tier-usage.yaml`
 (`tier3_monthly_budget_usd`, default `$0` — Tier 3 is opt-in, not
 assumed), decremented as actual paid lookups happen, refusing further
 Tier 3 spend once exhausted for the cycle regardless of how promising a
-target is, and requiring Kenechukwu's confirmation to raise it rather than
+target is, and requiring the candidate's confirmation to raise it rather than
 auto-increasing. Only reached when Tier 0-2 come back empty or
 low-confidence, and only for a target already classified
 `hiring_manager`/`decision_maker` — Tier 3 is never spent on a
@@ -298,7 +298,7 @@ not be asked.
   bot-risk/rate-limit comparison.
 - `references/free-tier-rotation.md` — how multiple free tiers get
   combined and tracked instead of picked one-and-exhausted.
-- `references/api-key-setup.md` — how Kenechukwu connects his own paid
+- `references/api-key-setup.md` — how the candidate connects his own paid
   provider API keys, via the official `security/1password` skill.
 - `references/linkedin-methods.md` — every real way to get an email off
   LinkedIn specifically, and which ones this pipeline actually uses.

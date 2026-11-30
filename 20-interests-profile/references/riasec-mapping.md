@@ -30,10 +30,10 @@ riasec:
   conventional:   2.5
 ```
 
-## Mapping Kenechukwu's side — derived from the narrative entries, not a survey
+## Mapping the candidate's side — derived from the narrative entries, not a survey
 
 **Deliberately not** administering O*NET's own 30/60-item survey to
-Kenechukwu and scoring it — that would just be rebuilding the tool this skill
+the candidate and scoring it — that would just be rebuilding the tool this skill
 was explicitly built to be a different shape than. Instead, each
 confirmed `interests-profile.md` entry gets mapped to whichever RIASEC
 type(s) it most plausibly expresses — a judgment call
@@ -47,19 +47,19 @@ skill mappings, not a second interview:
 - A childhood interest in drawing, still present as an adult hobby →
   Artistic.
 - "Things people noticed and complimented" often carries useful signal
-  precisely *because* it's other people's read, not Kenechukwu's own — worth
+  precisely *because* it's other people's read, not the candidate's own — worth
   weighting those mappings' confidence differently (an outside
   observation and a self-reported hobby aren't the same strength of
   evidence, even though both are genuine).
 
-Kenechukwu's own six-value RIASEC vector is the weighted aggregate across all
+the candidate's own six-value RIASEC vector is the weighted aggregate across all
 confirmed entries, recomputed whenever `interests-profile.md` changes —
 same career-event cascade trigger `content-model-overlap.md` and Phase
 1.5 already share, one more consumer of the same re-fire point.
 
 ## The score
 
-`interest_fit_score` between Kenechukwu and a candidate occupation: distance
+`interest_fit_score` between the candidate and a candidate occupation: distance
 between his six-value RIASEC vector and the occupation's own —
 `execute_code` arithmetic once both vectors exist, same reasoning
 `content-model-overlap.md` already applied to its own overlap
@@ -68,7 +68,7 @@ computation. Kept as its own independent score, never blended into
 three genuinely different questions ("would you enjoy this," "could you
 actually do this," "does your overall profile read similar to this")
 that happen to often correlate, but conflating them into one number
-would hide exactly the cases worth seeing separately — a role Kenechukwu
+would hide exactly the cases worth seeing separately — a role the candidate
 would love but isn't yet equipped for reads completely differently from
 one he's equipped for but wouldn't enjoy, and both are useful things to
 know on their own terms.

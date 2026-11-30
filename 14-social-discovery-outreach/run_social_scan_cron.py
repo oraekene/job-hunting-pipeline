@@ -125,7 +125,7 @@ def draft_body(cta_type, title, body, cta_context, source_url):
             '',
             'Would love to see if I can help — happy to share examples of relevant n8n workflows.',
             '',
-            '— Kenechukwu',
+            '— the candidate',
             'Product Manager & AI Automation Engineer | Savecoins',
         ])
     if cta_type == "email_instructions":
@@ -145,7 +145,7 @@ def draft_body(cta_type, title, body, cta_context, source_url):
             'Would welcome a quick conversation to see if I can help with what you have in mind.',
             '',
             'Best,',
-            'Kenechukwu',
+            'the candidate',
             'Product Manager & AI Automation Engineer | Savecoins',
         ]
         return ('\n'.join(parts), sub)
@@ -155,9 +155,9 @@ def draft_body(cta_type, title, body, cta_context, source_url):
             '',
             "I'm a Product Manager + AI Automation Engineer at Savecoins (fintech P2P lending). I've built production n8n/AI automation systems including a Telegram trading signal bot (Python + n8n + LLM), an RSS-to-LinkedIn AI agent, and AI agentic workflows. Happy to share examples.",
             '',
-            '— Kenechukwu',
+            '— the candidate',
         ])
-    return 'Re: %s\n\nI\'m interested in this opportunity.\n\n— Kenechukwu' % title[:60]
+    return 'Re: %s\n\nI\'m interested in this opportunity.\n\n— the candidate' % title[:60]
 
 # ─── MAIN ───────────────────────────────────────────────────────────
 def main():

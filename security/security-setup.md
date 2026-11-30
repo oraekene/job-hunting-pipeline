@@ -6,12 +6,12 @@ applies.
 
 ## 1. DM pairing — controls who can approve/submit an application
 
-This pipeline's whole safety model rests on Kenechukwu being the one who taps
+This pipeline's whole safety model rests on the candidate being the one who taps
 "approve" in Telegram (`10-approval-and-submit`). That only means
-something if the bot only accepts approval replies from Kenechukwu.
+something if the bot only accepts approval replies from the candidate.
 
 - Do not use `GATEWAY_ALLOW_ALL_USERS=true`, ever, on this deployment.
-- Set an explicit allowlist for Kenechukwu's Telegram account in
+- Set an explicit allowlist for the candidate's Telegram account in
   `~/.hermes/.env` / `~/.hermes/config.yaml`.
 - If this pipeline is later sold as a package (per the separate resale
   conversation), each customer's deployment needs their **own** paired
@@ -38,7 +38,7 @@ treats the container boundary itself as the security boundary and skips
 dangerous-command approval *inside that sandbox*. That's fine for
 isolating what a compromised or buggy tool call can touch on the host
 machine, but it is **not** a substitute for the Telegram approval step —
-container isolation stops a bad command from damaging Kenechukwu's laptop, it
+container isolation stops a bad command from damaging the candidate's laptop, it
 does nothing to stop an unreviewed application from actually being
 submitted to an employer. Keep `10-approval-and-submit`'s own
 human-approval logic regardless of which terminal backend is configured.
@@ -205,7 +205,7 @@ an unapproved hook. Approve both at the same time.
 
 Browser automation (filling application forms) is exactly the kind of
 tool use that benefits from running inside a container rather than
-directly on Kenechukwu's Windows laptop — a malformed or hostile page shouldn't
+directly on the candidate's Windows laptop — a malformed or hostile page shouldn't
 get host-level access.
 
 Recommended config:
@@ -270,7 +270,7 @@ not an `sk-`-prefixed sample).
 
 This is deliberately stricter than Hermes's default — a system that's
 learning from real employer interactions should have its self-edits
-reviewed before they change how it represents Kenechukwu to the next employer.
+reviewed before they change how it represents the candidate to the next employer.
 
 ## Backups
 

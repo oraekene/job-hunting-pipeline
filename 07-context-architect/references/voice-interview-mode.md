@@ -1,6 +1,6 @@
 # Voice-Based Interview Input — What Hermes Actually Supports
 
-Origin: Kenechukwu's concern that a gap-driven interview (see
+Origin: the candidate's concern that a gap-driven interview (see
 `gap-analysis-engine.md`) could still mean answering dozens of
 questions across multiple sessions, and that typing all of it on a
 Windows/i3 laptop or via Telegram gets tiring. Question was: how far can
@@ -41,7 +41,7 @@ The two audio legs, yes, genuinely free:
 - **STT**: `faster-whisper` running locally needs no API key at all
   (~150MB model download on first use) — this is the default and
   recommended path. Groq's Whisper endpoint is also free-tier and very
-  fast (~0.5–1s) if Kenechukwu prefers offloading it from the Oracle Cloud
+  fast (~0.5–1s) if the candidate prefers offloading it from the Oracle Cloud
   box's CPU.
 - **TTS**: Edge TTS (Microsoft, no key, 322 voices across 74 languages)
   or NeuTTS (fully local, free) both cost nothing.
@@ -49,7 +49,7 @@ The two audio legs, yes, genuinely free:
 **Worth being precise about what's actually free here**: it's the audio
 legs, not the interview itself. The reasoning underneath — the LLM
 actually running the interview, applying the Quantification gate,
-deciding what to ask next — still costs whatever Kenechukwu's configured
+deciding what to ask next — still costs whatever the candidate's configured
 model costs via Nous Portal/OpenRouter, same as every other turn in
 this skill. Voice being free doesn't make the underlying agent turns
 free; it just means the STT/TTS layer wrapped around those turns adds
@@ -118,7 +118,7 @@ interview is fundamentally in English (it's populating an English-
 language application/career profile), the practical answer is — voice
 notes work well for the actual use case today. Treat Igbo/Hausa/Yoruba
 voice input as a "not yet, without extra engineering" rather than
-something to promise Kenechukwu now.
+something to promise the candidate now.
 
 ## Should it be the default, or a secondary option?
 
@@ -126,7 +126,7 @@ something to promise Kenechukwu now.
 and it barely costs anything to support this, since it's not really an
 either/or.** Because incoming voice-note transcription happens
 automatically whenever `stt.enabled: true` (which it is by default),
-regardless of whatever mode the conversation is in, Kenechukwu doesn't need
+regardless of whatever mode the conversation is in, the candidate doesn't need
 the skill to pick "text interview" vs. "voice interview" as a hard,
 upfront choice. In practice:
 
@@ -135,7 +135,7 @@ upfront choice. In practice:
   question itself skimmable/re-readable, which matters more for an
   interview than for a casual chat, since some bank questions are dense
   and benefit from rereading before answering.
-- Kenechukwu answers however's convenient in the moment: type, or just send a
+- the candidate answers however's convenient in the moment: type, or just send a
   voice note instead — no mode switch, no command needed, Hermes
   transcribes it the same either way.
 - If he wants the questions themselves spoken too (fully hands-free
@@ -147,7 +147,7 @@ upfront choice. In practice:
 Reasons not to force voice as the default: (1) accuracy still means
 some fraction of answers need a re-ask or correction, which is more
 disruptive if voice is the only path; (2) several bank questions
-benefit from Kenechukwu seeing the exact bank phrasing in front of him while
+benefit from the candidate seeing the exact bank phrasing in front of him while
 answering (matching a specific employer's wording, per
 `answer-variants.md`); (3) some answers (numbers, dates, company names)
 are just more reliably captured typed than transcribed. None of these

@@ -10,7 +10,7 @@ background curator's rogue skill created during the 2026-08-12 run:
    the exact wrong-path trap that degraded the app-3 build during the run.
 3. Three files still state "25 skills" while the bundle now has 26.
 
-The rogue skill is curator auto-created output, not Kenechukwu-authored
+The rogue skill is curator auto-created output, not the candidate-authored
 content — this ticket decides its fate and restores the package's own
 integrity gate to green, permanently.
 

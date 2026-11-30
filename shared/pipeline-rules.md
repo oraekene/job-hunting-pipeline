@@ -64,7 +64,7 @@ This is enforced three ways, not one:
 Any tactic that changes what the resume or cover letter *says happened*
 (exact-phrase mirroring, CV title matching, skills added from "transferable
 context") must run through `09-risk-tactics-gate` first and must cite the
-specific line in Kenechukwu's base resume, portfolio, or STAR story bank that
+specific line in the candidate's base resume, portfolio, or STAR story bank that
 supports it. If no evidence exists, the tactic is not applied — the gap is
 flagged for the human instead of papered over.
 
@@ -74,7 +74,7 @@ in `shared/target-profile.yaml` — not a silent per-skill judgment call.**
 accordingly (`strict` / `balanced` / `embellish` — see that skill's own
 "Fidelity mode" section for exactly what each does). `strict` is the
 default, is what every existing description in this file assumes unless
-stated otherwise, and is what a fresh install ships with until Kenechukwu
+stated otherwise, and is what a fresh install ships with until the candidate
 explicitly confirms a different value through `07-context-architect`
 Phase 0.5 — the same confirm-before-write discipline Rule 5 already
 requires for every other target-profile fact. No skill may set or change
@@ -92,7 +92,7 @@ system is not designed to be resold as a submission-volume product.
 ## Rule 4 — Every outcome gets logged, good or bad
 
 `11-analytics-and-learning` logs every staged application, every approval/
-reject decision, and every downstream outcome Kenechukwu reports (response,
+reject decision, and every downstream outcome the candidate reports (response,
 rejection, interview, offer). No skill may skip logging to save time or
 because the outcome was a rejection. The self-improvement loop is only as
 honest as this data.
@@ -100,9 +100,9 @@ honest as this data.
 ## Rule 5 — Memory holds facts, not fabrications
 
 `07-context-architect` is the only skill allowed to write new facts into
-`MEMORY.md` / `USER.md` / the STAR story bank, and only after Kenechukwu
+`MEMORY.md` / `USER.md` / the STAR story bank, and only after the candidate
 confirms them in the interview loop. Other skills may *read* memory but
-never invent and persist a "fact" about Kenechukwu's career on their own.
+never invent and persist a "fact" about the candidate's career on their own.
 
 **This is a hard boundary, not a soft default** — `09-risk-tactics-gate`
 does not get an exception for flagging gaps. Its `Fail handling` writes go
@@ -141,7 +141,7 @@ Hardship material never goes to an employer.
 When a live draft works and the same question turns up again, the answer is
 promoted into `memory/star-story-bank.md` for a narrative question or
 `memory/answer-facts.md` for a factual one. `07-context-architect` does that
-write, and only after Kenechukwu confirms it. The promoted answer then
+write, and only after the candidate confirms it. The promoted answer then
 becomes the stored one that every later application reuses.
 
 The corpus says which questions repeat. In the 379-question live bank one

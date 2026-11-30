@@ -6,8 +6,8 @@ from pathlib import Path
 import sqlite3
 from datetime import datetime, timezone
 
-PYEXE = "C:/Users/rotim/AppData/Local/hermes/hermes-agent/venv/Scripts/python"
-SKILL_ROOT = Path("C:/Users/rotim/AppData/Local/hermes/skills/job-hunting")
+PYEXE = "C:$HOME/AppData/Local/hermes/hermes-agent/venv/Scripts/python"
+SKILL_ROOT = Path("C:$HOME/AppData/Local/hermes/skills/job-hunting")
 DB_PATH = SKILL_ROOT / "shared" / "applications.db"
 
 HEADERS = {

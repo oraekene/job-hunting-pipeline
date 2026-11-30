@@ -140,7 +140,7 @@ Step 3 is not optional and is the step most likely to be skipped.
 
 ## Quick gut-check before handoff
 
-Read the closing paragraph out loud. If it sounds like something Kenechukwu
+Read the closing paragraph out loud. If it sounds like something the candidate
 would actually say to a person, not recite from a template, it's ready
 for `09-risk-tactics-gate`. If it sounds like every other cover letter
 this recruiter opened today, it isn't — go back to the STAR bank for

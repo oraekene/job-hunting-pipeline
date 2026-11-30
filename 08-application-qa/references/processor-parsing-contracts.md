@@ -102,7 +102,7 @@ the script).
 ## Cover-letter word count — `count_cover_letter_words`
 
 Body = all non-empty lines EXCEPT those starting with the signature name
-("Kenechukwu"). Count = `len(body.split())`. Must be < 400.
+("the candidate"). Count = `len(body.split())`. Must be < 400.
 
 ## Senior-role scoring worked examples
 

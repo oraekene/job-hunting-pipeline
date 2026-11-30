@@ -1,4 +1,4 @@
-# STAR Story Bank — Kenechukwu Oraelosi
+# STAR Story Bank — the candidate
 
 > **Sample only, and partly false.** The Bank of Agriculture and Rice Anchor
 > figures are real. The Savecoins, crawler, LinkedIn and PrepClass figures were

@@ -7,7 +7,7 @@ seeding the catalog for the first time.
 
 ## `target_customer_profile` got deeper, not replaced
 
-Kenechukwu's direct feedback on the original design: the per-entry filter
+the candidate's direct feedback on the original design: the per-entry filter
 field was exactly the right idea, it just needed to go further than a
 one-line description. `target_customer_profile` is now a structured
 persona block (`who`, `company_context`, `stated_pains`,
@@ -18,13 +18,13 @@ for where the sourced fields (`stated_pains`, `language_they_use`)
 actually get their content from, with its own corroboration threshold
 so this doesn't become a place where invented specificity sneaks past
 the pipeline's evidence discipline. One persona per catalog entry, not
-one for Kenechukwu overall — the whole point of the catalog already being a
-list is that Kenechukwu has more than one sellable unit, and they have
+one for the candidate overall — the whole point of the catalog already being a
+list is that the candidate has more than one sellable unit, and they have
 different buyers.
 
 ## The three approaches actually on the table, and why the middle one wins
 
-**Fully user-authored** (Kenechukwu writes each pitch, or a fixed set of
+**Fully user-authored** (the candidate writes each pitch, or a fixed set of
 templates, by hand). Rejected as the primary mode — not because it's
 unsafe, but because it throws away the entire point of routing this
 through Hermes: no personalization leverage, doesn't scale past a
@@ -56,7 +56,7 @@ confirm slowly, apply constantly.
 Not a hard rule, a strong recommendation: **role_creation and wildcard
 pitches should be a deliberately small minority of total weekly
 outreach volume**, distinct from `tier-config.yaml`'s general caps.
-The reasoning is about the target's experience, not Kenechukwu's risk: a
+The reasoning is about the target's experience, not the candidate's risk: a
 `role_fit` pitch ("I could do X for you") is a familiar, low-friction
 ask even unsolicited — recipients know how to process it instantly. A
 `role_creation` pitch is asking someone to first accept a diagnosis of
@@ -68,7 +68,7 @@ makes the higher-risk mode worth using at all.
 
 ## Pitch performance — the self-improvement loop, made concrete
 
-Kenechukwu's ask was that pitches be *fully* included in constant testing, not
+the candidate's ask was that pitches be *fully* included in constant testing, not
 just theoretically eligible for it — worth spelling out the actual
 mechanism rather than leaving it as a one-line mention.
 
@@ -119,7 +119,7 @@ automated sending — trying browser automation, unofficial tooling, or
 just accepting higher ban risk to get LinkedIn/Instagram/TikTok sending
 working anyway. Recommend against this directly, not on caution-for-
 its-own-sake grounds but a practical one: the account that gets
-restricted is Kenechukwu's actual professional identity, and a job search or
+restricted is the candidate's actual professional identity, and a job search or
 a client-facing consulting pitch is exactly the wrong context to be
 rebuilding a banned LinkedIn profile in the middle of. The research/
 iteration leverage described in `17-cold-prospecting/SKILL.md`'s "Using
@@ -129,7 +129,7 @@ yet," not the send step.
 
 ## Seeding the catalog — two entry paths, not one
 
-Recommend `07-context-architect` walks Kenechukwu through this once, deliberately
+Recommend `07-context-architect` walks the candidate through this once, deliberately
 separate from a normal memory-refresh session — proposing `held`
 entries first (should be a short, easy pass — this is just "what do you
 already do, framed as sellable units instead of resume bullets"), then
@@ -138,15 +138,15 @@ title variants), and only then asking directly whether any `wildcard`
 entries are wanted at all — this shouldn't be assumed as a default just
 because the schema supports it.
 
-**Kenechukwu can also add catalog entries directly himself, any time**, not
+**the candidate can also add catalog entries directly himself, any time**, not
 only through this Hermes-proposed flow — a manually-added entry still
 lands in the same `pitch-catalog.yaml` shape and still goes through
 `07-context-architect`'s normal confirm step (same reasoning Rule 5
-applies everywhere else: even something Kenechukwu wrote himself gets the
+applies everywhere else: even something the candidate wrote himself gets the
 same audit trail as anything else in the catalog, if only so
 `confirmed_at` means the same thing for every entry regardless of who
 drafted it). The two paths aren't in tension — Hermes proposing from the
-memory bank is the leverage play for entries Kenechukwu might not think to
+memory bank is the leverage play for entries the candidate might not think to
 frame as sellable on his own; manual entry is the fast path for
 anything he already knows he wants to offer and doesn't need drafted
 for him.

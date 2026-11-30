@@ -100,7 +100,7 @@ if status == 200 and len(content) > 100:
 
 # 5. Check for "today" or "yesterday" on Wellfound page
 print("\n=== Wellfound: check for recent PM jobs ===")
-wf_html = "C:/Users/rotim/AppData/Local/hermes/cache/web/wellfound-jobs-today.html"
+wf_html = "C:$HOME/AppData/Local/hermes/cache/web/wellfound-jobs-today.html"
 try:
     with open(wf_html, 'r', errors='replace') as f:
         content = f.read()

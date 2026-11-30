@@ -10,7 +10,7 @@ all of them.
 Not in `target-profile.yaml`, not in a config file, not anywhere in this
 package. The reasoning is specific rather than reflexive: a Cloudflare
 API token scoped to Pages can create and delete projects across the whole
-account, and this package's own folder is a **synced** folder on Kenechukwu's
+account, and this package's own folder is a **synced** folder on the candidate's
 setup (see `shared/db-concurrency.md`). A token written into a file here
 is a token replicated to every machine that folder reaches, sitting in
 plaintext, outliving any memory of having put it there.
@@ -28,7 +28,7 @@ invent:
 Revocation is a click in a dashboard rather than a hunt through files,
 which is the practical test of whether the boundary is worth keeping.
 
-**Kenechukwu does exactly one thing himself: the one-time login.** Everything
+**the candidate does exactly one thing himself: the one-time login.** Everything
 after that — project creation, deploy, URL, custom domain, redeploys on
 refresh — this skill does.
 
@@ -37,7 +37,7 @@ refresh — this skill does.
 Chosen as the default because the free tier is genuinely free with no
 card required, bandwidth is unmetered, and **Direct Upload needs no repo
 and no build step**. That last point matters more than it looks: a
-role-creation or service variant is not something Kenechukwu necessarily wants
+role-creation or service variant is not something the candidate necessarily wants
 sitting in a public GitHub repo, and a hosting default that requires one
 quietly forces a disclosure decision.
 
@@ -70,14 +70,14 @@ so a bad publish is rolled back from the dashboard rather than repaired
 under time pressure — which is a real argument for this default over a
 plain file host.
 
-**Custom domain**, only if Kenechukwu asks: `wrangler pages deployment
+**Custom domain**, only if the candidate asks: `wrangler pages deployment
 domain add`, then one CNAME. Not proposed unprompted — a `.pages.dev`
 subdomain is fine on a CV and buying a domain is a decision with a
 recurring cost attached.
 
 ## Netlify
 
-Kenechukwu has the Netlify connector already, which makes this the
+the candidate has the Netlify connector already, which makes this the
 lowest-friction option when it is available — no CLI install, no token
 handling at all, since the connector owns the auth.
 
@@ -110,7 +110,7 @@ to any web root and works. This skill prints the path and stops.
 ## Publish is a separate, asked step
 
 Generating is free and reversible. Publishing puts a page at a URL that
-anyone can find, including Kenechukwu's current employer, and that is neither.
+anyone can find, including the candidate's current employer, and that is neither.
 So they are two steps and the second one asks — Rule 1's logic by
 analogy, even though no application is being submitted.
 
@@ -122,13 +122,13 @@ analogy, even though no application is being submitted.
    read by every employer at once and outlives any single application.
 2. **Artifact link check** — every URL fetched, results recorded to
    `portfolio_artifacts`. Dead links are reported by URL and block the
-   publish until Kenechukwu decides; they are never silently dropped, because
+   publish until the candidate decides; they are never silently dropped, because
    a silently removed artifact means the page quietly gets weaker and
    nobody notices.
 3. **Ownership check** — nothing employer-owned, NDA-covered, or
    containing third-party data. No override path on this one.
 4. **Discretion check, first publish only.** If `16-career-pulse` shows
-   Kenechukwu searching quietly, publishing a portfolio is a mildly visible
+   the candidate searching quietly, publishing a portfolio is a mildly visible
    act and he should hear that once before it happens. Raised, then
    dropped — not repeated at every subsequent publish.
 

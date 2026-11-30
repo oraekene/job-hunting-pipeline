@@ -20,7 +20,7 @@
 #     the system may move that bar on its own.
 
 calibration_mode: "hybrid"   # manual | auto | hybrid
-#   manual - only Kenechukwu's own confirmed edits move anything below. Nothing
+#   manual - only the candidate's own confirmed edits move anything below. Nothing
 #            here changes on its own, ever.
 #   auto   - the system recalculates thresholds on the schedule below and
 #            applies them directly, logged for audit but not gated on
@@ -29,7 +29,7 @@ calibration_mode: "hybrid"   # manual | auto | hybrid
 #            the system recalculates on schedule, but every proposed
 #            change is staged into skill_self_edits — the exact same
 #            table/pattern 11-analytics-and-learning already uses for its
-#            own proposed skill edits — and only takes effect once Kenechukwu
+#            own proposed skill edits — and only takes effect once the candidate
 #            approves it. Auto's math, manual's control.
 
 match_score:
@@ -46,7 +46,7 @@ match_score:
   stretch:
     enabled: true
     floor: 50           # 50-70 = stretch band: staged, flagged [STRETCH]
-                          # in the Telegram approval message so Kenechukwu knows
+                          # in the Telegram approval message so the candidate knows
                           # it's a reach before tapping approve
                           # — pre-set to 35 for profile_stage: first_time,
                           # same reasoning as minimum above.
@@ -61,7 +61,7 @@ overqualification_tolerance: "balanced"   # strict | balanced | relaxed
 employment_status: "unspecified"
   # employed | unemployed | between_roles | freelance_between_contracts |
   # unspecified
-  # Written by 16-career-pulse's periodic check-in, confirmed by Kenechukwu the
+  # Written by 16-career-pulse's periodic check-in, confirmed by the candidate the
   # same way every other memory fact is (Rule 5) — never inferred and
   # silently written, regardless of how strong the soft signals look.
 status_changed_at: null
@@ -101,7 +101,7 @@ auto_relax_schedule:
     note: "Not a further numeric relax past the 26-week step on
       purpose — a multi-year gap doesn't mean the same lane needs an
       even wider net, it means the profile's own currency is worth a
-      fresh look. At this tier, prompt Kenechukwu directly on whether
+      fresh look. At this tier, prompt the candidate directly on whether
       recently-updated evidence (16-career-pulse journal entries,
       any new skill/project since the gap) should get weighted above
       pre-gap material in scoring, rather than just widening the

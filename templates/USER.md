@@ -7,7 +7,7 @@ skill's interview loop rather than hand-writing it, so entries are
 confirmed rather than assumed.
 -->
 
-# User Profile — Kenechukwu
+# User Profile — the candidate
 
 - Role: AI Product Manager & developer, freelance contractor + builder of
   own product portfolio.

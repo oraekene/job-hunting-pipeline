@@ -1,6 +1,6 @@
 # Keeping the Bank Fresh — Automated, Sparse, Staged
 
-Origin: Kenechukwu's question — can the crawler run "very sparsely, very
+Origin: the candidate's question — can the crawler run "very sparsely, very
 infrequently, but repeatedly," so the bank drifts along with how
 employers actually change their screening questions over time, without
 re-running the full manual three-batch process every time.
@@ -50,9 +50,9 @@ same discipline: **propose, don't apply**. Concretely:
    produces a plain-English summary: what's new, what dropped out of
    the top 100.
 4. If the diff is non-trivial (a handful of new questions, at least —
-   don't ping Kenechukwu over a diff with zero real change), deliver it as a
+   don't ping the candidate over a diff with zero real change), deliver it as a
    Telegram digest, same pattern as the weekly analytics digest.
-5. Kenechukwu reviews and replies "approve" (or edits the candidate file
+5. the candidate reviews and replies "approve" (or edits the candidate file
    directly, same as the Step 3 human pass in `HOW-TO-RUN.md`).
 6. Only then: `promote --candidate <candidate file> --live
    shared/question_bank.yaml` — which also backs up the previous live

@@ -15,9 +15,9 @@ metadata:
 
 ## When this skill applies
 
-Use this skill when Kenechukwu wants to create, edit, or manage a named template for any outward-facing artifact this pipeline produces — cover letters, application answers, resumes, cold emails, cold DMs, social replies, or (once built) social posts. Triggers: 'I want a specific way of writing cover letters for X,' 'save this as a template,' 'use my [name] template for this one.' Three ways to specify a template (a strict structural outline, general natural-language instructions, or submitted writing samples), and two independent modes governing how the result interacts with the built-in default (append — layered on top, preserving the built-in structure's own advantages — or replace — the built-in default isn't consulted at all). A template always guides STRUCTURE, never the actual words used; content stays custom every time. Elicited entirely through natural conversation, the same register 16-career-pulse's journal already uses — never a form. Confirms and saves directly to shared/output-templates.yaml; does not route through 07-context-architect — see Rule 11.
+Use this skill when the candidate wants to create, edit, or manage a named template for any outward-facing artifact this pipeline produces — cover letters, application answers, resumes, cold emails, cold DMs, social replies, or (once built) social posts. Triggers: 'I want a specific way of writing cover letters for X,' 'save this as a template,' 'use my [name] template for this one.' Three ways to specify a template (a strict structural outline, general natural-language instructions, or submitted writing samples), and two independent modes governing how the result interacts with the built-in default (append — layered on top, preserving the built-in structure's own advantages — or replace — the built-in default isn't consulted at all). A template always guides STRUCTURE, never the actual words used; content stays custom every time. Elicited entirely through natural conversation, the same register 16-career-pulse's journal already uses — never a form. Confirms and saves directly to shared/output-templates.yaml; does not route through 07-context-architect — see Rule 11.
 
-Origin: Kenechukwu's request to generalize something that already exists in
+Origin: the candidate's request to generalize something that already exists in
 narrow form — every artifact this pipeline produces already has exactly
 one built-in structural guide (`06-cover-letter/references/
 cover-letter-formula.md`, `14-social-discovery-outreach/references/
@@ -40,14 +40,14 @@ questions into one, and this rebuild separates them:**
 - **How it interacts with the built-in default** — two independent
   modes, below, orthogonal to how it was specified.
 
-Every template a Kenechukwu creates has a value on *both* axes, chosen
+Every template a the candidate creates has a value on *both* axes, chosen
 separately.
 
 ## The three ways to specify a template
 
 ### (a) Strict structural outline
 
-Kenechukwu states the structure directly and precisely — "Opener: two
+the candidate states the structure directly and precisely — "Opener: two
 sentences referencing something specific about the company. Body:
 exactly three bullets, each starting with a number. Close: one
 sentence, no stock phrases." Least inference required from this skill;
@@ -64,7 +64,7 @@ how much work this skill has to do to produce something usable.
 
 ### (c) Submitted writing samples
 
-Kenechukwu pastes a URL, uploads a past message, or points at something he's
+the candidate pastes a URL, uploads a past message, or points at something he's
 written before. This skill extracts the structural/stylistic pattern
 from the concrete example — same source-ingestion tools `/learn` uses
 (`read_file`, `web_extract`), applied to a data record rather than a
@@ -96,14 +96,14 @@ discipline, its proven flow. Concretely, per input way:
 
 ### Replace mode — the built-in default isn't consulted at all
 
-- **(a) strict outline, replace**: the draft follows only Kenechukwu's
+- **(a) strict outline, replace**: the draft follows only the candidate's
   specified structure, full stop.
 - **(b) general instructions, replace** — **the one combination worth
   flagging as genuinely riskier than the other five**: general
   instructions alone under-specify a structure, and with nothing
   built-in to anchor to, this skill has to derive a full structure from
   loose guidance with the least to work from of any combination. This
-  skill shows the derived structure back to Kenechukwu for explicit
+  skill shows the derived structure back to the candidate for explicit
   confirmation before saving in this specific case, more deliberately
   than the other five combinations warrant — the underdetermination is
   real, not just a theoretical edge case.
@@ -124,7 +124,7 @@ from *which* structure applies.
   artifact_type: ""    # cover_letter | application_answer | resume |
                          # cold_email | cold_dm | social_reply |
                          # social_post (stub, per 14's inactive channel)
-  name: ""              # Kenechukwu's own name for it, e.g. "Startup Casual"
+  name: ""              # the candidate's own name for it, e.g. "Startup Casual"
   input_method: ""       # strict_outline | general_instructions |
                           # writing_samples — how this template was specified
   application_mode: ""   # append | replace — how it interacts with the
@@ -157,7 +157,7 @@ from *which* structure applies.
                             # never a new parameter surface, always the
                             # existing one for that artifact type
   source_material: ""      # the URL/document reference, if input_method:
-                            # writing_samples — kept for Kenechukwu's own later
+                            # writing_samples — kept for the candidate's own later
                             # reference, not re-fetched at generation time
   created_at: ""
   last_used_at: null      # null = never used. "" would be a used-at-unknown-time
@@ -175,15 +175,15 @@ outreach`'s CTA classification already produces, not a new taxonomy to
 maintain twice.
 
 The conversation itself: determine the artifact type first, then which
-of the three input ways fits what Kenechukwu's actually doing (he'll usually
+of the three input ways fits what the candidate's actually doing (he'll usually
 signal this himself — "here's exactly how I want it structured" is (a),
 "just keep it casual" is (b), a pasted link or upload is (c)), then ask
-only for whatever the checklist still needs beyond that — if Kenechukwu
+only for whatever the checklist still needs beyond that — if the candidate
 volunteers three fields in one answer, extract all three, don't re-ask
 what's already been said. Then confirm `application_mode` explicitly —
 append or replace — since it's never inferred from the input way alone;
 even a precise (a) strict outline could be meant as an addition to the
-built-in flow or a full swap, and only Kenechukwu knows which. Same
+built-in flow or a full swap, and only the candidate knows which. Same
 voice-friendly setup every other elicitation in this package reuses
 (`voice-interview-mode.md`), same reason: describing a structure out
 loud is often easier than composing it as a spec.
@@ -195,7 +195,7 @@ templates.yaml` — **deliberately not routed through
 `07-context-architect`**, unlike career-fact memory. See the new Rule
 11 in `shared/pipeline-rules-addendum.md`: a template is a pipeline-
 behavior preference (closer in kind to `tier-config.yaml` or
-`dynamic-target-calibration.yaml`) than a fact about Kenechukwu's career, and
+`dynamic-target-calibration.yaml`) than a fact about the candidate's career, and
 giving it its own confirm step rather than folding it into
 `07-context-architect`'s remit keeps that skill's job (the one place
 that writes career-fact memory) from quietly expanding into "also
@@ -204,7 +204,7 @@ manages output formatting preferences," a different kind of thing.
 ## Selection at generation time
 
 Every producing skill checks `output-templates.yaml` before drafting —
-purely additive, so a Kenechukwu who never creates a template sees no change
+purely additive, so a the candidate who never creates a template sees no change
 in behavior:
 
 - No saved template matches the current context → the existing
@@ -217,9 +217,9 @@ in behavior:
   points, per the per-input-way merge behavior above.
 - More than one plausible match → a quick confirm ("your Startup
   Casual or Formal Recruiter template could both apply here — which?"),
-  never a silent pick between two things Kenechukwu explicitly authored.
+  never a silent pick between two things the candidate explicitly authored.
 - Every draft is tagged with which template (and which mode) produced
-  it, so Kenechukwu can see it at a glance rather than having to infer it.
+  it, so the candidate can see it at a glance rather than having to infer it.
 
 Each producing skill's own wiring for this is in its `ADDENDUM.md` —
 `05-resume-customizer`, `06-cover-letter`, `08-application-qa`, plus

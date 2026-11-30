@@ -2,7 +2,7 @@
 """Comprehensive discovery: Remotive API (all jobs), HN Who Is Hiring, Wellfound."""
 import urllib.request, json, re, sqlite3, datetime
 
-DB_PATH = "C:/Users/rotim/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
+DB_PATH = "C:$HOME/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",

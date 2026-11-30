@@ -13,15 +13,15 @@ correlation calculation downstream.
 - Applications staged (cleared 09-risk-tactics-gate)
 - Applications awaiting approval
 - Applications approved & sent
-- Applications skipped/rejected by Kenechukwu at the approval step
-- Applications edited by Kenechukwu before sending
+- Applications skipped/rejected by the candidate at the approval step
+- Applications edited by the candidate before sending
 - Daily cap utilization — staged ÷ configured daily limit
 
 ## B. Timing
 
 - Posting live → discovered (source lag)
 - Discovered → staged (pipeline processing time)
-- Staged → approval decision (Kenechukwu's review latency)
+- Staged → approval decision (the candidate's review latency)
 - **Posting live → sent** — the thread's core "speed" claim, tracked directly
 - Sent → first response
 - Sent → rejection
@@ -79,7 +79,7 @@ correlation calculation downstream.
 All eight checks run **every week**. All eight results are logged every
 week. Detection does not change, no metric is dropped, and no dimension
 of possible change is removed — this section governs only *when a
-proposal reaches Kenechukwu*, not whether it is produced.
+proposal reaches the candidate*, not whether it is produced.
 
 The problem being solved is approval fatigue, not proposal volume. A
 weekly review that surfaces eight diffs at once trains the reader to
@@ -128,7 +128,7 @@ Rules that make this a stagger rather than a filter:
   better reply rate on the applications it touched, that is the tier
   question answered with data instead of intuition.
 - Proposal queue depth, and median age of a queued proposal at release — rising depth means findings are outpacing decisions; rising age means a release group is consistently being skipped
-- Kenechukwu's approval rate — staged packages actually approved vs skipped (a proxy for draft quality; a low rate means the drafts need work, not the job market)
-- Approval latency — median time from Telegram ping to Kenechukwu's decision
-- Risk-gate false-positive rate — cases where Kenechukwu manually confirms a FAIL was actually fine, used to recalibrate the gate's evidence threshold
+- the candidate's approval rate — staged packages actually approved vs skipped (a proxy for draft quality; a low rate means the drafts need work, not the job market)
+- Approval latency — median time from Telegram ping to the candidate's decision
+- Risk-gate false-positive rate — cases where the candidate manually confirms a FAIL was actually fine, used to recalibrate the gate's evidence threshold
 - Open gaps outstanding — `SELECT COUNT(*) FROM open_gaps WHERE resolved = 0`, unresolved flags from `09-risk-tactics-gate` still blocking tactics elsewhere in the pipeline until `07-context-architect` resolves them

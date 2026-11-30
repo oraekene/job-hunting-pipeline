@@ -15,9 +15,9 @@ metadata:
 
 ## When this skill applies
 
-Use this skill when Kenechukwu wants to reach a company or individual who hasn't posted an opening at all — proposing himself for an existing role variant, pitching a role/function that doesn't currently exist there but that he could fill, or offering a standalone service (consulting, a specific build, an audit, marketing, virtual-assistant work, or anything else he can credibly do). Distinct from 14-social-discovery-outreach, which is triggered by a posting; this skill is triggered by Kenechukwu identifying a target himself, with no posting involved. Reuses 14's platform-capability-matrix and cold-dm-email-schema rather than duplicating them — this skill's own job is the catalog of what's being pitched and the research behind who it's being pitched to. Do NOT draft any pitch — role-fit, role-creation, or service — from raw memory-bank content directly; every claim about Kenechukwu traces to a confirmed shared/pitch-catalog.yaml entry, and every claim about the target traces to actual research, never invention.
+Use this skill when the candidate wants to reach a company or individual who hasn't posted an opening at all — proposing himself for an existing role variant, pitching a role/function that doesn't currently exist there but that he could fill, or offering a standalone service (consulting, a specific build, an audit, marketing, virtual-assistant work, or anything else he can credibly do). Distinct from 14-social-discovery-outreach, which is triggered by a posting; this skill is triggered by the candidate identifying a target himself, with no posting involved. Reuses 14's platform-capability-matrix and cold-dm-email-schema rather than duplicating them — this skill's own job is the catalog of what's being pitched and the research behind who it's being pitched to. Do NOT draft any pitch — role-fit, role-creation, or service — from raw memory-bank content directly; every claim about the candidate traces to a confirmed shared/pitch-catalog.yaml entry, and every claim about the target traces to actual research, never invention.
 
-Origin: Kenechukwu's request for outreach that isn't anchored to any posting at
+Origin: the candidate's request for outreach that isn't anchored to any posting at
 all — identifying a company or person and proposing (a) himself for a
 role that exists there in some form, (b) a role that doesn't exist there
 yet but that his skills could justify, or (c) a standalone service, of
@@ -48,12 +48,12 @@ replaced).
   based on what they publicly do). Closest to an ordinary speculative
   application — just aimed at "no posting" instead of "posting closed."
 - **`role_creation`** — proposing a role or task-set that doesn't
-  currently exist at the target, built from Kenechukwu's own skills against a
+  currently exist at the target, built from the candidate's own skills against a
   gap the research turned up. The higher-risk mode — see the target-claim
   gate below before drafting anything in this mode.
 - **`service`** — offering a discrete deliverable rather than an
   ongoing role: an audit, a build, a campaign, a strategy document,
-  virtual-assistant work, or something entirely outside Kenechukwu's tracked
+  virtual-assistant work, or something entirely outside the candidate's tracked
   professional history (the wildcard case — see below). Structurally the
   closest to freelance/consulting sales outreach.
 
@@ -62,7 +62,7 @@ catalog entries get pulled and how the message frames the ask.
 
 ## The pitch catalog — my strong opinion on how content gets generated
 
-Kenechukwu's question was genuinely open — user-authored, schema-driven, fully
+the candidate's question was genuinely open — user-authored, schema-driven, fully
 auto-generated, or some mix. Here's the actual recommendation, and why:
 
 **Don't fully auto-generate a pitch straight from the memory bank, per
@@ -76,7 +76,7 @@ matched application there's no external requirement to check the claim
 against — the pitch is the only anchor, so if generation invents the
 anchor too, there's nothing left gating it.
 
-**Don't make Kenechukwu hand-write every pitch either** — that throws away
+**Don't make the candidate hand-write every pitch either** — that throws away
 exactly the leverage a memory-bank-driven system exists to provide.
 
 **The actual recommendation**: a confirmed, reusable **catalog** of
@@ -120,7 +120,7 @@ Catalog entry shape (`shared/pitch-catalog.yaml.template`):
 
 ### The three categories, and why `wildcard` needs different handling
 
-- **`held`** — something Kenechukwu already professionally does, directly
+- **`held`** — something the candidate already professionally does, directly
   evidenced in the existing memory bank (AI PM work, the specific
   platforms he's built, etc.). Fidelity-checkable the normal way.
 - **`adjacent`** — transferable but not literally his current title —
@@ -129,18 +129,18 @@ Catalog entry shape (`shared/pitch-catalog.yaml.template`):
   `source: taxonomy_suggested`, just extended past job titles to
   services and bespoke roles).
 - **`wildcard`** — anything with **zero grounding** in the tracked
-  memory bank — Kenechukwu's own example of an unrelated blue-collar skill is
+  memory bank — the candidate's own example of an unrelated blue-collar skill is
   the clearest case, but this also covers any service he can do that
   simply never came up in a job-hunting conversation before. This
   category can't be fidelity-checked algorithmically at all — there's no
   evidence to check it against, on purpose, because the skill itself was
-  never tracked. That means the entire honesty burden shifts to Kenechukwu's
+  never tracked. That means the entire honesty burden shifts to the candidate's
   own confirmation. **Recommendation: wildcard entries get a distinct,
   slightly heavier confirmation step** than held/adjacent — not just
   "does this look right" but an explicit "you're telling me you can
   actually deliver this, confirmed?" — and pitches built from a wildcard
   entry get a `[WILDCARD]` tag carried all the way through to the
-  approval message, so Kenechukwu is never approving one of these on autopilot
+  approval message, so the candidate is never approving one of these on autopilot
   alongside a routine, evidence-backed one.
 
 ## Target research — extends, doesn't replace, `12-company-research`
@@ -173,7 +173,7 @@ one also surfaces, is staged as its own separate outreach.
 
 ## The target-claim gate (new — this is the important addition)
 
-`09-risk-tactics-gate` checks claims **about Kenechukwu**. Nothing in the
+`09-risk-tactics-gate` checks claims **about the candidate**. Nothing in the
 existing pipeline checks claims **about the target**, because no other
 skill drafts content that makes any — a resume doesn't assert anything
 about the employer. A `role_creation` pitch does, by construction
@@ -194,7 +194,7 @@ than diagnosing a specific unmet need).
 
 ## Using Hermes to its actual limits
 
-Kenechukwu asked for this explicitly, so a direct opinion: the highest-leverage
+the candidate asked for this explicitly, so a direct opinion: the highest-leverage
 place to push automation here isn't the send step — the platform matrix
 already shows that's mostly closed off, and fighting that is a losing
 match against ToS, not a real capability gap. The leverage is upstream,
@@ -208,7 +208,7 @@ in research and iteration, where Hermes-native features actually apply:
 - **Cron-scheduled prospecting cadence**, not just reactive drafting —
   "find and research N new targets a week" as its own scheduled job
   (see `cron-jobs-addendum.md`'s new entry), so the catalog gets exercised
-  continuously instead of only when Kenechukwu thinks to ask.
+  continuously instead of only when the candidate thinks to ask.
 - **The self-improving loop, applied to the catalog itself.** Once
   enough `social_outreach` rows exist with `pitch_mode` and
   `catalog_entry_ids` populated, `11-analytics-and-learning`'s existing
@@ -247,7 +247,7 @@ described above.
 
 ## Warm names before cold ones
 
-`journal_collaborators` holds people Kenechukwu has actually worked with,
+`journal_collaborators` holds people the candidate has actually worked with,
 extracted from journal entries and confirmed by him. Check it before
 building a cold list — a former colleague at a target company is a
 categorically better route than a stranger, and this skill has been

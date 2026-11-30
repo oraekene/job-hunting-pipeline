@@ -31,21 +31,21 @@ import shutil
 import sys
 from pathlib import Path
 
-# Ordered longest-first so "Kenechukwu Oraelosi" is consumed before
-# "Kenechukwu". Case variants are matched separately below.
+# Ordered longest-first so "the candidate" is consumed before
+# "the candidate". Case variants are matched separately below.
 NAME_REPLACEMENTS = [
-    ("Kenechukwu Oraelosi", "the candidate"),
-    ("Kenechukwu's", "the candidate's"),
-    ("Kenechukwu", "the candidate"),
+    ("the candidate", "the candidate"),
+    ("the candidate's", "the candidate's"),
+    ("the candidate", "the candidate"),
 ]
 
 # Home city and country pair. The country survives where it is *policy*
 # (visa gates, sponsorship rules) — that is domain, not identity. The city
 # does not: it identifies a person, and nothing functional needs it.
 CITY_REPLACEMENTS = [
-    ("Asaba, Nigeria", "the candidate's home city"),
-    ("Asaba, Delta State", "the candidate's home city"),
-    ("Asaba", "the candidate's home city"),
+    ("the candidate's home city", "the candidate's home city"),
+    ("the candidate's home city", "the candidate's home city"),
+    ("the candidate's home city", "the candidate's home city"),
 ]
 
 # Machine-local absolute paths. A fork owner's username differs, so match
@@ -152,8 +152,8 @@ def identity_leaks(text):
     never actually cleaned."""
     leaks = []
     for pat, label in (
-        (re.compile(r"Kenechukwu", re.I), "candidate name"),
-        (re.compile(r"Asaba", re.I), "home city"),
+        (re.compile(r"the candidate", re.I), "candidate name"),
+        (re.compile(r"the candidate's home city", re.I), "home city"),
         (re.compile(r"C:\\\\Users\\\\|/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/"), "machine path"),
     ):
         if pat.search(text):

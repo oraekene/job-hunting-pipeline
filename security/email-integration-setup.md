@@ -31,7 +31,7 @@ what Hermes's own docs point email-only users toward.
 **A third option, explicitly not used here**: the optional
 `email/agentmail` skill gives the agent its *own* separate inbox — the
 wrong shape for this pipeline entirely. Job alerts and outcome emails
-land in *Kenechukwu's* existing inbox, and application forms need to show
+land in *the candidate's* existing inbox, and application forms need to show
 *his* real email address, not an agent-controlled one. `himalaya`
 reads the inbox that actually matters; `agentmail` would just be a
 second, disconnected mailbox nothing in this pipeline has any reason to
@@ -58,7 +58,7 @@ Matches: from:(greenhouse.io OR lever.co OR myworkday.com) OR subject:(applicati
 Action: Apply the label "JobHunt"
 ```
 
-Leave "Skip the Inbox" unchecked — Kenechukwu still wants these visible in
+Leave "Skip the Inbox" unchecked — the candidate still wants these visible in
 the normal inbox, just labeled for the pipeline to find. Everything
 *after* that one-time click-through — reading the label, deciding
 what's new, marking things processed — is what actually needs to run
@@ -159,9 +159,9 @@ comparing each envelope's date against the last run, not in the query.
 
 ## Addendum — other providers, checked against current provider docs (2026)
 
-The setup above is Gmail-specific because that's Kenechukwu's own mailbox.
+The setup above is Gmail-specific because that's the candidate's own mailbox.
 For any future reuse of this pipeline on a different address (a
-customer's, or Kenechukwu's own if he ever switches), the picture is
+customer's, or the candidate's own if he ever switches), the picture is
 genuinely different per provider — worth recording accurately rather
 than assuming "IMAP is IMAP everywhere":
 

@@ -79,7 +79,7 @@ like a LinkedIn message"):
 
 ### 2. Value-prop (1-3 sentences)
 
-States what Kenechukwu actually brings, pulled from the matched
+States what the candidate actually brings, pulled from the matched
 `pitch-catalog.yaml` entry's `one_line_pitch` and, if the persona has
 one, framed against `persona.likely_objection` — preempting the
 objection reads as more credible than a straight capability list.
@@ -98,7 +98,7 @@ substituting a generic one.
 ### 4. Sign-off
 
 Name, one-line credibility marker if it isn't already visible on
-profile (skip if redundant — recipient can already see Kenechukwu's name/
+profile (skip if redundant — recipient can already see the candidate's name/
 headline on most platforms), no "Best regards" formality on DM
 channels; email keeps a conventional sign-off, per the schema's own
 `channel` split.
@@ -125,7 +125,7 @@ channels; email keeps a conventional sign-off, per the schema's own
 | LinkedIn DM (1st-degree) | ~8,000 characters | Under 400 characters | Technical ceiling is generous; every source agrees shorter drastically outperforms longer here regardless of ceiling. |
 | LinkedIn InMail | 200-char subject / ~1,900-2,000-char body | Subject under 60 chars, body under 500 | See `inmail-credits.md` — InMail is also one-shot (no follow-up InMail without a prior reply), which changes drafting strategy, not just length: the ask has to be worth the entire credit in one message, no room for a soft first-touch. |
 | X DM | Platform-enforced, generous | Under 280 characters (norm-matched to the platform's own voice, not a hard cap) | |
-| Reddit DM | Platform-enforced, generous | Under 500 characters | Draft-only per the matrix; length still matters for the cued message Kenechukwu actually sends. |
+| Reddit DM | Platform-enforced, generous | Under 500 characters | Draft-only per the matrix; length still matters for the cued message the candidate actually sends. |
 | Cold email | N/A | 100-150 words | Looser than any DM channel — `message.subject` gets its own line-item check (under 50 characters, specific not generic) since subject is most of what determines an open. |
 
 `message.char_count`/`platform_char_limit` in the schema get populated

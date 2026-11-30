@@ -32,7 +32,7 @@ compete with them.
 
 **If a work item has no artifacts**, the receipt rail is visibly empty and
 the item looks weaker than the ones around it. That is correct and
-deliberate. It is the page telling Kenechukwu something true, and it is a
+deliberate. It is the page telling the candidate something true, and it is a
 better prompt than a warning in a log.
 
 ## Palette
@@ -104,7 +104,7 @@ to click into a sub-page to see the work is one who leaves.
 
 ## Editing it
 
-Kenechukwu will want to change a line without regenerating, and that is
+the candidate will want to change a line without regenerating, and that is
 expected — the file is plain HTML with no build step for exactly this
 reason.
 
@@ -119,4 +119,4 @@ Two things to preserve when editing by hand:
 
 Regenerating a variant preserves hand edits to copy where it can and says
 plainly what it could not preserve. It never silently overwrites a line
-Kenechukwu wrote.
+the candidate wrote.

@@ -18,9 +18,9 @@ except ImportError:
     print("ERROR: bs4 not available")
     sys.exit(1)
 
-SKILL_ROOT = Path("C:/Users/rotim/AppData/Local/hermes/skills/job-hunting")
+SKILL_ROOT = Path("C:$HOME/AppData/Local/hermes/skills/job-hunting")
 DB_PATH = SKILL_ROOT / "shared" / "applications.db"
-WELLFOUNDED_HTML = "C:/Users/rotim/AppData/Local/hermes/cache/web/wellfound-jobs-today.html"
+WELLFOUNDED_HTML = "C:$HOME/AppData/Local/hermes/cache/web/wellfound-jobs-today.html"
 
 # --- Target profile (from shared/target-profile.yaml) ---
 TITLE_VARIANTS = [

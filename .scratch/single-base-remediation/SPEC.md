@@ -16,25 +16,25 @@ Make `github.com/oraekene/job-hunting-pipeline` the single base repository. Comp
 
 ## User Stories
 
-1. As Kenechukwu, I want one canonical repository for the pipeline, so that agents and cron jobs never again confuse two trees.
-2. As Kenechukwu, I want the AppData repo to be the only tree Hermes reads from, so that docs, tickets, and fixes land where the pipeline actually runs.
-3. As Kenechukwu, I want the Documents repo's role explicitly declared (archive/planning mirror), so that its remaining files are never mistaken for the live pipeline.
+1. As the candidate, I want one canonical repository for the pipeline, so that agents and cron jobs never again confuse two trees.
+2. As the candidate, I want the AppData repo to be the only tree Hermes reads from, so that docs, tickets, and fixes land where the pipeline actually runs.
+3. As the candidate, I want the Documents repo's role explicitly declared (archive/planning mirror), so that its remaining files are never mistaken for the live pipeline.
 4. As an agent, I want `AGENTS.md` in the running repo to name the issue tracker and triage labels, so that I file issues in the right place without being told.
 5. As an agent, I want `CONTEXT.md` and an `docs/adr/` directory to exist in the running repo, so that domain context and architectural decisions are discoverable in one place.
 6. As an agent, I want the orchestrator skill's status-query section to name the exact state commands, so that I never invent a nonexistent `--status` flag again.
 7. As an agent, I want a schema-drift gate that fails loudly when SQL references a column the live schema does not have, so that wrong-column queries die at validation time instead of mid-run.
-8. As Kenechukwu, I want the paid `opencode-go / deepseek-v4-flash` as the default model and `opencode-zen / deepseek-v4-flash-free` as a genuinely different fallback, so that the fallback chain is not skipped as same-backend dead weight.
-9. As Kenechukwu, I want the submit-gate hook command to use a Windows-safe absolute path, so that the Rule-1 third enforcement layer actually fires.
-10. As Kenechukwu, I want the db-ownership hook installed and registered too, so that both documented security hooks exist, not just one.
+8. As the candidate, I want the paid `opencode-go / deepseek-v4-flash` as the default model and `opencode-zen / deepseek-v4-flash-free` as a genuinely different fallback, so that the fallback chain is not skipped as same-backend dead weight.
+9. As the candidate, I want the submit-gate hook command to use a Windows-safe absolute path, so that the Rule-1 third enforcement layer actually fires.
+10. As the candidate, I want the db-ownership hook installed and registered too, so that both documented security hooks exist, not just one.
 11. As someone installing the skills bundle fresh, I want cron registration to be an idempotent, repeatable install step, so that every job is registered automatically instead of by hand-typed commands.
 12. As an installer, I want re-running registration to be a no-op for jobs already present, so that the process is safe to run repeatedly.
 13. As an installer, I want the four blueprint jobs to keep surfacing as one-tap suggestions, so that the core loop stays effortless.
 14. As an agent, I want the real outbox directory to contain only ingestible JSON records, so that reconcile never chokes on stray debug files.
-15. As Kenechukwu, I want the 11 ready-for-agent tickets from the Documents repo visible in the single tracker, so that no open work is stranded in the old repo.
+15. As the candidate, I want the 11 ready-for-agent tickets from the Documents repo visible in the single tracker, so that no open work is stranded in the old repo.
 16. As an agent, I want `dry-run.py` to stay green after every doc or schema edit, so that package invariants remain the cheap first gate.
 17. As an agent, I want the regression harness to keep pinning reconcile-silent-when-idle as by-design, so that nobody "fixes" it back into spam.
-18. As Kenechukwu, I want a written verification checklist proving each diagnosed issue is gone, so that closure is evidence-based, not asserted.
-19. As Kenechukwu, I want platform-level failures (Telegram DNS, gateway exits, desktop boot, execute_code policy) explicitly declared out of repo scope, so that effort is not spent patching what the repo cannot patch.
+18. As the candidate, I want a written verification checklist proving each diagnosed issue is gone, so that closure is evidence-based, not asserted.
+19. As the candidate, I want platform-level failures (Telegram DNS, gateway exits, desktop boot, execute_code policy) explicitly declared out of repo scope, so that effort is not spent patching what the repo cannot patch.
 20. As an agent running cron jobs, I want cron prompts to avoid `execute_code` and unquoted browser URLs, so that blocked tools and shell-interpreted URLs stop burning run time.
 
 ## Implementation Decisions
@@ -67,7 +67,7 @@ Make `github.com/oraekene/job-hunting-pipeline` the single base repository. Comp
 ## Out of Scope
 
 - Hermes platform bugs: Telegram DNS, gateway unclean exit, desktop boot timeouts, `execute_code` cron policy, browser tool URL quoting, `shell` tool alias, Python-not-found PATH.
-- OpenRouter configuration (explicitly ignored as a fallback by Kenechukwu).
+- OpenRouter configuration (explicitly ignored as a fallback by the candidate).
 - The Documents repo's compile-deploy feature (interactive Cloudflare/credentials items stay there).
 - Changing Hermes itself to allow multiple blueprints per skill.
 - A live end-to-end pipeline run — the five seams verify the fixes without spending provider budget.

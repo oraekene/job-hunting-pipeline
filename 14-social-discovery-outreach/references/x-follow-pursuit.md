@@ -3,7 +3,7 @@
 ## The constraint, precisely (updated from a re-check, not just restated)
 
 `platform-capability-matrix.md`'s original DM row noted X can "only DM
-users who follow Kenechukwu or have DMs open to everyone." A closer re-check
+users who follow the candidate or have DMs open to everyone." A closer re-check
 adds a real nuance that changes who can act on the second half of that:
 X's own current DM-request settings run three ways — **Everyone**
 (anyone can send a message request, even non-followers), **Verified
@@ -11,7 +11,7 @@ users and people you follow** (the default a lot of accounts sit on —
 requests from unverified non-followers get silently dropped, no
 notification to the sender), and **No one**. Separately, reaching a
 non-follower who *does* have their setting on Everyone increasingly
-depends on **Kenechukwu's own account tier** too — several current sources
+depends on **the candidate's own account tier** too — several current sources
 describe non-follower outreach as gated behind X Premium/Pro on the
 sender's side now, not just the recipient's setting being open. This
 last point is under active platform change and worth a direct re-check
@@ -21,7 +21,7 @@ matrix uses.
 
 ## What this means for pursuit, concretely
 
-There is no path that lets Hermes *cause* a stranger to follow Kenechukwu —
+There is no path that lets Hermes *cause* a stranger to follow the candidate —
 nothing here claims otherwise. What's actually available is **checking
 whether the constraint already doesn't apply**, and **using X's one
 genuinely strong native capability (Tier 1 posting/replying) to make
@@ -44,7 +44,7 @@ x_follow_state:
                                     # the honest default
   kene_tier_gate_applies: null      # bool | null — whether reaching a
                                     # non-follower currently requires
-                                    # Kenechukwu's own paid tier; re-verify
+                                    # the candidate's own paid tier; re-verify
                                     # per the note above rather than
                                     # assuming last check still holds
   engagement_attempts: []           # list of {type: reply|like|quote,
@@ -87,7 +87,7 @@ x_follow_state:
 
 ```
 hermes cron create "0 8 * * 3" \
-  "Run job-hunting-social-discovery-outreach's X follow-state check: for every social_outreach row with contact.platform=x and x_follow_state.target_follows_kene != true, re-check via the v2 API read. Flip follow_back_achieved_at and surface in the digest for any target newly following Kenechukwu — these become eligible for a direct DM draft. Do not initiate new engagement_attempts from this job; engagement is drafted and cued through the normal Part B/C flow, this job only reads and updates state. Use [SILENT] if nothing changed." \
+  "Run job-hunting-social-discovery-outreach's X follow-state check: for every social_outreach row with contact.platform=x and x_follow_state.target_follows_kene != true, re-check via the v2 API read. Flip follow_back_achieved_at and surface in the digest for any target newly following the candidate — these become eligible for a direct DM draft. Do not initiate new engagement_attempts from this job; engagement is drafted and cued through the normal Part B/C flow, this job only reads and updates state. Use [SILENT] if nothing changed." \
   --skill job-hunting-social-discovery-outreach
 ```
 

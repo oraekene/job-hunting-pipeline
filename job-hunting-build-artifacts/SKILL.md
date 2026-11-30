@@ -23,7 +23,7 @@ metadata:
 4. `resume_change_log.md` (Stage 5; Tactics 1-4 with `[PASS]`/`[FAIL]`/`[BORDERLINE PASS]`; Tactic 3 all from STAR bank)
 5. `risk_tactics_change_log.md` (Stage 9; overclaims marked `[FAIL]` with missing evidence)
 6. `cover_letter.txt` (<400 words, human, address the hiring team generically — e.g. "Apera team" / "Sproxil team" — no fabricated recruiter name; one STAR example, briefly explain the genuine gap)
-7. `application_qa.md` (ATS form, free-text questions, CAPTCHA, list questions, note answers need Kenechukwu's input)
+7. `application_qa.md` (ATS form, free-text questions, CAPTCHA, list questions, note answers need the candidate's input)
 8. `generate_resume.py` (python-docx → `tailored_resume.docx`; RUN it to verify)
 + `tailored_resume.docx` (produced by running `generate_resume.py`)
 
@@ -46,7 +46,7 @@ Full discovery + fallback recipe: `references/missing-templates-fallback.md`.
 - `generate_resume.py` must mirror ONLY grounded JD terminology for this posting (e.g. Product Strategy, Roadmap, AI/LLM portfolio, Discovery, Stakeholder Management, GTM, Success Metrics, Post-launch Optimization — the exact set depends on the role). It must NOT claim the candidate's genuine gap domains (per `found_in_resume:false` in the keyword analysis).
 
 ## VISA / ELIGIBILITY (surface, never hide)
-- If the posting is Remote US/CA and the candidate (Kenechukwu, Asaba Nigeria) requires visa sponsorship (`target-profile.visa_sponsorship_required: true`), add an **honest eligibility/visa note in `resume_match.md` flagged for the human approval gate**. Do NOT pretend it's fine.
+- If the posting is Remote US/CA and the candidate (the candidate, the candidate's home city Nigeria) requires visa sponsorship (`target-profile.visa_sponsorship_required: true`), add an **honest eligibility/visa note in `resume_match.md` flagged for the human approval gate**. Do NOT pretend it's fine.
 - **Location-screening questions on the form** (e.g. Greenhouse "Are you currently based in Europe?"): the honest answer (NO for Nigeria) is recorded in `application_qa.md` and flagged for human decision — per pipeline memory, location-only blockers do **not** auto-reject. Never claim residence in the resume or cover letter; the answer lives in the form field only. But a location flag does not rescue a failed Gate 1: if the penalized score is already below threshold, the recommendation stays do-not-stage with an explicit human override.
 
 ## Workflow

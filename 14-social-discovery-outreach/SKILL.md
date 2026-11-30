@@ -15,9 +15,9 @@ metadata:
 
 ## When this skill applies
 
-Use this skill to search social platforms (X/Twitter, Reddit, LinkedIn, Instagram, Facebook, Threads, TikTok) for job leads and hiring posts, and to draft or send cold outreach — DMs, emails, and public replies — to individual recruiters/hiring contacts. Triggers: a hiring-style post found on social media, a request to cold-DM/cold-email/reply to a specific contact, or a request to search a platform for open roles. Reads references/platform-capability-matrix.md before touching any platform to decide direct-send vs cued-draft for that platform+action. Does NOT override shared/pipeline-rules.md Rule 1 — every send, on every platform, still needs Kenechukwu's explicit per-message Telegram approval; this skill only changes *how* an approved message reaches the platform (API call vs a drafted message Kenechukwu pastes himself), never *whether* it needs approval. Also holds inactive stubs for quote-posting and original posting, reserved for a future personal-branding/content-creation feature — do not build those out under this skill without an explicit separate request.
+Use this skill to search social platforms (X/Twitter, Reddit, LinkedIn, Instagram, Facebook, Threads, TikTok) for job leads and hiring posts, and to draft or send cold outreach — DMs, emails, and public replies — to individual recruiters/hiring contacts. Triggers: a hiring-style post found on social media, a request to cold-DM/cold-email/reply to a specific contact, or a request to search a platform for open roles. Reads references/platform-capability-matrix.md before touching any platform to decide direct-send vs cued-draft for that platform+action. Does NOT override shared/pipeline-rules.md Rule 1 — every send, on every platform, still needs the candidate's explicit per-message Telegram approval; this skill only changes *how* an approved message reaches the platform (API call vs a drafted message the candidate pastes himself), never *whether* it needs approval. Also holds inactive stubs for quote-posting and original posting, reserved for a future personal-branding/content-creation feature — do not build those out under this skill without an explicit separate request.
 
-Origin: Kenechukwu's request to (1) extend job discovery/application onto social
+Origin: the candidate's request to (1) extend job discovery/application onto social
 platforms, following whatever instruction the posting itself gives —
 DM if it says DM, open the link if it gives a link — and (2) build cold
 DM/email outreach, sent by Hermes directly where that's actually possible,
@@ -61,7 +61,7 @@ Every post this turns up gets classified before anything else happens:
   personalization step as a DM.
 - **`unclear`** — ambiguous CTA, or a personal/informal post that reads
   like a lead but doesn't commit to a channel. Staged as a flagged
-  discovery in the normal digest for Kenechukwu to read and decide on by hand.
+  discovery in the normal digest for the candidate to read and decide on by hand.
   No auto-action.
 
 ### How discovery actually searches — queries aren't fixed
@@ -72,12 +72,12 @@ and often oblique ("looking for someone who can just handle this,"
 "anyone good with X want to help out"). A fixed keyword list would miss
 most of it. Three query sources feed `social_listening`, not one:
 
-- **Manual** — Kenechukwu sets exact queries/hashtags/subreddits himself,
+- **Manual** — the candidate sets exact queries/hashtags/subreddits himself,
   full control, always available regardless of the other two.
-- **Hermes-generated** — drafted from Kenechukwu's full profile/memory bank
+- **Hermes-generated** — drafted from the candidate's full profile/memory bank
   (titles, skills, domains), deliberately broad and creative rather than
   literal, since the target phrasing is unknown in advance.
-- **Example-guided** — Kenechukwu pastes real example posts he's seen (leads
+- **Example-guided** — the candidate pastes real example posts he's seen (leads
   or near-misses), and Hermes generates queries by generalizing from
   what actually worked as an example, not by re-searching the example's
   exact words.
@@ -118,19 +118,19 @@ whatever general drafting judgment this skill already applies.
 
 1. **Tier 1 — API-send-capable, approval-gated.** An official, ToS-
    compliant API exists for sending *this kind* of message to *this kind*
-   of recipient. Hermes composes the message, sends Kenechukwu the same kind of
+   of recipient. Hermes composes the message, sends the candidate the same kind of
    per-message Telegram approval `10-approval-and-submit` already uses,
    and only calls the send API on an explicit "approve" reply tied to
    that specific message. Today (see the matrix) this is realistically
-   just X/Twitter DMs, and only if Kenechukwu has set up paid API access
+   just X/Twitter DMs, and only if the candidate has set up paid API access
    himself — nothing here ships that access for him.
 2. **Tier 2 — technically sendable, policy-risky.** An API exists and
    could technically fire the send call, but doing so for *unsolicited
    cold* outreach specifically falls outside that platform's acceptable-
    use policy (Reddit's compose endpoint is the clearest example — see
    the matrix). This skill does not automate sending here, approval or
-   not, because the suspension risk lands on Kenechukwu's actual account, not
-   on Hermes. Draft only, handed to Kenechukwu as a cued message.
+   not, because the suspension risk lands on the candidate's actual account, not
+   on Hermes. Draft only, handed to the candidate as a cued message.
 3. **Tier 3 — no send capability, period.** No API, official or
    unofficial-but-safe, for this action on this platform (LinkedIn cold
    messaging, Instagram/Facebook cold DMs, TikTok DMs entirely). Draft
@@ -138,7 +138,7 @@ whatever general drafting judgment this skill already applies.
 
 **Tier 2 and Tier 3 get identical treatment on purpose** — the
 distinction between "can't" and "can-but-shouldn't" matters for *why*
-this skill behaves the way it does, not for *what* Kenechukwu experiences.
+this skill behaves the way it does, not for *what* the candidate experiences.
 Either way he gets a fully drafted, personalized message and sends it
 himself.
 
@@ -150,9 +150,9 @@ application gets its own message and its own explicit reply" discipline
 
 - Platform + contact handle/profile link
 - The full drafted message text, ready to paste with zero edits needed
-- One line naming which post/CTA prompted this (so Kenechukwu isn't
+- One line naming which post/CTA prompted this (so the candidate isn't
   re-deriving context from a stale memory of scrolling social media)
-- A `mark_as_sent` reply option — once Kenechukwu pastes and sends it himself,
+- A `mark_as_sent` reply option — once the candidate pastes and sends it himself,
   he confirms back so the outcome gets logged (Rule 4 applies to outreach
   the same as applications: every attempt gets logged, not just the ones
   that worked)
@@ -166,7 +166,7 @@ Tier 2/Tier 3 platforms specifically, keep per-platform daily draft
 volume low regardless of the general tier config, because the platforms
 themselves rate-limit and pattern-detect low-karma/new-relationship
 outbound messaging (see the matrix's per-platform notes) — a volume this
-skill *could* draft is not the same as a volume Kenechukwu could safely send
+skill *could* draft is not the same as a volume the candidate could safely send
 even by hand.
 
 ## Part C — Public replies
@@ -178,7 +178,7 @@ then draft (personalization hooks, `09-risk-tactics-gate` check), and
 route through the capability matrix's **reply/comment** action for that
 platform, which is not always the same tier as that platform's DM
 action. Notably: LinkedIn's DM
-tier is 3 (no accessible send path at all), but commenting under Kenechukwu's
+tier is 3 (no accessible send path at all), but commenting under the candidate's
 own identity uses a genuinely self-service permission
 (`w_member_social`) LinkedIn makes available without partner approval —
 so LinkedIn replies sit at **Tier 1**, even though LinkedIn DMs don't.
@@ -187,7 +187,7 @@ carries over to its reply tier; it usually doesn't.
 
 Cued handoff for any reply that lands at Tier 2/3 follows the exact same
 one-per-contact format Part B uses, just labeled `[REPLY]` instead of
-`[DM]`/`[EMAIL]` so Kenechukwu knows this one is going up publicly, under his
+`[DM]`/`[EMAIL]` so the candidate knows this one is going up publicly, under his
 name, visible to everyone in the thread — worth a slightly more careful
 read before approving than a private message would need.
 
@@ -196,7 +196,7 @@ read before approving than a private message would need.
 Two action types are defined in the schema (`quote` and `post` in
 `cold-dm-email-schema.md`'s `message.channel` enum) but **not
 implemented** by this skill — no drafting logic, no send-tier wiring, no
-approval flow. They're placeholders for a later, separate feature: Kenechukwu
+approval flow. They're placeholders for a later, separate feature: the candidate
 building an original-content/personal-branding presence rather than
 outreach to a specific contact. Worth noting now, not building now: this
 is exactly the use case the posting-scheduler MCPs (Postiz, PostFast) —
@@ -227,7 +227,7 @@ modification.
   handle_or_address` gets identified and enriched, hiring-manager/
   decision-maker prioritized throughout.
 - `references/cold-dm-email-schema.md` — **the confirmed, official
-  schema** for every outreach record (DM, email, and now reply). Kenechukwu
+  schema** for every outreach record (DM, email, and now reply). the candidate
   confirmed this shape stands as-is; only the content-generation rules
   that fill `message.body_draft` are still coming separately — the
   schema itself doesn't change when they arrive.

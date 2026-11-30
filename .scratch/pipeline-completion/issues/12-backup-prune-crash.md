@@ -20,4 +20,4 @@ lines now tolerate empty dirs; a successful snapshot exits 0.
 - [x] Live copy (`hermes/scripts/backup.sh`) and bundle copy
   (`security/scripts/backup.sh`) kept byte-identical (hash-checked)
 - [x] BACKUP_GPG_RECIPIENT warning left as-is: non-fatal, surfaces the
-  unencrypted-snapshot decision to Kenechukwu
+  unencrypted-snapshot decision to the candidate

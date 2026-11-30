@@ -15,9 +15,9 @@ metadata:
 
 ## When this skill applies
 
-Use this skill to capture and maintain Kenechukwu's interests profile — hobbies, side projects, volunteer/non-profit work, things he likes, childhood interests, and things people have noticed or complimented him on — as a distinct part of the memory bank, separate from domain-knowledge.md and the STAR bank because the whole point is capturing things that ARE NOT yet professional evidence. Triggers: first-time setup (see onboarding), Kenechukwu mentioning something interest-shaped in passing, or a request to update/review the interests profile directly. Feeds 19-career-path-planner's interest-fit scoring and mode (e), plus several other pipeline stages — see 'Where this is relevant' below. Only 07-context-architect writes confirmed memory (Rule 5) — this skill proposes interests-profile.md entries through that same confirm-before-write step, it doesn't write the file itself.
+Use this skill to capture and maintain the candidate's interests profile — hobbies, side projects, volunteer/non-profit work, things he likes, childhood interests, and things people have noticed or complimented him on — as a distinct part of the memory bank, separate from domain-knowledge.md and the STAR bank because the whole point is capturing things that ARE NOT yet professional evidence. Triggers: first-time setup (see onboarding), the candidate mentioning something interest-shaped in passing, or a request to update/review the interests profile directly. Feeds 19-career-path-planner's interest-fit scoring and mode (e), plus several other pipeline stages — see 'Where this is relevant' below. Only 07-context-architect writes confirmed memory (Rule 5) — this skill proposes interests-profile.md entries through that same confirm-before-write step, it doesn't write the file itself.
 
-Origin: Kenechukwu's request for a genuinely new dimension of the memory bank
+Origin: the candidate's request for a genuinely new dimension of the memory bank
 — and worth answering his actual question directly before the design:
 what does "interests" mean here, and how is this different from O*NET's
 own Interest Profiler, which already exists and does something with the
@@ -33,18 +33,18 @@ statements ("I would like to build kitchen cabinets," "I would like to
 study animal behavior"), it scores you against those six dimensions,
 and it hands back a 3-letter code linked to occupations in O*NET's own
 database that share that code. It's genuinely useful for what it's
-built for, and worth noting one thing directly relevant to Kenechukwu's
+built for, and worth noting one thing directly relevant to the candidate's
 target audience: O*NET publishes a specific "Career Starter" version of
 its score report **explicitly designed for people without work
 experience or who are just starting their education** — the exact
-audience Kenechukwu named. So O*NET itself already treats "no work history
+audience the candidate named. So O*NET itself already treats "no work history
 yet" as a distinct, real use case worth its own version, not an edge
 case.
 
 **Where ours is a different thing, on purpose**: O*NET's tool is a
 fixed, abstract, one-time survey — the same 60 generic activity
 statements for every person, scored down to a 3-letter code, and it
-stops there; it doesn't feed anything else. Kenechukwu's version is the
+stops there; it doesn't feed anything else. the candidate's version is the
 opposite shape in every way that matters for this pipeline: **not a
 survey, a conversation** — capturing the person's own specific,
 textured history (an actual side project, an actual compliment someone
@@ -58,13 +58,13 @@ back a code and stop.
 **The RIASEC framework itself is still worth reusing, just not as the
 primary representation** — same design choice `content-model-
 overlap.md` already made for skills: capture rich, specific, evidence-
-cited content as the thing Kenechukwu and this pipeline actually work with,
+cited content as the thing the candidate and this pipeline actually work with,
 and derive a standardized RIASEC mapping underneath it only for the one
 job standardization is actually good at — comparing against O*NET
 occupations' own Interest ratings at matching time. See
 `references/riasec-mapping.md`.
 
-**Kenechukwu's own definition, confirmed as the working one**: things a
+**the candidate's own definition, confirmed as the working one**: things a
 person is genuinely interested in or has a talent for that *aren't* in
 a CV, a professional profile, a GitHub account, or any other career
 document — specifically *because* they were never treated as
@@ -88,7 +88,7 @@ package.** `domain-knowledge.md` and the STAR bank exist to support
 claims that go out to an employer, so they carry a real evidence/
 quantification bar (`07-context-architect` Phase 2's Quantification
 gate). **`interests-profile.md` entries don't need that bar, on
-purpose** — an entry is admissible on Kenechukwu's own say-so that it's
+purpose** — an entry is admissible on the candidate's own say-so that it's
 genuine, full stop. No number required, no "prove it" step, no
 downstream document depends on it being airtight the way a resume
 bullet does. The only thing this skill checks is honesty (is this
@@ -107,7 +107,7 @@ can carry.**
 The problem is specific. An interest recorded three years ago and
 abandoned two years ago is currently indistinguishable from a live one.
 Both are entries with an `Added:` date. One of them is about to be
-offered to a hiring manager as a thing Kenechukwu does.
+offered to a hiring manager as a thing the candidate does.
 
 Per `07-context-architect/references/fact-conflict-resolution.md`:
 
@@ -123,7 +123,7 @@ Per `07-context-architect/references/fact-conflict-resolution.md`:
 - **A flagged entry may not be used as risk-gate evidence until
   reconfirmed.** This is the one place staleness does more than label,
   and the reason is that this is the one place a stale entry leaves the
-  building. Everywhere else a stale fact degrades a suggestion Kenechukwu
+  building. Everywhere else a stale fact degrades a suggestion the candidate
   reviews; here it gets offered to an employer as current, and "he
   mentioned it, turned out he stopped two years ago" is a credibility
   cost paid in the room.
@@ -134,7 +134,7 @@ ask, in batches of three or four ("still doing these?"), rather than as a
 standalone chore. Keep the tone note above in force: this should read as
 interest, not as an audit.
 
-An entry Kenechukwu says he has stopped is **marked superseded with the date,
+An entry the candidate says he has stopped is **marked superseded with the date,
 not deleted**. It is still evidence of what he used to spend time on,
 which `19-career-path-planner` can use for pattern work long after it
 stops being usable as outward-facing evidence.
@@ -143,7 +143,7 @@ stops being usable as outward-facing evidence.
 
 A dedicated pass, not folded into a routine memory-refresh — this
 deserves its own session, run once as a real first pass (see
-`onboarding`'s settings catalog) and revisited whenever Kenechukwu wants,
+`onboarding`'s settings catalog) and revisited whenever the candidate wants,
 not on a forced cadence. Six prompts, one per category above, asked
 conversationally rather than as a form — and specifically **voice-
 friendly by default**, reusing `voice-interview-mode.md`'s exact setup
@@ -175,7 +175,7 @@ write, same skill (`07-context-architect`) doing the actual writing.
 ##  childhood | noticed_by_others]
 
 ### [Short name]
-What it is: [description, in Kenechukwu's own words as much as possible]
+What it is: [description, in the candidate's own words as much as possible]
 How long / how serious: [casual vs. sustained — no rigor required,
   just honesty]
 Ever used professionally: [no | partially — where/how, if so]
@@ -183,7 +183,7 @@ Sensitive category: [none | religion | health/disability | political |
   other — see shared/pipeline-rules-addendum.md's discretion rule
   before this is ever used in anything outward-facing]
 Added: [date] — [elicitation session | journal-surfaced]
-Last confirmed: [date] — the last time Kenechukwu actually said this is still
+Last confirmed: [date] — the last time the candidate actually said this is still
   true. On a new entry it equals Added; after that the two diverge, and
   the divergence is the whole point. Past 12 months this entry is
   flagged, still returned, and not usable as risk-gate evidence until
@@ -203,7 +203,7 @@ things freely. What's gated is *outward-facing use*: see the new rule
 in `shared/pipeline-rules-addendum.md` — any entry tagged with a
 sensitive category needs its own explicit, per-use confirmation before
 it ever appears in a cover letter, application answer, cold pitch, or
-resume, purely to protect Kenechukwu from a discrimination-risk exposure he
+resume, purely to protect the candidate from a discrimination-risk exposure he
 didn't consciously choose to accept in that specific context. Framed
 practically, not as a values statement — the same instinct behind
 keeping salary and visa status as deliberate confirmations rather than
@@ -233,11 +233,11 @@ where an interests entry can genuinely help, and why:
 - **`17-cold-prospecting`'s pitch catalog** — `wildcard` category
   entries (skills with zero grounding in the tracked memory bank) were,
   before this skill existed, invented ad hoc in conversation. Now they
-  have a real source: an interests-profile entry Kenechukwu's already
+  have a real source: an interests-profile entry the candidate's already
   confirmed is genuine is a far better starting point for a wildcard
   pitch than starting from nothing. Doesn't change Rule 9's heavier
   wildcard confirmation step — an interest being logged here doesn't
-  mean Kenechukwu's confirmed he wants to *sell* it as a service, that's still
+  mean the candidate's confirmed he wants to *sell* it as a service, that's still
   its own separate confirmation.
 - **`05-resume-customizer`** — narrow, deliberate applicability: an
   "Interests/Activities" section is a genuine, common practice
@@ -252,7 +252,7 @@ where an interests entry can genuinely help, and why:
 
 ## The audience this was actually asked for — an honest scoping note
 
-Kenechukwu named a specific, important future audience: secondary schools,
+the candidate named a specific, important future audience: secondary schools,
 universities, youth groups, churches and mosques, and people with thin
 or no employment history, long gaps, or who are simply tired of their
 current path and want something more enjoyable. This skill is built to

@@ -25,7 +25,7 @@ those files genuinely do not exist.
 ## File discovery on the Windows host
 - The Hermes `search_files` tool resolves paths in a **separate sandbox** and FAILS on Windows paths (`C:\...` and `/c/...`) with "IO error ... The system cannot find the file specified (os error 2)." Do not rely on it here.
 - **Reliable method:** use the `terminal` tool with `find` / `grep -ril` for discovery, then `read_file` for reading. This is the working approach on this host.
-  - Example: `cd "C:/Users/rotim/AppData/Local/hermes/skills/job-hunting" && grep -ril "Kenechukwu" .`
+  - Example: `cd "C:$HOME/AppData/Local/hermes/skills/job-hunting" && grep -ril "the candidate" .`
   - `find` with `-maxdepth` is also fine for listing the tree.
 
 ## Other environment notes

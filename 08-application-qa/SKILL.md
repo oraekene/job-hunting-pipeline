@@ -15,9 +15,9 @@ metadata:
 
 ## When this skill applies
 
-Use this skill to draft answers to free-text application questions (e.g. 'why do you want to work here', 'describe a time you handled conflict') using Kenechukwu's STAR story bank and the keyword analysis report. Triggers: 'answer this application question', 'draft a response for this form field', or being handed application questions by the orchestrator alongside 04's keyword report. Do NOT use this for the cover letter itself (06-cover-letter) — this is for the extra free-text fields many application forms add beyond the cover letter.
+Use this skill to draft answers to free-text application questions (e.g. 'why do you want to work here', 'describe a time you handled conflict') using the candidate's STAR story bank and the keyword analysis report. Triggers: 'answer this application question', 'draft a response for this form field', or being handed application questions by the orchestrator alongside 04's keyword report. Do NOT use this for the cover letter itself (06-cover-letter) — this is for the extra free-text fields many application forms add beyond the cover letter.
 
-Origin: Kenechukwu's original "Chat 5B," unchanged in method. This is where
+Origin: the candidate's original "Chat 5B," unchanged in method. This is where
 the STAR story bank built by `07-context-architect` earns its keep —
 every answer should read as a specific, lived story, not a generic
 statement that could apply to any candidate.
@@ -32,7 +32,7 @@ Artifact-package QA is separate from answering application questions. Read `refe
    category, word-limit range, `variant_dimensions` applicability —
    match the question at hand. No match, and steps 1 onward run exactly
    as written below. A match can override the **output format** only,
-   e.g. dropping the Strategy Brief section and showing Kenechukwu the Final
+   e.g. dropping the Strategy Brief section and showing the candidate the Final
    Response alone. A template governs presentation and nothing else:
    never which STAR story gets picked, never which gated keywords get
    woven in.
@@ -79,7 +79,7 @@ Artifact-package QA is separate from answering application questions. Read `refe
    woven in, but flagged the same way in this skill's own change-log
    contribution, so the answer never reads more certain than the
    evidence behind it.
-6. **Write in Kenechukwu's voice**: first-principles framing, specific project
+6. **Write in the candidate's voice**: first-principles framing, specific project
    names, genuine reflection — not generic corporate phrasing.
 7. **Humanizer pass**: run the drafted answer through Hermes's bundled
    `creative/humanizer` skill before handing off — same reasoning and
@@ -118,7 +118,7 @@ promoting them. Adopt that here:
 **The iteration cap is not decoration.** Three passes that fail to reach
 threshold mean the problem is the underlying evidence, not the wording,
 and a fourth rewrite is polishing a claim that isn't supported. Stop and
-tell Kenechukwu which dimension is stuck — that is a useful finding, and it is
+tell the candidate which dimension is stuck — that is a useful finding, and it is
 usually a gap in the STAR bank rather than a drafting failure.
 
 **Report the final scores** with the answer. A 7 that took three passes

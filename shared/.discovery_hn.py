@@ -5,7 +5,7 @@ import requests, json, re, datetime, sqlite3
 from bs4 import BeautifulSoup
 import yaml
 
-SKILL_ROOT = "C:/Users/rotim/AppData/Local/hermes/skills/job-hunting"
+SKILL_ROOT = "C:$HOME/AppData/Local/hermes/skills/job-hunting"
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
     'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',

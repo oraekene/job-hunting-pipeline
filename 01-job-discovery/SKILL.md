@@ -13,7 +13,7 @@ metadata:
     blueprint:
       schedule: "0 7,10,13,16,19,22 * * 1-6"   # business hours, Mon–Sat, WAT — see cron/cron-jobs.md job #1
       deliver: telegram
-      prompt: "Scan configured sources in shared/sources.yaml for new postings, dedupe against the applications DB, cheap-filter against Kenechukwu's target profile in shared/target-profile.yaml, and queue anything that survives — respecting today's remaining daily cap (shared/pipeline-rules.md Rule 3). Deliver a short digest. Use [SILENT] if nothing new was found. Limit the run: process each source at most once. If a source is blocked, unreachable, or requires a login/sign-in, note it in one line, mark it as blocked for the run, and move on to the next source — do NOT retry it, do NOT attempt workarounds, and do NOT re-visit already-visited sources. If every source is blocked/unreachable, report that in one line and stop."
+      prompt: "Scan configured sources in shared/sources.yaml for new postings, dedupe against the applications DB, cheap-filter against the candidate's target profile in shared/target-profile.yaml, and queue anything that survives — respecting today's remaining daily cap (shared/pipeline-rules.md Rule 3). Deliver a short digest. Use [SILENT] if nothing new was found. Limit the run: process each source at most once. If a source is blocked, unreachable, or requires a login/sign-in, note it in one line, mark it as blocked for the run, and move on to the next source — do NOT retry it, do NOT attempt workarounds, and do NOT re-visit already-visited sources. If every source is blocked/unreachable, report that in one line and stop."
       no_agent: false
 ---
 
@@ -21,13 +21,13 @@ metadata:
 
 ## When this skill applies
 
-Use this skill to scan configured job boards/company career pages/RSS or email alerts for new postings, and to queue them into the pipeline. Triggers: 'check for new jobs', 'scan for postings', 'what's new today', or the scheduled cron job that runs this automatically. This skill only discovers and queues - it never parses in depth, tailors, or applies. Do NOT use this skill to process a specific job posting URL Kenechukwu already has in hand; use 02-jd-parser directly for that.
+Use this skill to scan configured job boards/company career pages/RSS or email alerts for new postings, and to queue them into the pipeline. Triggers: 'check for new jobs', 'scan for postings', 'what's new today', or the scheduled cron job that runs this automatically. This skill only discovers and queues - it never parses in depth, tailors, or applies. Do NOT use this skill to process a specific job posting URL the candidate already has in hand; use 02-jd-parser directly for that.
 
 Read `references/scan-script-pitfalls.md` before changing or running a discovery scan script. The canonical executable scanner is `shared/run_discovery.py`; run `python shared/run_discovery.py --self-check` for a local policy check that performs no network request or database write. Older dated scan scripts are historical artifacts unless another current document names them.
 
 The one stage of this pipeline that's genuinely safe to run unattended,
 because its only output is "here's a posting that might be worth applying
-to" — nothing leaves the system and no claim about Kenechukwu is made.
+to" — nothing leaves the system and no claim about the candidate is made.
 
 ## What it does
 
@@ -172,7 +172,7 @@ to" — nothing leaves the system and no claim about Kenechukwu is made.
    new postings found, count queued, count skipped as duplicates/non-matches,
    plus anything the insight-extraction pass in step 2.3 flagged as
    notable. If nothing new was found, use Hermes's silent-mode marker so
-   Kenechukwu isn't pinged for an empty run.
+   the candidate isn't pinged for an empty run.
 
 ## Discovery modes
 
@@ -218,13 +218,13 @@ better:
   onboard one at a time, without paying open-web cost at 3-hour cadence.
   It's also a wider unvetted-page surface touched by an unattended
   agent than a small set of previously-onboarded sources — worth
-  weighing given this runs without Kenechukwu in the loop, same reasoning
+  weighing given this runs without the candidate in the loop, same reasoning
   `security/security-setup.md` already applies to container isolation
   around the apply step, just applied here to discovery frequency
   instead.
 - **`open_web_excluding`** — same as `open_web`, filtering out any
   domain listed in `sources.yaml`'s `exclude_domains` (a past employer,
-  a board Kenechukwu's explicitly opted out of, etc.) before postings ever
+  a board the candidate's explicitly opted out of, etc.) before postings ever
   reach the dedupe/filter steps above.
 
 **Before reaching for `open_web`**: check whether `aggregator_api`

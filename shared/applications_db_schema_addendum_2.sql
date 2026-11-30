@@ -28,7 +28,7 @@ ALTER TABLE social_outreach ADD COLUMN target_research_ref TEXT;
 ALTER TABLE social_outreach ADD COLUMN target_claim_gate_pass_count INTEGER DEFAULT 0;
 ALTER TABLE social_outreach ADD COLUMN target_claim_gate_fail_count INTEGER DEFAULT 0;
     -- mirrors risk_gate_pass_count/fail_count, but for claims about the
-    -- target rather than claims about Kenechukwu — see 17-cold-prospecting/
+    -- target rather than claims about the candidate — see 17-cold-prospecting/
     -- SKILL.md's "target-claim gate" section
 
 CREATE INDEX IF NOT EXISTS idx_social_outreach_pitch_mode ON social_outreach(pitch_mode);

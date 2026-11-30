@@ -8,7 +8,7 @@
 -- Meanwhile the memory model is append-only by design (Rule 5: facts are
 -- added on confirmation, nothing silently overwrites), which is correct
 -- and has one cost — a superseded fact and a current fact sit side by
--- side looking identical. Kenechukwu's salary floor from eighteen months ago
+-- side looking identical. the candidate's salary floor from eighteen months ago
 -- and from last week are both true statements that were confirmed, and
 -- only one is true now.
 --
@@ -43,7 +43,7 @@ CREATE TABLE IF NOT EXISTS fact_aging_overlay (
   fact_ref           TEXT NOT NULL UNIQUE,
       -- 'fact_store:<fact_id>' | 'yaml:target-profile.salary_floor' |
       -- 'md:interests-profile#kite-surfing'
-  entity             TEXT NOT NULL,   -- 'Kenechukwu' | '<Project name>' | '<Company>'
+  entity             TEXT NOT NULL,   -- 'the candidate' | '<Project name>' | '<Company>'
   attribute          TEXT NOT NULL,   -- 'salary_floor' | 'visa_status' |
                                       -- 'current_title'
       -- Conflict detection is (entity, attribute) scoped and applies ONLY
@@ -55,7 +55,7 @@ CREATE TABLE IF NOT EXISTS fact_aging_overlay (
   volatility         TEXT NOT NULL DEFAULT 'volatile',
       -- durable    — never reconfirmed unless contradicted (degrees, past
       --              employers, shipped projects, certifications). Most of
-      --              the STAR bank. Asking Kenechukwu to reconfirm his degree
+      --              the STAR bank. Asking the candidate to reconfirm his degree
       --              annually trains him to click through confirmations
       --              without reading them, which costs more than it buys.
       -- volatile   — reconfirmed on the configured interval

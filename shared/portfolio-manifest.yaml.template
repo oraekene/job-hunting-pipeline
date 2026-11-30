@@ -1,6 +1,6 @@
 # shared/portfolio-manifest.yaml
 #
-# What is eligible for a portfolio page, and what Kenechukwu actually chose per
+# What is eligible for a portfolio page, and what the candidate actually chose per
 # variant. Copy this template, then let 23-portfolio-onepager populate the
 # pool by scanning — do NOT hand-fill `pool`.
 #
@@ -8,7 +8,7 @@
 #
 #   never_include   beats everything, always. Not overridable per variant.
 #   always_include  goes on every variant unless it is in never_include.
-#   variants[].items  Kenechukwu's ordered pick for that page.
+#   variants[].items  the candidate's ordered pick for that page.
 #
 # Order inside a variant is MEANINGFUL. On a one-pager the first item is
 # most of the impression, and the page renders the list as given.
@@ -18,7 +18,7 @@
 #
 # Built by scanning the STAR bank, domain-knowledge.md and the artifact
 # registry. Refreshed on rebuild and on the quarterly pass. This is the
-# menu Kenechukwu picks from; nothing enters a page that is not here first.
+# menu the candidate picks from; nothing enters a page that is not here first.
 # ─────────────────────────────────────────────────────────────────────
 pool:
   work_items:
@@ -73,7 +73,7 @@ always_include: []
 # and over any variant selection.
 #
 # This is the right home for work that is technically shareable but that
-# Kenechukwu would rather not lead with — a project he has outgrown, a client he
+# the candidate would rather not lead with — a project he has outgrown, a client he
 # would rather not name, anything tied to a current employer he is
 # searching quietly from. No justification required and none is asked for.
 never_include: []
@@ -94,7 +94,7 @@ variants:
     title_cluster: ["Product Manager", "Senior Product Manager"]
     positioning: null            # the one-sentence line. Hardest thing on
                                  # the page; worth iterating. Confirmed by
-                                 # Kenechukwu before it ships.
+                                 # the candidate before it ships.
     items: []                    # ORDERED ids from pool.work_items
     capabilities: []             # ORDERED ids from pool.capabilities
     hosting:
@@ -121,11 +121,11 @@ variants:
 # Behaviour notes, so they survive a reader who only opens this file:
 #
 # - A REBUILD NEVER SILENTLY RE-SELECTS. The existing `items` list is the
-#   starting point every time. A page Kenechukwu curated should not rearrange
+#   starting point every time. A page the candidate curated should not rearrange
 #   itself because a new STAR entry landed.
 # - NEW MATERIAL IS OFFERED, NEVER INSERTED. The quarterly refresh raises
 #   a strong new fit as a question; it does not apply a diff.
 # - EVERYTHING HERE IS PROPOSE-CONFIRM-SAVE. This skill drafts a selection
-#   with reasoning per item; Kenechukwu adjusts in plain language; the result is
+#   with reasoning per item; the candidate adjusts in plain language; the result is
 #   written once he confirms.
 # ─────────────────────────────────────────────────────────────────────

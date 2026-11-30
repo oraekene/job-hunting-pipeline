@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Discovery scan for job-hunting pipeline.
 
-Scans configured sources for new postings matching Kenechukwu's target profile,
+Scans configured sources for new postings matching the candidate's target profile,
 dedupes against the applications DB, cheap-filters, and queues survivors
 respecting the daily cap. Delivers a short digest.
 
@@ -33,7 +33,7 @@ import urllib.parse
 import yaml
 from bs4 import BeautifulSoup
 
-SKILL_ROOT = r"C:/Users/rotim/AppData/Local/hermes/skills/job-hunting"
+SKILL_ROOT = r"C:$HOME/AppData/Local/hermes/skills/job-hunting"
 DB_PATH = os.path.join(SKILL_ROOT, "shared", "applications.db")
 TARGET_PATH = os.path.join(SKILL_ROOT, "shared", "target-profile.yaml")
 GATE_STATE_PATH = os.path.join(SKILL_ROOT, "shared", ".discovery_gate_state.json")

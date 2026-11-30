@@ -25,7 +25,7 @@ def extract_linkedin_jobs():
         print(f"LinkedIn status: {resp.status_code}, length: {len(resp.text)}")
         
         # Save full response for analysis
-        with open("C:/Users/rotim/AppData/Local/hermes/cache/browser-use/workspace/linkedin_raw.html", "w", encoding="utf-8") as f:
+        with open("C:$HOME/AppData/Local/hermes/cache/browser-use/workspace/linkedin_raw.html", "w", encoding="utf-8") as f:
             f.write(resp.text)
         print(f"Saved raw HTML to cache")
         

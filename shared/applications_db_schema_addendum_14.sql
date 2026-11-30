@@ -86,7 +86,7 @@ ALTER TABLE career_path_plan_stepping_stones ADD COLUMN dwell_driver TEXT;
 ALTER TABLE career_path_plan_stepping_stones ADD COLUMN salary_band_low REAL;
 ALTER TABLE career_path_plan_stepping_stones ADD COLUMN salary_band_high REAL;
 ALTER TABLE career_path_plan_stepping_stones ADD COLUMN comp_regression_accepted INTEGER NOT NULL DEFAULT 0;
-    -- 1 = this hop pays below the current salary_floor and Kenechukwu said yes
+    -- 1 = this hop pays below the current salary_floor and the candidate said yes
     -- to that specifically, as its own question. Never inferred from
     -- accepting the plan as a whole.
 
@@ -142,7 +142,7 @@ CREATE TABLE IF NOT EXISTS career_path_plan_hop_gaps (
   provides_evidence  TEXT,            -- the O*NET task / market_signal on the
                                       -- hop's own record showing it structurally
                                       -- grants this. Evidenced, not assumed.
-  evidenced_at       TEXT,            -- NULL until Kenechukwu confirms he now has it.
+  evidenced_at       TEXT,            -- NULL until the candidate confirms he now has it.
                                       -- All non-null => the hop can mature.
   evidence_ref       TEXT,            -- STAR entry / journal entry / domain-
                                       -- knowledge entry that confirmed it

@@ -3,7 +3,7 @@
 Hermes's cron system runs these via its gateway daemon (`hermes gateway`
 must be running — see `hermes gateway install` for a persistent service).
 Every job here delivers to Telegram. Schedules use standard 5-field cron
-expressions so they can be pinned to business hours in Kenechukwu's timezone
+expressions so they can be pinned to business hours in the candidate's timezone
 (WAT, Port Harcourt).
 
 Per Hermes's own recommendation, pin the provider/model explicitly on
@@ -71,7 +71,7 @@ create it by hand if you'd rather skip the blueprint flow.
 
 ```bash
 hermes cron create "0 7,10,13,16,19,22 * * 1-6" \
-  "Scan configured sources for new postings, dedupe against the applications DB, cheap-filter against Kenechukwu's target profile, and queue anything that survives — respecting today's remaining daily cap. Deliver a short digest. Use [SILENT] if nothing new was found." \
+  "Scan configured sources for new postings, dedupe against the applications DB, cheap-filter against the candidate's target profile, and queue anything that survives — respecting today's remaining daily cap. Deliver a short digest. Use [SILENT] if nothing new was found." \
   --skill job-hunting-discovery \
   --script discovery-wake-gate.py
 ```
@@ -130,7 +130,7 @@ reasoning).
 
 Runs shortly after each discovery scan, walks anything sitting at
 `discovered` status through stages 2–9, and leaves fully-gated packages
-sitting at `staged` for `10-approval-and-submit` to ping Kenechukwu about
+sitting at `staged` for `10-approval-and-submit` to ping the candidate about
 individually, which is what actually moves a posting to
 `awaiting_approval` (submission itself is never on a schedule — see
 `shared/pipeline-rules.md` Rule 1). **Ships as a blueprint** on
@@ -151,7 +151,7 @@ couldn't fully verify without a live gateway, before switching to this:
 
 ```
 hermes cron create "30 7,10,13,16,19,22 * * 1-6" \
-  "Run the job-hunting-orchestrator's parallel pipeline sweep per 00-orchestrator/references/parallel-pipeline-sweep.md: first reconcile — ping Kenechukwu for anything at 'staged', and flag anything stuck at 'building' or 'staged' for longer than one full sweep cycle. Then delegate up to delegation.max_concurrent_children 'discovered' postings as a parallel batch, stages 2 through 9, marking each 'building' at dispatch. Never call the submit action from this job, and never let a delegated child attempt to message Kenechukwu." \
+  "Run the job-hunting-orchestrator's parallel pipeline sweep per 00-orchestrator/references/parallel-pipeline-sweep.md: first reconcile — ping the candidate for anything at 'staged', and flag anything stuck at 'building' or 'staged' for longer than one full sweep cycle. Then delegate up to delegation.max_concurrent_children 'discovered' postings as a parallel batch, stages 2 through 9, marking each 'building' at dispatch. Never call the submit action from this job, and never let a delegated child attempt to message the candidate." \
   --skill job-hunting-orchestrator \
   --enabled-toolsets delegation,web,terminal,browser
 ```
@@ -168,14 +168,14 @@ generally — same caveat as job #1's `--script` note; fall back to the
 Daily. Runs the email-scan outcome pass first (see
 `11-analytics-and-learning`'s "Email-scan outcome detection" section),
 then flags whatever's still `pending` with no matching processed email
-after 21+ days, and asks Kenechukwu for a quick status update on that
+after 21+ days, and asks the candidate for a quick status update on that
 genuinely-untrackable remainder rather than assuming silence means
 rejection. Not blueprinted: `job-hunting-analytics` already carries job
 #5's weekly-review blueprint, and a skill can only declare one.
 
 ```
 hermes cron create "0 18 * * *" \
-  "Run job-hunting-analytics: first run the email-scan outcome pass using the himalaya email skill, writing any confidently-classified outcomes with outcome_source: email_scan. Then find applications with sent_at more than 21 days ago and outcome still 'pending'. Ask Kenechukwu for a quick status update on each (or mark ghosted if he confirms). Use [SILENT] if there's nothing to check." \
+  "Run job-hunting-analytics: first run the email-scan outcome pass using the himalaya email skill, writing any confidently-classified outcomes with outcome_source: email_scan. Then find applications with sent_at more than 21 days ago and outcome still 'pending'. Ask the candidate for a quick status update on each (or mark ghosted if he confirms). Use [SILENT] if there's nothing to check." \
   --skill job-hunting-analytics
 ```
 
@@ -214,7 +214,7 @@ one here would arbitrarily pick #6 or #7 over the other.
 
 ```
 hermes cron create "0 5 1 * *" \
-  "Run an incremental question-bank refresh per 07-context-architect/references/bank-refresh-automation.md: crawl a small batch, curate a candidate bank, diff it against the live shared/question_bank.yaml, and deliver the diff as a Telegram digest if non-trivial. Do NOT run promote without Kenechukwu's explicit approval. Use [SILENT] if the diff is empty." \
+  "Run an incremental question-bank refresh per 07-context-architect/references/bank-refresh-automation.md: crawl a small batch, curate a candidate bank, diff it against the live shared/question_bank.yaml, and deliver the diff as a Telegram digest if non-trivial. Do NOT run promote without the candidate's explicit approval. Use [SILENT] if the diff is empty." \
   --skill job-hunting-context-architect
 ```
 
@@ -331,7 +331,7 @@ to the `--script` + `--skill` combination here — see that job's note for
 the `cronjob(...)` tool-call fallback if `hermes cron create` rejects it.
 
 **Never delivers a live study session** — Part 3 of that skill (the
-actual practice/quiz flow) needs Kenechukwu's live answers to grade against
+actual practice/quiz flow) needs the candidate's live answers to grade against
 and cannot run from cron. This job only ever does the unattended build
 half.
 
@@ -351,14 +351,14 @@ hermes cron create "15 7,10,13,16,19,22 * * 1-6" \
 
 ## 11. Career-pulse journal check-in
 
-Cadence is Kenechukwu's own setting (`16-career-pulse/SKILL.md` — daily is the
+Cadence is the candidate's own setting (`16-career-pulse/SKILL.md` — daily is the
 practical ceiling, a few times a week is a reasonable default; the
 example below assumes 3x/week, adjust freely). Delivers a short prompt,
 not a report — this job's output is a question, not a digest.
 
 ```
 hermes cron create "0 20 * * 1,3,5" \
-  "Run job-hunting-career-pulse's journal check-in: send Kenechukwu a short, low-key prompt (rotate through: what got hard this week, what got resolved, what shipped, who you worked with and how it went). Store the raw response in career_journal immediately. Flag anything that reads like a durable fact and hand it to job-hunting-context-architect as a proposed addition — never write directly to MEMORY.md/USER.md/target-profile.yaml/the STAR bank. Keep the tone practical, not performative." \
+  "Run job-hunting-career-pulse's journal check-in: send the candidate a short, low-key prompt (rotate through: what got hard this week, what got resolved, what shipped, who you worked with and how it went). Store the raw response in career_journal immediately. Flag anything that reads like a durable fact and hand it to job-hunting-context-architect as a proposed addition — never write directly to MEMORY.md/USER.md/target-profile.yaml/the STAR bank. Keep the tone practical, not performative." \
   --skill job-hunting-career-pulse
 ```
 
@@ -377,7 +377,7 @@ hermes cron create "0 9 * * 6" \
 
 ```
 hermes cron create "0 9 1 * *" \
-  "Run job-hunting-career-pulse's LinkedIn check specifically, monthly: prefer a Kenechukwu-provided data export or a single Kenechukwu-triggered fetch over repeated automated scraping. Diff and surface exactly as the weekly job does for other channels." \
+  "Run job-hunting-career-pulse's LinkedIn check specifically, monthly: prefer a the candidate-provided data export or a single the candidate-triggered fetch over repeated automated scraping. Diff and surface exactly as the weekly job does for other channels." \
   --skill job-hunting-career-pulse
 ```
 
@@ -388,13 +388,13 @@ Continuous target-finding, not just reactive drafting — see
 Delegates target research to parallel subagents (one per candidate
 target, isolated context) rather than running research sequentially.
 Deliberately does not auto-draft — this job stops at researched targets
-staged for Kenechukwu to pick from, keeping `role_creation`/`wildcard` volume
-under Kenechukwu's direct control per `shared/pitch-catalog.md`'s volume
+staged for the candidate to pick from, keeping `role_creation`/`wildcard` volume
+under the candidate's direct control per `shared/pitch-catalog.md`'s volume
 guidance rather than a cron job deciding pitch volume on its own.
 
 ```
 hermes cron create "0 8 * * 1" \
-  "Run job-hunting-cold-prospecting's target-finding pass: identify up to 5 new candidate targets (companies or individuals) matching active shared/pitch-catalog.yaml entries' target_customer_profile fields. Delegate research for each candidate to a separate subagent in parallel, writing to shared/company_research_cache/ or shared/individual_research_cache/ per 17-cold-prospecting/references/target-research.md. Stage researched targets with suggested pitch_mode and catalog_entry_ids for Kenechukwu to review — do not draft or send anything automatically. Use [SILENT] if no qualifying candidates were found." \
+  "Run job-hunting-cold-prospecting's target-finding pass: identify up to 5 new candidate targets (companies or individuals) matching active shared/pitch-catalog.yaml entries' target_customer_profile fields. Delegate research for each candidate to a separate subagent in parallel, writing to shared/company_research_cache/ or shared/individual_research_cache/ per 17-cold-prospecting/references/target-research.md. Stage researched targets with suggested pitch_mode and catalog_entry_ids for the candidate to review — do not draft or send anything automatically. Use [SILENT] if no qualifying candidates were found." \
   --skill job-hunting-cold-prospecting
 ```
 
@@ -407,12 +407,12 @@ against the current profile, logs a new row to
 `career_path_plan_roadmap_items` a new confirmed fact actually closes
 (with a corresponding row in `career_path_plan_roadmap_item_history`,
 `trigger: cron_reevaluation`). Never changes `title_variants` on its
-own — Step 5's "search for this now" decision stays a Kenechukwu-confirmed
+own — Step 5's "search for this now" decision stays a the candidate-confirmed
 action regardless of how much of the roadmap closes on its own.
 
 ```
 hermes cron create "0 9 * * 1" \
-  "Run job-hunting-career-path-planner's re-evaluation pass: for every active row in career_path_plans, re-run the gap analysis against the current confirmed profile — once per open stepping stone and once for the final target. For each career_path_plan_roadmap_items row that new evidence closes, update its status to resolved, set resolved_by_evidence_ref to the specific confirmed fact that closed it, and log the transition to career_path_plan_roadmap_item_history with trigger=cron_reevaluation. For each career_path_plan_hop_gaps row the new evidence satisfies, set evidenced_at and evidence_ref. Where a hop is status=achieved, all its hop_gaps are evidenced, and estimated_dwell_months has elapsed since achieved_at, propose moving it to matured — never set matured directly, since maturing a hop triggers a re-plan. Log one row to career_path_plan_reevaluations per plan for this run, including items_resolved_this_run and a short gap_summary_snapshot. Never modify target-profile.yaml's title_variants from this job — that stays a Kenechukwu-confirmed action via the skill's own Step 5. Use [SILENT] if nothing changed on any active plan." \
+  "Run job-hunting-career-path-planner's re-evaluation pass: for every active row in career_path_plans, re-run the gap analysis against the current confirmed profile — once per open stepping stone and once for the final target. For each career_path_plan_roadmap_items row that new evidence closes, update its status to resolved, set resolved_by_evidence_ref to the specific confirmed fact that closed it, and log the transition to career_path_plan_roadmap_item_history with trigger=cron_reevaluation. For each career_path_plan_hop_gaps row the new evidence satisfies, set evidenced_at and evidence_ref. Where a hop is status=achieved, all its hop_gaps are evidenced, and estimated_dwell_months has elapsed since achieved_at, propose moving it to matured — never set matured directly, since maturing a hop triggers a re-plan. Log one row to career_path_plan_reevaluations per plan for this run, including items_resolved_this_run and a short gap_summary_snapshot. Never modify target-profile.yaml's title_variants from this job — that stays a the candidate-confirmed action via the skill's own Step 5. Use [SILENT] if nothing changed on any active plan." \
   --skill job-hunting-career-path-planner
 ```
 
@@ -423,7 +423,7 @@ against a profile that no longer exists and has to be **regenerated**,
 not re-scored. Regeneration re-runs the candidate search, the liquidity
 probes and the three-path comparison, and ends in a one-three-one choice
 — which is a conversation, not something a Monday-morning cron job should
-resolve on Kenechukwu's behalf.
+resolve on the candidate's behalf.
 
 So this job's job is to notice and surface. It proposes the
 `achieved` → `matured` transition and flags any plan whose path is stale
@@ -431,7 +431,7 @@ So this job's job is to notice and surface. It proposes the
 confirmed a profile change that moves a gap classification, the monthly
 taxonomy refresh materially changed the target's record, or twelve months
 have passed with no hop movement at all). The regeneration itself runs
-when Kenechukwu next opens the skill, and writes
+when the candidate next opens the skill, and writes
 `replanned_path=1` plus the `replan_trigger` that caused it.
 
 The annual-staleness trigger is worth keeping even though nothing is
@@ -474,7 +474,7 @@ proposals it should have saved for something real.
 
 ```
 hermes cron create "0 9 1 */2 *" \
-  "Bi-monthly configuration drift check. Both passes read-only unless Kenechukwu confirms: (1) job-hunting-interests-profile — re-read career-pulse journal entries since the last run against memory/interests-profile.md admission criteria; propose (never write) any new entry the journal now supports. (2) job-hunting-output-templates — compare shared/output-templates.yaml against what was actually sent since the last run; flag drift where a template no longer matches practice. Use [SILENT] if both passes come back empty." \
+  "Bi-monthly configuration drift check. Both passes read-only unless the candidate confirms: (1) job-hunting-interests-profile — re-read career-pulse journal entries since the last run against memory/interests-profile.md admission criteria; propose (never write) any new entry the journal now supports. (2) job-hunting-output-templates — compare shared/output-templates.yaml against what was actually sent since the last run; flag drift where a template no longer matches practice. Use [SILENT] if both passes come back empty." \
   --skill job-hunting-interests-profile \
   --skill job-hunting-output-templates \
   --skill job-hunting-skill-composer \
@@ -544,12 +544,12 @@ Daily, cheap, almost always silent. Looks for a `pipeline_pause` row whose
 It does **not** restart discovery. It opens a conversation — see
 `00-orchestrator/SKILL.md`'s resume pass. Two years of a career happened
 in the meantime and the profile that generated the old searches is stale
-in ways only Kenechukwu can confirm; silently resuming a search calibrated to
+in ways only the candidate can confirm; silently resuming a search calibrated to
 who he was in 2026 would surface exactly the roles he has outgrown.
 
 ```
 hermes cron create "0 8 * * *" \
-  "Check shared/applications.db for a pipeline_pause row where resume_at has passed and resumed_at IS NULL. If none, [SILENT]. If one exists, do not restart any cron jobs — message Kenechukwu that the pause has expired and offer to run the resume pass in 00-orchestrator/SKILL.md." \
+  "Check shared/applications.db for a pipeline_pause row where resume_at has passed and resumed_at IS NULL. If none, [SILENT]. If one exists, do not restart any cron jobs — message the candidate that the pause has expired and offer to run the resume pass in 00-orchestrator/SKILL.md." \
   --skill job-hunting-orchestrator
 ```
 
@@ -568,12 +568,12 @@ Date-math only, no LinkedIn read — see `14-social-discovery-outreach/reference
 requests to `expired` at the ~6-month mark LinkedIn's own FAQ states
 (re-verify that figure at the same cadence as the platform matrix).
 Acceptance detection itself deliberately stays outside this job — it's
-`kene_confirmed` or a Kenechukwu-triggered `computer_use_check`, never a
+`kene_confirmed` or a the candidate-triggered `computer_use_check`, never a
 scheduled LinkedIn read, per `shared/site-access-model.md`.
 
 ```
 hermes cron create "0 8 * * 3" \
-  "Run job-hunting-social-discovery-outreach's connection-flow maintenance pass: for every social_outreach row with connection.status=request_sent_pending_acceptance, check connection.sent_at against a 6-month window and set status=expired for anything past it. Surface a short digest of newly-expired requests only — do not re-draft or re-send automatically. This job never checks LinkedIn itself; acceptance detection stays kene_confirmed or Kenechukwu-triggered computer_use_check per 14-social-discovery-outreach/references/linkedin-connection-flow.md, never a scheduled read of LinkedIn's own pages. Use [SILENT] if nothing expired this week." \
+  "Run job-hunting-social-discovery-outreach's connection-flow maintenance pass: for every social_outreach row with connection.status=request_sent_pending_acceptance, check connection.sent_at against a 6-month window and set status=expired for anything past it. Surface a short digest of newly-expired requests only — do not re-draft or re-send automatically. This job never checks LinkedIn itself; acceptance detection stays kene_confirmed or the candidate-triggered computer_use_check per 14-social-discovery-outreach/references/linkedin-connection-flow.md, never a scheduled read of LinkedIn's own pages. Use [SILENT] if nothing expired this week." \
   --skill job-hunting-social-discovery-outreach
 ```
 
@@ -582,13 +582,13 @@ hermes cron create "0 8 * * 3" \
 Re-checks `target_follows_kene` for every X target still blocked on it
 — a genuine, low-risk API read (Tier 1 per the matrix), not a scraping
 operation. Surfaces newly-unblocked targets; never initiates new public
-engagement on its own, that stays a Kenechukwu-approved draft through the
+engagement on its own, that stays a the candidate-approved draft through the
 normal Part C flow. See `14-social-discovery-outreach/references/
 x-follow-pursuit.md`.
 
 ```
 hermes cron create "0 8 * * 3" \
-  "Run job-hunting-social-discovery-outreach's X follow-state check: for every social_outreach row with contact.platform=x and x_follow_state.target_follows_kene != true, re-check via the v2 API read. Flip follow_back_achieved_at and surface in the digest for any target newly following Kenechukwu — these become eligible for a direct DM draft. Do not initiate new engagement_attempts from this job; engagement is drafted and cued through the normal Part B/C flow, this job only reads and updates state. Use [SILENT] if nothing changed." \
+  "Run job-hunting-social-discovery-outreach's X follow-state check: for every social_outreach row with contact.platform=x and x_follow_state.target_follows_kene != true, re-check via the v2 API read. Flip follow_back_achieved_at and surface in the digest for any target newly following the candidate — these become eligible for a direct DM draft. Do not initiate new engagement_attempts from this job; engagement is drafted and cued through the normal Part B/C flow, this job only reads and updates state. Use [SILENT] if nothing changed." \
   --skill job-hunting-social-discovery-outreach
 ```
 
@@ -596,12 +596,12 @@ hermes cron create "0 8 * * 3" \
 
 The expiry-check half only — flags a 24-hour window that opened and
 closed unused. Detection of a window *opening* stays event-driven off
-Kenechukwu's own business inbox, not this job; see `14-social-discovery-outreach/references/ig-fb-engagement-window.md` for why those two halves
+the candidate's own business inbox, not this job; see `14-social-discovery-outreach/references/ig-fb-engagement-window.md` for why those two halves
 run on genuinely different cadences.
 
 ```
 hermes cron create "0 8 * * 3" \
-  "Run job-hunting-social-discovery-outreach's IG/FB window cleanup: for every social_outreach row with ig_fb_window.opened_at set and expires_at passed with messages_sent_in_window=0, set window_closed_unused=true and include in the digest. Does not touch opened_at detection — that stays event-driven off Kenechukwu's own inbox per 14-social-discovery-outreach/references/ig-fb-engagement-window.md, not this job. Use [SILENT] if nothing to flag." \
+  "Run job-hunting-social-discovery-outreach's IG/FB window cleanup: for every social_outreach row with ig_fb_window.opened_at set and expires_at passed with messages_sent_in_window=0, set window_closed_unused=true and include in the digest. Does not touch opened_at detection — that stays event-driven off the candidate's own inbox per 14-social-discovery-outreach/references/ig-fb-engagement-window.md, not this job. Use [SILENT] if nothing to flag." \
   --skill job-hunting-social-discovery-outreach
 ```
 
@@ -614,7 +614,7 @@ and "broken open" have become indistinguishable. Nothing else in this
 package reads whether a scheduled job ran.
 
 Read-only. It writes no memory and touches no application row — it is
-instrumentation, and Rule 5 owns what may write facts about Kenechukwu.
+instrumentation, and Rule 5 owns what may write facts about the candidate.
 
 Run `python3 cron/executions.py seed` once after install step 4, or every
 job will report as NEVER RAN. Each job records its own tick with
@@ -624,7 +624,7 @@ distinguishable from a job that never fired at all.
 
 ```
 hermes cron create "0 9 * * 1" \
-  "Run job-hunting-analytics' cron health check: execute python3 cron/executions.py report against shared/applications.db and surface its output in the weekly digest. Do not attempt to repair or re-create any job — report only, Kenechukwu decides what to re-register. Use [SILENT] if the report says all jobs are within expected cadence." \
+  "Run job-hunting-analytics' cron health check: execute python3 cron/executions.py report against shared/applications.db and surface its output in the weekly digest. Do not attempt to repair or re-create any job — report only, the candidate decides what to re-register. Use [SILENT] if the report says all jobs are within expected cadence." \
   --skill job-hunting-analytics
 ```
 

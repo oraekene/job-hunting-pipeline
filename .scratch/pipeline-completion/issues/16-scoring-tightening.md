@@ -47,7 +47,7 @@ artifacts/rows.
   table-mean cap; Gate 1 verdicts rewritten to NOT PASSED
 - [x] DB rows 11/12/14 corrected (documented one-off):
   overall 77→58 / 68→61 / 75→60, keyword 77→58 / 92→69 / 75→56
-- [x] Staging question surfaced and answered by Kenechukwu: all three
+- [x] Staging question surfaced and answered by the candidate: all three
   rows unstaged (status `discovered`) — they were below
   `match_score.minimum` (65) and he chose not to override
 - [x] Harness unaffected: 17/17 green; dry-run scoring/currency checks

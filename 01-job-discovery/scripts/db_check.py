@@ -3,7 +3,7 @@
 import sqlite3, json, os
 from datetime import datetime, timezone
 
-DB_PATH = "C:/Users/rotim/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
+DB_PATH = "C:$HOME/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
 
 def main():
     if not os.path.exists(DB_PATH):

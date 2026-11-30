@@ -265,7 +265,7 @@ results = {
     "total_unique_urls": len(all_urls),
     "candidates": [{"url": u, **info} for u, info in all_urls.items()],
 }
-out_path = r"C:/Users/rotim/AppData/Local/hermes/cache/web/social_discovery_raw.json"
+out_path = r"C:$HOME/AppData/Local/hermes/cache/web/social_discovery_raw.json"
 with open(out_path, 'w') as f:
     json.dump(results, f, indent=2)
 print(f"\nRaw results saved to {out_path}")

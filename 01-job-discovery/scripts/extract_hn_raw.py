@@ -4,7 +4,7 @@ import requests, re, json, datetime
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-SKILL_ROOT = Path("C:/Users/rotim/AppData/Local/hermes/skills/job-hunting")
+SKILL_ROOT = Path("C:$HOME/AppData/Local/hermes/skills/job-hunting")
 HN_API = "https://hacker-news.firebaseio.com/v0"
 PM_TITLES = [
     'product manager', 'ai product manager', 'ai engineer', 'automation engineer',

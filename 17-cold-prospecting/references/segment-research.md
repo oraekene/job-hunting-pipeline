@@ -49,7 +49,7 @@ persona's matched catalog entries solve.
 - A pattern that clears the threshold is recorded as **corroborated**
   and becomes eligible for `stated_pains`/`language_they_use`. A
   pattern with 1-2 sightings is recorded as **candidate** — visible in
-  the cache file for Kenechukwu to read, but not pulled into a persona or a
+  the cache file for the candidate to read, but not pulled into a persona or a
   pitch automatically. This is the direct fix for the "inferring from a
   handful of vibes" failure mode: a low-volume pattern might be real,
   but this pipeline doesn't get to decide that on Hermes's own
@@ -127,7 +127,7 @@ pass knows this was actually checked, not skipped]
 
 ## Cadence
 
-Manual-triggered by default (Kenechukwu asking, or a new persona completing
+Manual-triggered by default (the candidate asking, or a new persona completing
 its build pass). Optional weekly cron, same shape as job 12's
 target-finding pass, scoped to personas whose pattern cache is stale
 (>90 days) or was never built — proposed as its own cron entry rather

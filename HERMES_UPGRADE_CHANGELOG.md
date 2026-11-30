@@ -46,14 +46,14 @@ also been identified as relevant.
   `research/searxng-search` as free keyless fallbacks for the same
   mode.
 - `02-jd-parser/SKILL.md` — `research/scrapling` as a retry step before
-  falling back to asking Kenechukwu to paste JD text manually.
+  falling back to asking the candidate to paste JD text manually.
 - `12-company-research/SKILL.md` — `research/scrapling` for JS-heavy
   About/Values pages; `research/parallel-cli` as a premium research
   option.
 - `security/email-integration-setup.md` — `security/1password` as an
   upgrade path for the `passwd.cmd` credential step; `email/agentmail`
   documented explicitly as the wrong shape for this pipeline (its own
-  inbox, not read access to Kenechukwu's existing one) rather than left
+  inbox, not read access to the candidate's existing one) rather than left
   unaddressed.
 - `README.md` — new "Editing these skill files" section pointing at
   `software-development/hermes-agent-skill-authoring` as the house
@@ -110,7 +110,7 @@ question, not to bet on one**:
   'awaiting_approval'" language had crept in as if stage 9 set that
   status directly (it doesn't; only an actual sent ping does).
 - **Every sweep tick reconciles before delegating anything new**: pings
-  Kenechukwu for anything already at `staged`, and flags anything stuck at
+  the candidate for anything already at `staged`, and flags anything stuck at
   `building`/`staged` for longer than one full sweep cycle (~7 hours,
   generous margin over the ~3.5-hour default cadence) as a stuck-batch
   warning. This is the actual safety net — whichever way the timing
@@ -390,7 +390,7 @@ question-bank's confirmed answers).
   hard split: **Build** (Parts 1–2, assembling the brief and the
   `productivity/memento-flashcards` deck — unattended-safe) vs. **Study**
   (Part 3, the actual practice session — inherently live, since
-  memento's own review flow needs Kenechukwu's real free-text answer before it
+  memento's own review flow needs the candidate's real free-text answer before it
   can grade and move to the next card; this skill does not reimplement
   or shortcut that flow). Adds a new, deliberately scoped capability:
   interviewer research, limited to public professional-context
@@ -432,7 +432,7 @@ with no tradeoff, so they're documented but not built.
 
 **Real bug, not a style nit.** Two independent problems with the old
 behavior: it violated `shared/pipeline-rules.md` Rule 5 (only
-`07-context-architect` writes memory, and only after Kenechukwu confirms a
+`07-context-architect` writes memory, and only after the candidate confirms a
 fact — this was an unattended cron write from a different skill), and it
 risked hitting `MEMORY.md`'s hard ~2,200-character cap during an
 unattended pipeline sweep, with no one there to consolidate when the
@@ -444,7 +444,7 @@ write failed.
 - `07-context-architect/SKILL.md` — "Where things live" and "When to
   re-run" now point at `open_gaps WHERE resolved = 0` instead of
   `MEMORY.md`'s old "Open gaps" section; marks rows `resolved = 1` once
-  Kenechukwu supplies the missing evidence.
+  the candidate supplies the missing evidence.
 - `shared/pipeline-rules.md` — Rule 5 reworded so it no longer
   contradicts what the skills actually do.
 - `templates/MEMORY.md` — the old "Open gaps" section replaced

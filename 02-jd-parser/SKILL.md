@@ -15,9 +15,9 @@ metadata:
 
 ## When this skill applies
 
-Use this skill to extract and structure the full content of a job posting (from a URL or pasted text) into a standard analysis format — company, role, requirements, culture signals, stated values. Triggers: 'parse this job posting', 'analyze this JD', a pasted job description, or being handed a posting by 01-job-discovery. Do NOT use this for scoring how well Kenechukwu's resume matches (that's 03-resume-match) or for extracting ATS keywords (that's 04-keyword-analysis) — this skill only structures the raw posting.
+Use this skill to extract and structure the full content of a job posting (from a URL or pasted text) into a standard analysis format — company, role, requirements, culture signals, stated values. Triggers: 'parse this job posting', 'analyze this JD', a pasted job description, or being handed a posting by 01-job-discovery. Do NOT use this for scoring how well the candidate's resume matches (that's 03-resume-match) or for extracting ATS keywords (that's 04-keyword-analysis) — this skill only structures the raw posting.
 
-Origin: Kenechukwu's original "Chat 1." Unchanged in substance — the thread
+Origin: the candidate's original "Chat 1." Unchanged in substance — the thread
 didn't touch this stage — but it now explicitly extracts the fields the
 later, thread-derived stages need.
 
@@ -27,7 +27,7 @@ later, thread-derived stages need.
    and job boards run behind Cloudflare or basic anti-bot checks) and
    the optional `research/scrapling` skill (stealth browsing, Cloudflare
    bypass) is installed, retry with that before giving up. Only ask
-   Kenechukwu to paste the text once both have been tried — don't guess at
+   the candidate to paste the text once both have been tried — don't guess at
    posting content.
 
    **If given a PDF, read it — do not ask for a paste.** Real hunts
@@ -36,7 +36,7 @@ later, thread-derived stages need.
    email attachments. The bundled `productivity/ocr-and-documents` skill
    handles this (`pymupdf` for text-layer PDFs, `marker-pdf` for scanned
    ones). Until now the pipeline had no route for a PDF at all — the
-   only fallback was asking Kenechukwu to retype a document he already has,
+   only fallback was asking the candidate to retype a document he already has,
    which is exactly the manual step this pipeline exists to remove.
 
    Order matters: try the text layer first, since it is fast, exact, and

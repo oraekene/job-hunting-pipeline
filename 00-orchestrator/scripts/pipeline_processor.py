@@ -279,7 +279,7 @@ def count_cover_letter_words(cover_letter_path):
         lines = f.read().splitlines()
     body = "\n".join(
         line for line in lines
-        if line.strip() and not line.strip().startswith("Kenechukwu")
+        if line.strip() and not line.strip().startswith("the candidate")
     )
     return len(body.split())
 

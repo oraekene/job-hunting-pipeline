@@ -8,8 +8,8 @@ from datetime import datetime, timezone
 from bs4 import BeautifulSoup
 from pathlib import Path
 
-PYEXE = "/c/Users/rotim/AppData/Local/hermes/hermes-agent/venv/Scripts/python"
-SKILL_ROOT = Path("C:/Users/rotim/AppData/Local/hermes/skills/job-hunting")
+PYEXE = "/c$HOME/AppData/Local/hermes/hermes-agent/venv/Scripts/python"
+SKILL_ROOT = Path("C:$HOME/AppData/Local/hermes/skills/job-hunting")
 DB_PATH = SKILL_ROOT / "shared" / "applications.db"
 
 HEADERS = {

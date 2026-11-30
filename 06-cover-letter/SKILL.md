@@ -18,7 +18,7 @@ metadata:
 
 Use this skill to write a tailored cover letter for a specific application, using the JD analysis, match analysis, keyword report, and tailored resume. Triggers: 'write a cover letter for this', 'draft the cover letter', or being handed the pipeline outputs by the orchestrator after 05-resume-customizer. Always run this even if the application form marks the cover letter field optional — see references/cover-letter-formula.md for why.
 
-Origin: Kenechukwu's original "Chat 4," restructured around the Splendor
+Origin: the candidate's original "Chat 4," restructured around the Splendor
 thread's five-paragraph formula, and switched to plain-text/simple HTML
 output rather than a heavily styled template, for the same ATS-parsing
 reasons as `05-resume-customizer`.
@@ -37,7 +37,7 @@ full stop, regardless of whether the form marks the field required.
 entry whose `trigger_conditions` / `recipient_targeting` match this
 company and role. No match → the base default below runs unchanged. One
 match → use it, and note which template in the draft. More than one →
-ask Kenechukwu which, per `21-output-templates`'s own selection rule.
+ask the candidate which, per `21-output-templates`'s own selection rule.
 
 **Narrative shape when `profile_stage: first_time`.** This skill's
 default opener leans on years-of-experience framing — "in my N years

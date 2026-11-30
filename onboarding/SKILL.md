@@ -25,9 +25,9 @@ rollout, not an optional tweak. Idempotent and re-runnable.
 
 ## When this skill applies
 
-Use this skill on a fresh install (no target-profile.yaml, no STAR bank, or both look empty/thin) or when Kenechukwu explicitly asks to set up or reconfigure the pipeline from scratch. Sequences every setting in references/settings-catalog.md into a paced rollout — a minimum runnable subset first, everything else spread adaptively over the following sessions. Reuses 07-context-architect's Phase 0-4 as the core of the first session rather than duplicating it; this skill's own job is everything Phase 0-4 doesn't already cover (tier, sources, calibration, career-pulse, voice, and anything else in the catalog) plus the pacing/style layer around all of it. Distinct from sources.yaml's own narrower 'onboarding a new source' micro-flow, which is about adding one source, not setting up the person.
+Use this skill on a fresh install (no target-profile.yaml, no STAR bank, or both look empty/thin) or when the candidate explicitly asks to set up or reconfigure the pipeline from scratch. Sequences every setting in references/settings-catalog.md into a paced rollout — a minimum runnable subset first, everything else spread adaptively over the following sessions. Reuses 07-context-architect's Phase 0-4 as the core of the first session rather than duplicating it; this skill's own job is everything Phase 0-4 doesn't already cover (tier, sources, calibration, career-pulse, voice, and anything else in the catalog) plus the pacing/style layer around all of it. Distinct from sources.yaml's own narrower 'onboarding a new source' micro-flow, which is about adding one source, not setting up the person.
 
-Origin: Kenechukwu asking directly whether this tool has an onboarding process
+Origin: the candidate asking directly whether this tool has an onboarding process
 at all. Honest answer, worth stating plainly rather than assumed: **no,
 not before this pass.** The closest thing that existed was `07-context-
 architect`'s Phase 0-4 (target profile + career-content interview) —
@@ -92,7 +92,7 @@ checkbox.
 
 ## Cadence detection — how Hermes decides the pace, not a fixed schedule
 
-Signals available without asking Kenechukwu to self-report a preference he
+Signals available without asking the candidate to self-report a preference he
 may not have introspected on: how often he initiates sessions with
 Hermes at all, how long his replies tend to run (a few words vs.
 paragraphs suggests something different about how much back-and-forth
@@ -102,7 +102,7 @@ these need a formal scoring system — this is exactly the kind of
 "workflow pattern" `USER.md` already has room for
 (`07-context-architect/SKILL.md`'s own description of what belongs
 there: "communication preferences... and workflow patterns"), so
-onboarding's read on Kenechukwu's cadence gets written there like any other
+onboarding's read on the candidate's cadence gets written there like any other
 preference, confirmed the normal way, and every later session (not just
 onboarding) benefits from it existing.
 
@@ -121,7 +121,7 @@ this is illustrative, not a script to reproduce exactly:
 - **Day 1**: approval channel paired, Phase 0-4 run to completion in one
   sitting (SIMPLE tier). By the end of this session, `01-job-discovery`
   through `10-approval-and-submit` can genuinely run.
-- **Day 2-3**: Kenechukwu comes back with short, quick replies and a gap of
+- **Day 2-3**: the candidate comes back with short, quick replies and a gap of
   only a day — read as "wants to keep moving," so the next session
   covers `tier-config` and 2-3 more `sources.yaml` entries in one short
   batch rather than trickling one setting at a time.
@@ -132,7 +132,7 @@ this is illustrative, not a script to reproduce exactly:
 - **~Day 12-14, as its own dedicated session**: `pitch-catalog` seeding,
   kept separate per that file's own guidance rather than folded into a
   "few more settings" turn.
-- If instead Kenechukwu had gone quiet for a week after Day 1, the read would
+- If instead the candidate had gone quiet for a week after Day 1, the read would
   differ — a longer gap suggests infrequent, deliberate sessions, so the
   next touchpoint bundles more of the advanced tier into one sitting
   rather than assuming he'll be back again tomorrow for a few more.
@@ -148,7 +148,7 @@ oversight: a fixed script would fight the same personalization this
 whole pacing system exists to provide. What's fixed is *what* needs a
 confirmed value (the catalog) and *when* it's in scope (the tier
 split) — *how* it gets asked is Hermes's judgment call each time,
-informed by whatever's already been observed about Kenechukwu in that
+informed by whatever's already been observed about the candidate in that
 session and prior ones. Concretely, this means: text or voice (voice
 notes already work throughout, per `voice-interview-mode.md`, no reason
 onboarding should be the exception), terse or explanatory (a field

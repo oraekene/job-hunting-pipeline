@@ -4,8 +4,8 @@
 -- moved by fact_feedback). It is the only ranking dimension the provider
 -- has, and it measures RELIABILITY — is this fact correct.
 --
--- Nothing measured IMPORTANCE. "Kenechukwu's daughter is called Ada" can be
--- perfectly trustworthy and irrelevant to a job application; "Kenechukwu will
+-- Nothing measured IMPORTANCE. "the candidate's daughter is called Ada" can be
+-- perfectly trustworthy and irrelevant to a job application; "the candidate will
 -- not relocate" is decisive. Both sat at 0.5, and wiring fact_feedback
 -- on does not fix that — it makes trust scores move along the
 -- reliability axis and only ever along that axis.

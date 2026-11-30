@@ -12,8 +12,8 @@ pipeline produces.
 
 The example that makes it concrete:
 
-> "Kenechukwu's daughter is called Ada" can be perfectly trustworthy and
-> completely irrelevant to a job application. "Kenechukwu will not relocate" is
+> "the candidate's daughter is called Ada" can be perfectly trustworthy and
+> completely irrelevant to a job application. "the candidate will not relocate" is
 > decisive. Both sit at 0.5.
 
 Feedback alone does not fix this. Wiring `fact_feedback` on (v26) means
@@ -87,8 +87,8 @@ Retrieval ranks by relevance to the query first (that is the provider's
 job and this changes none of it), then presents the two scores alongside:
 
 ```
-[TRUST 0.65 · INFLUENCE 0.77] Kenechukwu will not relocate outside Rivers State
-[TRUST 0.50 · INFLUENCE 0.03] Kenechukwu's daughter is called Ada
+[TRUST 0.65 · INFLUENCE 0.77] the candidate will not relocate outside Rivers State
+[TRUST 0.50 · INFLUENCE 0.03] the candidate's daughter is called Ada
 ```
 
 The four corners are all meaningful, which is the argument for keeping

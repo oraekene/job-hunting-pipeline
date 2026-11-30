@@ -1,22 +1,22 @@
 # Ideal-Client Persona — one per catalog entry, built fine-grained
 
 Direct answer to a direct request: yes, `target_customer_profile` was
-always the right *slot* for "who is this for" — Kenechukwu confirmed as much.
+always the right *slot* for "who is this for" — the candidate confirmed as much.
 What was missing was depth. A one-line filter string ("small-to-mid
 teams that need one person to own an AI feature") is enough to pre-
 filter prospecting targets, which is all it was built to do. It is not
 enough to draft a pitch that reads like it was written for one specific
 person rather than a category. This file is the process that builds the
 detailed version — **one persona per catalog entry, not one persona for
-Kenechukwu overall**, because Kenechukwu has multiple sellable units
+the candidate overall**, because the candidate has multiple sellable units
 (`shared/pitch-catalog.yaml`) and a Sales Navigator subscriber and a
 solo Nigerian solar-hardware founder are not the same ideal client even
 if both could plausibly buy "AI PM / generalist contractor" time.
 
-## Why per-entry, not per-Kenechukwu
+## Why per-entry, not per-the candidate
 
 The Origami-prompt version of this (paste one LinkedIn URL, get one
-ideal client) assumes a single offering. Kenechukwu's actual catalog already
+ideal client) assumes a single offering. the candidate's actual catalog already
 has three-plus live entries across `held`/`adjacent`/`wildcard`
 categories, each with a genuinely different buyer. Collapsing them into
 one persona would either force a lowest-common-denominator description
@@ -83,7 +83,7 @@ target_customer_profile:
                                       # pattern records, never invented;
                                       # this is what makes drafted copy
                                       # sound like their words, not
-                                      # Kenechukwu's or a generic template's
+                                      # the candidate's or a generic template's
   built_at: null
   built_from: ""                     # "hermes_proposed" | "kene_authored"
   confirmed_at: null                  # same Rule 5 confirm-before-write
@@ -93,16 +93,16 @@ target_customer_profile:
                                       # through 07-context-architect
 ```
 
-## How a persona actually gets built — Hermes proposes, Kenechukwu confirms
+## How a persona actually gets built — Hermes proposes, the candidate confirms
 
 Same `taxonomy_suggested`-then-confirm shape `07-context-architect`
 already uses for title variants, applied here:
 
 1. **Trigger**: a new catalog entry gets confirmed (`held`/`adjacent`),
-   or Kenechukwu explicitly asks to deepen an existing entry's persona.
+   or the candidate explicitly asks to deepen an existing entry's persona.
    `wildcard` entries get personas too, once `wildcard_confirmed_
    explicitly: true` is set — building a detailed persona for an
-   unconfirmed wildcard would be effort spent on a claim Kenechukwu hasn't
+   unconfirmed wildcard would be effort spent on a claim the candidate hasn't
    even committed to yet.
 2. **Draft pass**: Hermes proposes `who`/`company_context`/
    `buying_trigger`/`likely_objection`/`where_they_are` from the
@@ -120,14 +120,14 @@ already uses for title variants, applied here:
    place for this feature to quietly drift into inventing detail that
    sounds specific but isn't sourced.
 4. **Confirm**: `07-context-architect` runs the normal interview —
-   Kenechukwu reviews the full block, edits or approves each field, sets
+   the candidate reviews the full block, edits or approves each field, sets
    `confirmed_at`. Nothing in `persona` is usable by a draft until this
    step completes, mirroring how `wildcard_confirmed_explicitly` gates
    catalog entries generally.
 
 ## Multiple offers, multiple personas — the actual mechanism
 
-Nothing new has to be invented for "extract and define all of Kenechukwu's
+Nothing new has to be invented for "extract and define all of the candidate's
 offers": `shared/pitch-catalog.yaml` is already a list, and the
 `taxonomy_suggested` proposal pass in `17-cold-prospecting/SKILL.md`'s
 catalog section already draws candidate entries from the *full* memory
@@ -138,7 +138,7 @@ once confirmed, automatically queues for its own persona-build pass
 `one_line_pitch`/`target_customer_profile.summary`. A weekly digest
 (piggybacking on cron job 12's existing cadence) surfaces any confirmed
 catalog entry whose `persona.confirmed_at` is still null, so this
-doesn't silently stall if Kenechukwu confirms a new offering and moves on
+doesn't silently stall if the candidate confirms a new offering and moves on
 without immediately building it out.
 
 ## Where this plugs in
@@ -151,5 +151,5 @@ without immediately building it out.
   the actual message body.
 - `17-cold-prospecting/SKILL.md`'s target-claim gate (Rule 8) — a
   `stated_pains` entry used in a pitch is a claim about the *target*,
-  not about Kenechukwu, so it's still bound by "hypothesis, not assertion"
+  not about the candidate, so it's still bound by "hypothesis, not assertion"
   framing even though it traces to a confirmed persona field.

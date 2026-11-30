@@ -1,6 +1,6 @@
 # Answer Variants — Same Question, Different Contexts
 
-Origin: Kenechukwu's observation that a single question bank entry
+Origin: the candidate's observation that a single question bank entry
 ("Why do you want to work here?") doesn't have one right answer — the
 honest, well-targeted answer for a Series A fintech startup is a
 different answer than for a Fortune 500 bank, even though it's
@@ -30,7 +30,7 @@ dimensions below are ordered by how often they actually change the
 
 2. **Seniority/level of the role applied for** — changes *scope* of the
    answer, not just tone. "Describe a time you handled conflict" at IC
-   level should center on the conflict itself and how Kenechukwu personally
+   level should center on the conflict itself and how the candidate personally
    resolved it. At a manager/lead level, the same question should show
    how he mediated *between other people's* conflict, not just his own.
    Bucket as: **individual contributor, first-line lead/manager,
@@ -47,7 +47,7 @@ dimensions below are ordered by how often they actually change the
    questions usually do).
 
 4. **Function of the role** (engineering vs. product vs. ops, etc.) —
-   matters when Kenechukwu is applying across functions (he does, given his
+   matters when the candidate is applying across functions (he does, given his
    PM + developer + generalist range per his own background) more than
    it would for someone with one fixed title. A "tell me about a
    technical decision you made" answer should pull a different STAR
@@ -67,7 +67,7 @@ dimensions below are ordered by how often they actually change the
    this split onto questions that don't need it.
 
 7. **Employment type** (full-time vs. contract/freelance) — directly
-   relevant given Kenechukwu's own mixed profile (freelance AI PM work
+   relevant given the candidate's own mixed profile (freelance AI PM work
    alongside a self-built project portfolio). "How do you manage your
    workload" or "what's your availability" reads differently for a
    contract engagement than a full-time role; a contract-specific
@@ -93,7 +93,7 @@ operationally: `08-application-qa` and the gap-analysis engine
 for one of these or treat an unanswered one as a narrative interview
 gap — the only real gap possible here is `target-profile.yaml` itself
 missing the relevant country's work-authorization facts, which is a
-data-entry task, not an interview question about Kenechukwu's experience.
+data-entry task, not an interview question about the candidate's experience.
 `question_bank_crawler.py`'s curate step flags likely candidates
 automatically (a keyword check for "sponsorship," "legally entitled to
 work," "work authorization," "visa" in the canonical text) for

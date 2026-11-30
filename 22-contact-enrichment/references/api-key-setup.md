@@ -17,14 +17,14 @@ of how convenient it would be to add one more field there.
 
 ## Setup — conversational, same register as everything else this package elicits
 
-When Tier 2/3 needs a provider Kenechukwu hasn't connected yet, or when Kenechukwu
+When Tier 2/3 needs a provider the candidate hasn't connected yet, or when the candidate
 says something like "let's connect my Hunter account":
 
-1. If the `1password` skill isn't installed, this skill asks Kenechukwu to
+1. If the `1password` skill isn't installed, this skill asks the candidate to
    install it (`hermes skills install official/security/1password`) —
    a one-time step, not something this skill does on his behalf without
    him knowing a new skill got installed.
-2. Kenechukwu provides the API key however's easiest — pasted directly (least
+2. the candidate provides the API key however's easiest — pasted directly (least
    preferred, transient), or already stored in his own 1Password vault
    (preferred — nothing new to paste, this skill just needs the item
    reference).
@@ -60,7 +60,7 @@ beyond the free tiers already covered by rotation:
   free tier — this skill never prompts to connect a key mid-lookup;
   it either uses what's already connected or falls through to the next
   tier/provider.
-- Revoking access is the same conversation in reverse — Kenechukwu says
+- Revoking access is the same conversation in reverse — the candidate says
   "disconnect Hunter," this skill sets `status: revoked` and stops
   attempting `op` lookups for that item reference.
 

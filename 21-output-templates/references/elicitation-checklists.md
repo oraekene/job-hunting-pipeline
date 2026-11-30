@@ -3,7 +3,7 @@
 Every list below reuses the vocabulary the producing skill already has
 — checked against each skill's actual current file before writing this,
 not assumed. This skill's conversation only needs to ask for what's
-still missing after Kenechukwu's said something, against whichever list
+still missing after the candidate's said something, against whichever list
 applies.
 
 ## `cover_letter` (produced by `06-cover-letter`)
@@ -14,7 +14,7 @@ Role → Close) with its own tone rules (contractions fine, cut stock
 phrases, under 400 words). A custom template's checklist:
 
 - Which of the five sections to keep, reorder, merge, or replace —
-  default assumption is "same five, Kenechukwu's own emphasis" unless he says
+  default assumption is "same five, the candidate's own emphasis" unless he says
   otherwise.
 - Tone beyond the base rules — more formal, more casual, shorter than
   400 words, etc.
@@ -56,7 +56,7 @@ template's checklist:
   otherwise standard only for `first_time`, can be explicitly added for
   any `profile_stage` via a template).
 - Format family — chronological, functional, combination — overriding
-  the `profile_stage` default where Kenechukwu wants a specific format
+  the `profile_stage` default where the candidate wants a specific format
   regardless of stage.
 - `trigger_conditions` — role family, seniority band, whether a
   portfolio link is expected.

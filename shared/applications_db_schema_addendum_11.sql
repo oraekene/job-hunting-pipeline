@@ -5,7 +5,7 @@
 -- handled the posting itself vanishing between discovery and submission.
 --
 -- Without this, three things go wrong quietly. A staged application sits
--- in the approval queue for a role that no longer exists, so Kenechukwu spends
+-- in the approval queue for a role that no longer exists, so the candidate spends
 -- attention approving it. The submit attempt then fails in a browser
 -- session with no clean way to record why. And 11-analytics counts it as
 -- an application that got no reply, which is false — it never arrived,

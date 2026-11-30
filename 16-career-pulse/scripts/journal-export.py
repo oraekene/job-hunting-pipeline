@@ -43,7 +43,7 @@ def main():
     try:
         # Soft-deleted entries are excluded IMMEDIATELY — the whole point
         # of a grace window is that behaviour changes at once while the
-        # row survives briefly for recovery. An entry Kenechukwu deleted must
+        # row survives briefly for recovery. An entry the candidate deleted must
         # stop being exported, indexed and surfaced the same day, not in
         # thirty days when the hard delete lands.
         cols_now = [r[1] for r in conn.execute("PRAGMA table_info(career_journal)")]
@@ -113,7 +113,7 @@ def main():
         written += 1
 
     # Deletion is REQUIRED, not tidiness: if an entry is removed from the
-    # journal — because it was wrong, or because it held something Kenechukwu
+    # journal — because it was wrong, or because it held something the candidate
     # does not want retained — an export that keeps it means qmd keeps
     # indexing it and the agent keeps surfacing it. Deletion that does not
     # propagate is a privacy hole, not a conservative default.

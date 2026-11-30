@@ -1,4 +1,4 @@
-# Career Timeline — Kenechukwu Oraelosi
+# Career Timeline — the candidate
 
 ## Timeline
 

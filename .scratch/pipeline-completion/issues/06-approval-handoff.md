@@ -27,4 +27,4 @@ gate-column parsing
 - [ ] Harness or dry-run case asserts a staged row with NULL
   `approval_sent_at` is selected by the handoff query
 - [ ] Sweep digest now includes "N staged, M awaiting approval, K pings sent"
-  so Kenechukwu sees the pipeline actually reach him
+  so the candidate sees the pipeline actually reach him

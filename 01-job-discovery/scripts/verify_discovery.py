@@ -3,7 +3,7 @@
 import sqlite3
 from datetime import datetime
 
-DB_PATH = "C:/Users/rotim/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
+DB_PATH = "C:$HOME/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
 
 conn = sqlite3.connect(DB_PATH)
 cur = conn.cursor()

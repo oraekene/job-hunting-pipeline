@@ -13,7 +13,7 @@ metadata:
     blueprint:
       schedule: "30 7,10,13,16,19,22 * * 1-6"   # ~30min after each discovery-scan tick — see cron/cron-jobs.md job #3
       deliver: telegram
-      prompt: "Run the pipeline sweep: FIRST reconcile (python 00-orchestrator/scripts/pipeline_processor.py --reconcile) — ingest shared/.outbox/ in application_id order, preserve complete builds (reset to 'discovered' with 'build complete, commit pending'), resolve genuinely partial 'building' rows past a sweep cycle to 'failed' (vanished), return 'failed' rows with build_attempts<3 to 'discovered'. THEN for at most 3 applications at 'discovered' status, one at a time: author the 8 stage artifacts to shared/build_artifacts/app_<id>/ FIRST (stages JD parsing → risk-tactics gate in order — the processor refuses to claim rows without artifacts), then claim (pipeline_processor.py --claim <id> → 'building') and commit via pipeline_processor.py --app-id <id> (all-or-nothing to 'staged'). On any stage failure, log the failing stage and reason in the row and continue to the next app — never half-process a row. Stop at 3 even if more are queued. THEN the approval handoff: list rows awaiting a first ping (pipeline_processor.py --approval-queue) and hand each to job-hunting-approval-submit for the Telegram ping; only after the Telegram message is actually SENT AND CONFIRMED DELIVERED (never for a digest printed in this job's own report), record it atomically with pipeline_processor.py --mark-approval-pinged <id>. If Telegram is unreachable or the send fails, leave approval_sent_at NULL and report it in the digest — never drop the handoff silently, and never mark a ping that did not reach Kenechukwu's Telegram. Never call the submit action from this job — see shared/pipeline-rules.md Rule 1."
+      prompt: "Run the pipeline sweep: FIRST reconcile (python 00-orchestrator/scripts/pipeline_processor.py --reconcile) — ingest shared/.outbox/ in application_id order, preserve complete builds (reset to 'discovered' with 'build complete, commit pending'), resolve genuinely partial 'building' rows past a sweep cycle to 'failed' (vanished), return 'failed' rows with build_attempts<3 to 'discovered'. THEN for at most 3 applications at 'discovered' status, one at a time: author the 8 stage artifacts to shared/build_artifacts/app_<id>/ FIRST (stages JD parsing → risk-tactics gate in order — the processor refuses to claim rows without artifacts), then claim (pipeline_processor.py --claim <id> → 'building') and commit via pipeline_processor.py --app-id <id> (all-or-nothing to 'staged'). On any stage failure, log the failing stage and reason in the row and continue to the next app — never half-process a row. Stop at 3 even if more are queued. THEN the approval handoff: list rows awaiting a first ping (pipeline_processor.py --approval-queue) and hand each to job-hunting-approval-submit for the Telegram ping; only after the Telegram message is actually SENT AND CONFIRMED DELIVERED (never for a digest printed in this job's own report), record it atomically with pipeline_processor.py --mark-approval-pinged <id>. If Telegram is unreachable or the send fails, leave approval_sent_at NULL and report it in the digest — never drop the handoff silently, and never mark a ping that did not reach the candidate's Telegram. Never call the submit action from this job — see shared/pipeline-rules.md Rule 1."
       no_agent: false
 ---
 
@@ -21,9 +21,9 @@ metadata:
 
 ## When this skill applies
 
-Use this skill when Kenechukwu wants to run, check, or manage the job-hunting pipeline as a whole — starting a new job search session, asking 'what's staged for review', 'run the pipeline on this posting', 'how many applications are pending approval', or any request that spans more than one stage of job discovery, resume tailoring, cover letters, or application Q&A. This is the entry point that routes work to the other job-hunting/* skills in order and enforces the approval boundary. Do NOT use this for a single narrow task that clearly belongs to one stage only (e.g. 'just parse this JD') — call that stage's skill directly instead.
+Use this skill when the candidate wants to run, check, or manage the job-hunting pipeline as a whole — starting a new job search session, asking 'what's staged for review', 'run the pipeline on this posting', 'how many applications are pending approval', or any request that spans more than one stage of job discovery, resume tailoring, cover letters, or application Q&A. This is the entry point that routes work to the other job-hunting/* skills in order and enforces the approval boundary. Do NOT use this for a single narrow task that clearly belongs to one stage only (e.g. 'just parse this JD') — call that stage's skill directly instead.
 
-This is the front door to the whole pipeline. It exists so Kenechukwu can say
+This is the front door to the whole pipeline. It exists so the candidate can say
 "find me jobs" or "process this posting" once, instead of invoking eight
 skills by name every time.
 
@@ -43,7 +43,7 @@ skill or any skill it calls. Those rules are not optional.
 | 7 | `08-application-qa` | JD + application questions | drafted answers |
 | 8 | `09-risk-tactics-gate` | everything from 5–7 | flags every risky claim for review |
 | 9 | `10-approval-and-submit` | approved package | fills the form, waits for the Telegram tap, submits |
-| 10 | `13-interview-prep` | `interview_request_at` set on an application, or Kenechukwu asks directly | prep brief + flashcard deck (build phase); live practice session on request (study phase — see that skill's Part 3) |
+| 10 | `13-interview-prep` | `interview_request_at` set on an application, or the candidate asks directly | prep brief + flashcard deck (build phase); live practice session on request (study phase — see that skill's Part 3) |
 | — | `07-context-architect` | run once up front, and again whenever a gap is found | builds/updates the memory + STAR bank that stages 3–8 all read from |
 | — | `12-company-research` | run once per **company** (cached, not once per application) | employer research cache that 5, 6, 7's variant selection, and 7(app-qa) all read from — also read by 13's interviewer-research step |
 | — | `11-analytics-and-learning` | runs after every outcome, and weekly via cron | funnel metrics + tactic effectiveness + skill updates |
@@ -64,7 +64,7 @@ Read `references/sweep-run-lessons.md` before changing the sweep flow or recover
    proceeding to stage 3. This is a per-company cache check, not a
    per-application step; skip it entirely when a fresh cache already
    exists for this employer.
-3. For a single posting Kenechukwu pastes in: run stages 2 → 9 in order.
+3. For a single posting the candidate pastes in: run stages 2 → 9 in order.
  4. For discovery mode (cron-driven): stage 1 finds candidate postings,
    filters against the daily cap (`README.md`), then queues each one
    through 2 → 9. Never skip the queue to "save time" — the daily cap
@@ -98,19 +98,19 @@ Read `references/sweep-run-lessons.md` before changing the sweep flow or recover
    `10-approval-and-submit` for the Telegram ping. The ping is a real
    Telegram message send, not a digest in this job's own report — the
    2026-08-13 run marked seven rows pinged without ever messaging
-   Kenechukwu. It is recorded atomically only after the Telegram send is
+   the candidate. It is recorded atomically only after the Telegram send is
    confirmed delivered
    (`pipeline_processor.py --mark-approval-pinged <id>` — the timestamp
    and the NULL-guard live in one UPDATE, so two sweeps can't double-ping).
    If Telegram is unreachable or the send fails, `approval_sent_at` stays
    NULL and the digest says so; the handoff is never silently dropped and
    a failed ping is never marked as sent. After stage 9,
-   whatever Kenechukwu decides (approve / reject / edit-then-approve)
+   whatever the candidate decides (approve / reject / edit-then-approve)
    gets logged by `11-analytics-and-learning` immediately, not batched
    for later.
 6. Stage 10 (`13-interview-prep`) runs independently of the 2→9 flow —
    it's triggered by `interview_request_at` being set (its own cron gate,
-   see `cron/cron-jobs.md` job #9) or by Kenechukwu asking directly, not by
+   see `cron/cron-jobs.md` job #9) or by the candidate asking directly, not by
    this skill chaining into it after stage 9. Route a direct request
    ("help me prep for the Acme interview") there without running the
    rest of this list first.
@@ -216,7 +216,7 @@ noticed.
 
 ### Pausing
 
-Triggered by Kenechukwu accepting an offer, or by asking directly. Six things
+Triggered by the candidate accepting an offer, or by asking directly. Six things
 happen, and the order matters:
 
 1. **Stop the discovery jobs** — 1, 2, 3, 10, 13. Record which in
@@ -229,11 +229,11 @@ happen, and the order matters:
    staged for two years is noise that will confuse the next resume pass.
 3. **Snapshot the profile** into `profile_snapshot`. This is what makes
    resume work: the diff against it two years later is the answer to
-   "what changed", and Kenechukwu will not remember.
+   "what changed", and the candidate will not remember.
 4. **Record the accepted role** — `07-context-architect` writes the new
    title, employer and comp under Rule 5, and `employment_status` moves
    to `employed`.
-5. **Set `resume_at`.** Kenechukwu's call: six months, two years, "remind me
+5. **Set `resume_at`.** the candidate's call: six months, two years, "remind me
    when I ask". Default suggestion is 18 months, which is roughly when
    the market's picture of you goes stale.
 6. **Keep `16-career-pulse` running.** This is the part that makes the
@@ -246,7 +246,7 @@ happen, and the order matters:
 Cron job 18 checks daily for a `pipeline_pause` row whose `resume_at` has
 passed and `resumed_at` is NULL. It does **not** restart discovery. It
 opens a conversation, because two years of a career happened and the
-profile that generated the old searches is out of date in ways only Kenechukwu
+profile that generated the old searches is out of date in ways only the candidate
 can confirm.
 
 The resume pass, in order:
@@ -261,7 +261,7 @@ The resume pass, in order:
 3. **Establish the new seniority floor.** Job zone actually held, title,
    confirmed comp. Confirmed, never inferred — see below.
 4. **Re-run Phase 1.5** against the updated profile. New title variants,
-   and adjacency computed from where Kenechukwu is *now* rather than where he
+   and adjacency computed from where the candidate is *now* rather than where he
    was. A Lead's adjacent titles are not an Analyst's.
 5. **Recalibrate upward** — see the next section.
 6. **Refresh the résumé** against the new record, and re-run the
@@ -289,7 +289,7 @@ measuring the difference.
   already flags `[OVERQUALIFIED]` — it simply had no *current* level to
   compare against while `job_zone` came only from the original profile.
 - **Comp floor.** Confirmed comp at the accepted role becomes the new
-  `salary_floor` basis, so `comp_delta` measures against what Kenechukwu now
+  `salary_floor` basis, so `comp_delta` measures against what the candidate now
   earns rather than what he once asked for.
 - **Adjacency shifts up with him.** Phase 1.5 computes adjacent titles
   from the current profile, so the same machinery that found lateral
@@ -300,13 +300,13 @@ Two guards, because this is the one setting that can silently shrink
 discovery to nothing:
 
 - **Confirmed, never inferred.** A floor written from a title the
-  pipeline guessed at could cut Kenechukwu off from most of the market without
+  pipeline guessed at could cut the candidate off from most of the market without
   ever saying so.
 - **A floor is not a hard filter.** A deliberate step sideways or down —
   a smaller company, a domain change, a better team — is a real and
   reasonable choice. Below-floor roles are flagged and de-prioritised,
   not deleted, and `[STRETCH]`'s counterpart tag says why a role was
-  ranked low so Kenechukwu can overrule it.
+  ranked low so the candidate can overrule it.
 
 **One standing exemption, and only one.** A `19-career-path-planner`
 stepping stone can deliberately sit below the floor — sector switches and
@@ -316,7 +316,7 @@ exemption is by record, not by override: it applies only to postings
 matching that specific hop's title, only while its plan is `active` with
 `active_search_status = 'searching'`, and only where
 `career_path_plan_stepping_stones.seniority_floor_exemption = 1` — which
-is set when Kenechukwu answers the comp-regression question in Step 3.5, not as
+is set when the candidate answers the comp-regression question in Step 3.5, not as
 a side effect of accepting a plan. Exempted postings are surfaced
 normally and tagged with the plan they belong to, so an intentional step
 down never reads as the pipeline forgetting his level. Everything outside

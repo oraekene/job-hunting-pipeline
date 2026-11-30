@@ -61,8 +61,8 @@ not a claim; grep the resume docx, and keep denials out of the resume entirely).
 
 ## Location-screening questions (e.g. "Are you currently based in Europe?")
 
-- Honest answer (NO — candidate in Asaba, Nigeria, UTC+1) goes in `application_qa.md`,
-  flagged for Kenechukwu's decision. Per pipeline memory, location-only blockers stay for
+- Honest answer (NO — candidate in the candidate's home city, UTC+1) goes in `application_qa.md`,
+  flagged for the candidate's decision. Per pipeline memory, location-only blockers stay for
   human decision — they do not auto-reject. A false answer is never offered.
 - The time zone is NOT the blocker for EU-aligned roles (UTC+1 aligns with EU hours); the
   residence requirement is. Say so in the eligibility note.

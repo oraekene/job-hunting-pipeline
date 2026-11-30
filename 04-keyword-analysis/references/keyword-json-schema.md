@@ -48,7 +48,7 @@ Projects sections.
 **Seniority logic (mandatory, not advisory).** If the job title contains
 "Senior," "Lead," "Manager," "Principal," or "Staff," do not accept
 transferable-skill credit for domain keywords — require a strict industry
-match. If Kenechukwu lacks the specific industry experience, the final
+match. If the candidate lacks the specific industry experience, the final
 score is penalized by 25%: `match_score_percentage` MUST equal
 `round(raw_match_score_percentage * 0.75)`. Record BOTH numbers in
 `analysis`:

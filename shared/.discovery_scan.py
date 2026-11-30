@@ -6,7 +6,7 @@ and queue survivors. Run as one batch for reliability."""
 import requests, json, re, sqlite3, datetime
 from bs4 import BeautifulSoup
 
-SKILL_ROOT = "C:/Users/rotim/AppData/Local/hermes/skills/job-hunting"
+SKILL_ROOT = "C:$HOME/AppData/Local/hermes/skills/job-hunting"
 DB_PATH = f"{SKILL_ROOT}/shared/applications.db"
 SOURCES_PATH = f"{SKILL_ROOT}/shared/sources.yaml"
 TARGET_PATH = f"{SKILL_ROOT}/shared/target-profile.yaml"

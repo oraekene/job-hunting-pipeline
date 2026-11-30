@@ -1,5 +1,5 @@
 import sqlite3
-db = "C:/Users/rotim/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
+db = "C:$HOME/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
 con = sqlite3.connect(db)
 con.row_factory = sqlite3.Row
 tabs = [r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name")]

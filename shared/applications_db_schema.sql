@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS applications (
         --                        `WHERE status='discovered'` query can't
         --                        pick the same posting twice
         --   staged            -> package cleared 09-risk-tactics-gate,
-        --                        built, not yet pinged to Kenechukwu
+        --                        built, not yet pinged to the candidate
         --   awaiting_approval -> 10-approval-and-submit actually sent the
         --                        Telegram ping and is waiting on a reply
         -- A posting stuck at 'building' or 'staged' well past one full
@@ -87,7 +87,7 @@ CREATE TABLE IF NOT EXISTS applications (
     approval_decided_at      TIMESTAMP,
     sent_at                  TIMESTAMP,
 
-    -- Outcomes (updated as Kenechukwu reports them, or — once built — as an
+    -- Outcomes (updated as the candidate reports them, or — once built — as an
     -- automated email scan detects them; see outcome_source below)
     first_response_at        TIMESTAMP,
     response_type            TEXT,                -- auto_reject / human_reply / screen_request / interview_request
@@ -110,7 +110,7 @@ CREATE TABLE IF NOT EXISTS applications (
         -- pending | rejected_pre_interview | rejected_post_interview | ghosted | offer_accepted | offer_declined
     outcome_updated_at        TIMESTAMP,
     outcome_source            TEXT               -- email_scan | user_reported | inferred
-        -- Source-agnostic by design: today every outcome comes from Kenechukwu
+        -- Source-agnostic by design: today every outcome comes from the candidate
         -- typing a sentence to Hermes (user_reported). This column exists
         -- so a future email-scanning capability (11-analytics-and-learning)
         -- can log outcomes it classifies from inbox messages without any
@@ -170,14 +170,14 @@ CREATE TABLE IF NOT EXISTS email_insights (
     source_skill            TEXT NOT NULL,          -- '01-job-discovery' | '11-analytics-and-learning'
     category                TEXT NOT NULL,
         -- interview_detail | feedback | deadline | action_item | sentiment_signal | other
-    detail_text             TEXT NOT NULL,          -- one Kenechukwu-readable sentence, not a raw quote —
+    detail_text             TEXT NOT NULL,          -- one the candidate-readable sentence, not a raw quote —
                                                     -- see shared/email-insight-extraction.md's
                                                     -- "paraphrase, don't quote" rule
     confidence               TEXT DEFAULT 'medium',  -- low | medium | high — this is an LLM read
                                                     -- of free text, same "can be wrong" caveat
                                                     -- 11-analytics-and-learning already applies
                                                     -- to response_type classification
-    surfaced_in_digest       INTEGER DEFAULT 0,      -- 0/1 — has this reached Kenechukwu yet
+    surfaced_in_digest       INTEGER DEFAULT 0,      -- 0/1 — has this reached the candidate yet
     extracted_at             TIMESTAMP NOT NULL,
     FOREIGN KEY (application_id) REFERENCES applications(id)
 );
@@ -192,7 +192,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS idx_email_insights_dedupe ON email_insights(em
 -- This table exists specifically so 09-risk-tactics-gate never writes to
 -- ~/.hermes/memories/MEMORY.md. Two reasons, not one:
 --   1. Rule 5 (shared/pipeline-rules.md) reserves memory writes for
---      07-context-architect alone, after Kenechukwu confirms a fact in the
+--      07-context-architect alone, after the candidate confirms a fact in the
 --      interview loop. An unattended gate appending straight to MEMORY.md
 --      during a cron run is exactly the write Rule 5 exists to prevent,
 --      regardless of good intent.
@@ -217,7 +217,7 @@ CREATE TABLE IF NOT EXISTS open_gaps (
     flagged_by             TEXT NOT NULL DEFAULT '09-risk-tactics-gate',
     flagged_at             TIMESTAMP NOT NULL,
     resolved               INTEGER DEFAULT 0,      -- 0/1 — set by 07-context-architect once
-                                                    -- Kenechukwu supplies the missing evidence (or
+                                                    -- the candidate supplies the missing evidence (or
                                                     -- explicitly confirms none exists) and it's
                                                     -- written into the STAR bank / domain-
                                                     -- knowledge.md

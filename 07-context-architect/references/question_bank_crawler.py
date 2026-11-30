@@ -6,7 +6,7 @@ questions, cluster near-duplicate phrasings, and curate a
 diversity-balanced top-N bank for the Context Architect interview.
 
 WHERE TO RUN THIS: an environment with open internet access — the
-Hermes box on Oracle Cloud, or Kenechukwu's laptop. It will NOT run inside a
+Hermes box on Oracle Cloud, or the candidate's laptop. It will NOT run inside a
 sandboxed chat tool (no network egress to boards-api.greenhouse.io /
 api.lever.co from there). Hand it to Hermes as: "run
 question_bank_crawler.py against seed_companies.yaml" and it'll execute
@@ -557,7 +557,7 @@ def cmd_curate(args):
     out_path = Path(args.out)
     out_path.write_text(yaml.dump(bank, sort_keys=False, allow_unicode=True), encoding="utf-8")
     print(f"wrote curated bank to {out_path}")
-    print("\nNext: Kenechukwu reviews this file once by hand before "
+    print("\nNext: the candidate reviews this file once by hand before "
           "07-context-architect starts drawing from it live.")
 
 
@@ -565,7 +565,7 @@ def cmd_curate(args):
 # Diff / promote — for the low-cadence automated refresh (cron job #6).
 # A cron-triggered curate run should never overwrite the live bank
 # directly; it writes a candidate file, `diff` produces a human-readable
-# summary of what changed, and only `promote` (run after Kenechukwu approves
+# summary of what changed, and only `promote` (run after the candidate approves
 # the digest) copies candidate -> live. Mirrors the same staged-approval
 # spirit as `skills.write_approval` in security/security-setup.md,
 # applied to a data file instead of a skill file.
@@ -619,7 +619,7 @@ def cmd_diff(args):
               "shifted slightly but nothing worth a Telegram digest.")
 
     print(f"\nRun 'promote --candidate {candidate_path} --live {live_path}' "
-          f"after Kenechukwu approves this diff.")
+          f"after the candidate approves this diff.")
 
 
 def cmd_promote(args):

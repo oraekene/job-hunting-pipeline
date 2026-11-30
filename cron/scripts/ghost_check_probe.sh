@@ -1,6 +1,6 @@
 #!/bin/bash
 # Ghost-check probe: DB state + himalaya availability
-DB="C:/Users/rotim/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
+DB="C:$HOME/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
 
 echo "===== HIMALAYA ====="
 command -v himalaya && himalaya --version 2>&1 || echo "himalaya: NOT FOUND"

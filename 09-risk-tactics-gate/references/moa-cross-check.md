@@ -29,7 +29,7 @@ buildable that way, for two independent, confirmed reasons:
    per-application build, not just this one evidentiary check).
 
 Given both, the honest design is: **the gate flags a borderline call,
-and hands Kenechukwu an exact, ready-to-run prompt** — MoA stays exactly what
+and hands the candidate an exact, ready-to-run prompt** — MoA stays exactly what
 it actually is, a human choosing a model for a specific hard question,
 not something this pipeline pretends to automate around a mechanism
 that doesn't support that shape of automation.
@@ -37,7 +37,7 @@ that doesn't support that shape of automation.
 ## What "borderline" means for the title-match check specifically
 
 `09-risk-tactics-gate`'s own text already flags every title-match PASS
-for Kenechukwu's eyes ("the single tactic most likely to raise a question in
+for the candidate's eyes ("the single tactic most likely to raise a question in
 an interview"). This feature adds one more distinction on top: a PASS is
 marked `[BORDERLINE PASS]` instead of a plain `[PASS]` when the
 equivalence relies on **inference or interpretation** rather than a
@@ -50,7 +50,7 @@ Operations" verbatim. The second is a plain `[PASS]`; the first is
 not a slam-dunk one, and exactly the kind of close call a second model's
 independent read is actually useful for.
 
-## What Kenechukwu sees, and what to do with it
+## What the candidate sees, and what to do with it
 
 `10-approval-and-submit`'s Telegram message surfaces a `[BORDERLINE
 PASS]` line with a ready-to-paste prompt, something like:
@@ -63,12 +63,12 @@ documented as "<the actual memory text>" a fair equivalence, or does it
 overstate scope? Answer PASS or FAIL with one sentence of reasoning.
 ```
 
-Kenechukwu can paste that directly into the same chat. If a MoA preset is
+the candidate can paste that directly into the same chat. If a MoA preset is
 configured (see below), this runs through two reference models plus an
 aggregator, entirely at his discretion — or he can just read the
 flagged reasoning himself and decide, same as any other borderline call.
 Neither path blocks anything; `[BORDERLINE PASS]` is still a pass unless
-Kenechukwu overrides it.
+the candidate overrides it.
 
 ## Recommended preset (if you want this to be worth doing)
 
@@ -125,7 +125,7 @@ and delimited phone numbers on top, with the phone pattern deliberately
 requiring separators so it doesn't mangle dates, git SHAs, or IPs.
 
 **What it does not cover: the prompt going out.** The filter runs on text
-coming back. Nothing it does prevents whatever Kenechukwu pastes from reaching
+coming back. Nothing it does prevents whatever the candidate pastes from reaching
 the reference models. That matters less here than it would elsewhere,
 because of the shape this feature deliberately has — see below — but it
 is worth being exact about, since `full` sounds more total than it is.

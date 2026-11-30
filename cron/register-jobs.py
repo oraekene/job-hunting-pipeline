@@ -112,7 +112,7 @@ MANIFEST = [
                  "pass using the himalaya email skill, writing any "
                  "confidently-classified outcomes with outcome_source: "
                  "email_scan. Then find applications with sent_at more than 21 "
-                 "days ago and outcome still 'pending'. Ask Kenechukwu for a "
+                 "days ago and outcome still 'pending'. Ask the candidate for a "
                  "quick status update on each (or mark ghosted if he confirms). "
                  "Use [SILENT] if there's nothing to check.")),
     dict(num="6", name="Question-bank refresh",
@@ -122,7 +122,7 @@ MANIFEST = [
                  "crawl a small batch, curate a candidate bank, diff it against "
                  "the live shared/question_bank.yaml, and deliver the diff as a "
                  "Telegram digest if non-trivial. Do NOT run promote without "
-                 "Kenechukwu's explicit approval. Use [SILENT] if the diff is "
+                 "the candidate's explicit approval. Use [SILENT] if the diff is "
                  "empty.")),
     dict(num="7", name="Title-taxonomy refresh",
          schedule="0 6 1 * *", skills=["job-hunting-context-architect"],
@@ -159,7 +159,7 @@ MANIFEST = [
     dict(num="11", name="Career-pulse journal check-in",
          schedule="0 20 * * 1,3,5", skills=["job-hunting-career-pulse"],
          prompt=("Run job-hunting-career-pulse's journal check-in: send "
-                 "Kenechukwu a short, low-key prompt (rotate through: what got "
+                 "the candidate a short, low-key prompt (rotate through: what got "
                  "hard this week, what got resolved, what shipped, who you "
                  "worked with and how it went). Store the raw response in "
                  "career_journal immediately. Flag anything that reads like a "
@@ -178,8 +178,8 @@ MANIFEST = [
     dict(num="12b", name="LinkedIn check monthly",
          schedule="0 9 1 * *", skills=["job-hunting-career-pulse"],
          prompt=("Run job-hunting-career-pulse's LinkedIn check specifically, "
-                 "monthly: prefer a Kenechukwu-provided data export or a single "
-                 "Kenechukwu-triggered fetch over repeated automated scraping. "
+                 "monthly: prefer a the candidate-provided data export or a single "
+                 "the candidate-triggered fetch over repeated automated scraping. "
                  "Diff and surface exactly as the weekly job does for other "
                  "channels.")),
     dict(num="13", name="Cold prospecting target-finding",
@@ -193,7 +193,7 @@ MANIFEST = [
                  "shared/individual_research_cache/ per "
                  "17-cold-prospecting/references/target-research.md. Stage "
                  "researched targets with suggested pitch_mode and "
-                 "catalog_entry_ids for Kenechukwu to review - do not draft or "
+                 "catalog_entry_ids for the candidate to review - do not draft or "
                  "send anything automatically. Use [SILENT] if no qualifying "
                  "candidates were found.")),
     dict(num="14", name="Career path re-evaluation",
@@ -216,7 +216,7 @@ MANIFEST = [
                  "plan for this run, including items_resolved_this_run and a "
                  "short gap_summary_snapshot. Never modify "
                  "target-profile.yaml's title_variants from this job - that "
-                 "stays a Kenechukwu-confirmed action via the skill's own Step "
+                 "stays a the candidate-confirmed action via the skill's own Step "
                  "5. Use [SILENT] if nothing changed on any active plan.")),
     dict(num="15", name="Enrichment cycle reset",
          schedule="0 6 * * *", skills=["job-hunting-contact-enrichment"],
@@ -236,7 +236,7 @@ MANIFEST = [
                  "job-hunting-skill-composer",
                  "job-hunting-onboarding"],
          prompt=("Bi-monthly configuration drift check. Both passes read-only "
-                 "unless Kenechukwu confirms: (1) job-hunting-interests-profile "
+                 "unless the candidate confirms: (1) job-hunting-interests-profile "
                  "- re-read career-pulse journal entries since the last run "
                  "against memory/interests-profile.md admission criteria; "
                  "propose (never write) any new entry the journal now "
@@ -253,7 +253,7 @@ MANIFEST = [
          prompt=("Check shared/applications.db for a pipeline_pause row where "
                  "resume_at has passed and resumed_at IS NULL. If none, "
                  "[SILENT]. If one exists, do not restart any cron jobs - "
-                 "message Kenechukwu that the pause has expired and offer to "
+                 "message the candidate that the pause has expired and offer to "
                  "run the resume pass in 00-orchestrator/SKILL.md.")),
     dict(num="19", name="LinkedIn connection-flow maintenance",
          schedule="0 8 * * 3", skills=["job-hunting-social-discovery-outreach"],
@@ -265,7 +265,7 @@ MANIFEST = [
                  "of newly-expired requests only - do not re-draft or re-send "
                  "automatically. This job never checks LinkedIn itself; "
                  "acceptance detection stays kene_confirmed or "
-                 "Kenechukwu-triggered computer_use_check per "
+                 "the candidate-triggered computer_use_check per "
                  "14-social-discovery-outreach/references/"
                  "linkedin-connection-flow.md, never a scheduled read of "
                  "LinkedIn's own pages. Use [SILENT] if nothing expired this "
@@ -277,7 +277,7 @@ MANIFEST = [
                  "contact.platform=x and x_follow_state.target_follows_kene != "
                  "true, re-check via the v2 API read. Flip "
                  "follow_back_achieved_at and surface in the digest for any "
-                 "target newly following Kenechukwu - these become eligible "
+                 "target newly following the candidate - these become eligible "
                  "for a direct DM draft. Do not initiate new "
                  "engagement_attempts from this job; engagement is drafted and "
                  "cued through the normal Part B/C flow, this job only reads "
@@ -289,7 +289,7 @@ MANIFEST = [
                  "ig_fb_window.opened_at set and expires_at passed with "
                  "messages_sent_in_window=0, set window_closed_unused=true and "
                  "include in the digest. Does not touch opened_at detection - "
-                 "that stays event-driven off Kenechukwu's own inbox per "
+                 "that stays event-driven off the candidate's own inbox per "
                  "14-social-discovery-outreach/references/"
                  "ig-fb-engagement-window.md, not this job. Use [SILENT] if "
                  "nothing to flag.")),
@@ -299,7 +299,7 @@ MANIFEST = [
                  "python3 cron/executions.py report against "
                  "shared/applications.db and surface its output in the weekly "
                  "digest. Do not attempt to repair or re-create any job - "
-                 "report only, Kenechukwu decides what to re-register. Use "
+                 "report only, the candidate decides what to re-register. Use "
                  "[SILENT] if the report says all jobs are within expected "
                  "cadence.")),
     dict(num="23", name="Reconcile-only",

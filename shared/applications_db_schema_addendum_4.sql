@@ -5,7 +5,7 @@
 -- workable, but genuinely "lightweight": no per-item history, no link
 -- to what evidence actually resolved an item, no record of what
 -- changed across re-evaluation runs, no connection to the real
--- applications a plan eventually produced. Kenechukwu asked directly for
+-- applications a plan eventually produced. the candidate asked directly for
 -- full tracking instead of that. This is the replacement: five
 -- normalized tables instead of one, each answering a question the old
 -- single table genuinely could not.

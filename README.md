@@ -1,6 +1,6 @@
 # Job-Hunting Skill Package for Hermes Agent
 
-A 28-skill pipeline that turns Kenechukwu's original 6-7 prompts + the
+A 28-skill pipeline that turns the candidate's original 6-7 prompts + the
 Splendor thread's tactics into a Hermes-native system: discovers
 postings, tailors every application, stops for a one-tap Telegram
 approval before anything is ever sent, gets measurably better over time
@@ -51,14 +51,14 @@ for the reasoning behind that line.
   columns to store the answer. The piece that was missing turns out to be
   a classification, not an algorithm — **not every gap can be closed
   outside a role.** A certification is `self_closable`; "has managed
-  people" is `role_gated` and no amount of Kenechukwu's own effort closes it.
+  people" is `role_gated` and no amount of the candidate's own effort closes it.
   That distinction is what a stepping stone is *for*, and without it the
   feature was seniority interpolation. Everything else follows:
   role-gated gaps now trigger a hop regardless of `job_zone` (the most
   common real case, which the old rule missed entirely), candidates are
   scored on two sides that multiply rather than sum, four checks can
   disqualify a path outright, the roadmap becomes hop-scoped so the
-  active list is the one Kenechukwu can start on Monday, and a hop that has
+  active list is the one the candidate can start on Monday, and a hop that has
   been *landed* is distinguished from one that has *done its job*.
   Three paths are always generated including the direct one, which is
   what makes the `one-three-one-rule` adoption real rather than formal.
@@ -111,7 +111,7 @@ for the reasoning behind that line.
   rest on inference rather than an explicit memory statement now get
   marked `[BORDERLINE PASS]`, and `10-approval-and-submit`'s Telegram
   message includes a ready-to-paste `/moa <question>` prompt right next
-  to the flag — Kenechukwu's call whether to use it, same as the mechanism
+  to the flag — the candidate's call whether to use it, same as the mechanism
   actually is. See `09-risk-tactics-gate/references/moa-cross-check.md`.
 - **Tier 2 self-improvement: GEPA-based evolutionary optimization
   (optional, manual, `05`/`06`/`08` only)** — built after reading the
@@ -146,7 +146,7 @@ for the reasoning behind that line.
   early-stage startup and only worth a note when it doesn't match what
   the posting claims (an established/enterprise employer on a
   months-old domain, for instance). Never a hard block; surfaces as a
-  plain-language note, and only reaches Kenechukwu via the
+  plain-language note, and only reaches the candidate via the
   `10-approval-and-submit` Telegram message when there's actually
   something worth a second look — not on every application.
 - **Optional Holographic memory layer for the STAR bank** — a parallel,
@@ -178,7 +178,7 @@ for the reasoning behind that line.
   brief can run unattended (new cron job #9, ships as a fourth
   blueprint); actually studying the cards is structurally a live,
   on-request-only conversation — `memento-flashcards`' own review flow
-  needs Kenechukwu's real answer before it can grade and continue, so it
+  needs the candidate's real answer before it can grade and continue, so it
   can't run from cron, and the skill is explicit about not blurring that
   line. Multi-round interviews (phone screen → onsite → final) trigger a
   brief *refresh*, not just a one-time build, keyed off new
@@ -216,7 +216,7 @@ for the reasoning behind that line.
   claim-changing tactic. `strict` (default) / `balanced` / `embellish`.
   See `shared/pipeline-rules.md` Rule 2.
 - **Adjacent-title expansion via a title taxonomy** — `07-context-architect`
-  Phase 1.5 now cross-references Kenechukwu's actual skills/scope against a
+  Phase 1.5 now cross-references the candidate's actual skills/scope against a
   full title-profile database (O*NET-anchored, market-signal-enriched,
   embedding-searched) to suggest titles he's never held but could
   credibly target. See `07-context-architect/references/title-taxonomy.md`.
@@ -275,13 +275,13 @@ that work is in `ADDENDUM-CHANGELOG.md`.
 
 - The actual cold-DM/cold-email **content formula** (opener, value-prop
   structure, ask phrasing — the outreach equivalent of `06-cover-letter/references/cover-letter-formula.md`). `cold-dm-email-schema.md` is
-  structure-only on purpose, per Kenechukwu's own note that the content rules
+  structure-only on purpose, per the candidate's own note that the content rules
   are coming separately — it slots into `message.body_draft`'s
   generation step without any schema change once it arrives.
-- Kenechukwu's actual Job-Ops interview-prep design, if it differs from what's
+- the candidate's actual Job-Ops interview-prep design, if it differs from what's
   built here — see `13-interview-prep/SKILL.md`'s own honesty note.
 - Direct API wiring for any Tier 1 platform (X) — the skill assumes
-  Kenechukwu sets up his own developer credentials; nothing here provisions
+  the candidate sets up his own developer credentials; nothing here provisions
   that for him.
 
 ## Install
@@ -550,7 +550,7 @@ job-hunting/
 │                                     # interviewer-research step; step 2.5
 │                                     # adds a passive domain-age signal
 │                                     # (optional research/domain-intel skill)
-│                                     # surfaced to Kenechukwu via 10's approval
+│                                     # surfaced to the candidate via 10's approval
 │                                     # message when flagged
 ├── 13-interview-prep/                # NEW — prep brief + memento-flashcards
 │   │                                 # deck once interview_request_at is
@@ -603,7 +603,7 @@ job-hunting/
 ├── 22-contact-enrichment/           # verified contact details, tiered by cost
 ├── 23-portfolio-onepager/           # one public page, generated from
 │                                     # confirmed memory. NOT a site builder
-├── 24-linkedin-profile-optimizer/    # audits Kenechukwu's OWN profile as a
+├── 24-linkedin-profile-optimizer/    # audits the candidate's OWN profile as a
 │                                     # landing page. NOT outreach to others
 ├── onboarding/                      # fresh install; paced settings rollout
 ├── cron/cron-jobs.md                # every scheduled job — 4 of them
@@ -658,13 +658,13 @@ file that implements it.
   correlation checks against real outcome data and proposes specific,
   evidence-backed edits to other skills (e.g. "drop values-alignment by
   default," "tighten the speed window") via `skill_manage`, staged for
-  Kenechukwu's approval rather than applied silently.
+  the candidate's approval rather than applied silently.
 - `cron/cron-jobs.md` job #5 — the schedule that triggers this.
 
 ### 2. Agent-curated memory
 
 - `07-context-architect/SKILL.md` — the only skill allowed to write new
-  facts, and only after Kenechukwu confirms them (Rule 5).
+  facts, and only after the candidate confirms them (Rule 5).
 - `templates/USER.md` — durable identity facts (~500-token budget).
 - `templates/MEMORY.md` — standing instructions + current strategy
   notes the self-improvement loop updates over time.
@@ -687,16 +687,16 @@ This is for "did we already deal with this?" recall from raw past
 conversations, not the concise curated facts in MEMORY.md/USER.md.
 Concrete points of use:
 
-- **Dedup beyond the DB**: if Kenechukwu once said in passing "I don't want to
+- **Dedup beyond the DB**: if the candidate once said in passing "I don't want to
   work for [company] again" and that never got written into MEMORY.md as
   a standing instruction, `01-job-discovery` can still catch it by
   searching session history for the company name before queuing a
   posting.
 - **Consistency across applications**: `08-application-qa` can search
   past sessions for how a similar question was answered at a different
-  company, so Kenechukwu's story about the same project doesn't drift or
+  company, so the candidate's story about the same project doesn't drift or
   contradict itself across applications months apart.
-- **Recovering informal interview feedback**: if Kenechukwu mentions "they said
+- **Recovering informal interview feedback**: if the candidate mentions "they said
   my system-design answer was thin" in a normal chat rather than a
   formal outcome update, `11-analytics-and-learning` can retrieve that
   later via session search when reviewing why a particular application
@@ -705,7 +705,7 @@ Concrete points of use:
   to describe the same project differently, `07-context-architect` can
   scroll back to the original conversation where the story was built to
   see exactly what was said, rather than guessing which version is right.
-- **"What did we decide about X"**: any time Kenechukwu asks the pipeline to
+- **"What did we decide about X"**: any time the candidate asks the pipeline to
   recall a past decision (e.g. "did we already agree on a title-matching
   rule for PM roles?") — this is a direct `session_search` (discover
   mode) call, not a memory lookup.
@@ -750,7 +750,7 @@ Concrete points of use:
   built layer specifically for this pipeline's submit action, checking
   the applications DB directly rather than relying on a generic pattern
   list; container isolation (Docker) is where the actual browser/
-  form-filling runs, so a hostile job-posting page can't reach Kenechukwu's
+  form-filling runs, so a hostile job-posting page can't reach the candidate's
   host machine or credentials.
 
 ### Added in the merge pass — Hermes skills adopted since
@@ -766,7 +766,7 @@ actually used, not what it is.
 | `media/youtube-content` | `12-company-research` step 2.7, `13-interview-prep`'s intel scrub. Transcripts only, and conditional on the target rather than a default sweep. |
 | `social-media/xurl` | Named in `14-social-discovery-outreach`'s capability matrix as the X path for reply/DM/search. Deliberately **not** used for the quote/post stubs — that scope boundary is the skill's own. |
 | `research/arxiv`, `github/codebase-inspection` | `13-interview-prep`, role-conditional branches triggered off the JD parser's classification. |
-| `security/unbroker` | `16-career-pulse` — quarterly audit of what a recruiter finds when they search Kenechukwu. Own footprint only. |
+| `security/unbroker` | `16-career-pulse` — quarterly audit of what a recruiter finds when they search the candidate. Own footprint only. |
 | `finance/excel-author` | `10-approval-and-submit`'s offer stage — total comp across base, bonus, equity, vesting and COL. Models equity under three assumptions, produces no single score. |
 | `communication/one-three-one-rule` | Offer decisions and `19-career-path-planner`. One issue, three options, one recommendation with its conditions stated. |
 | `software-development/subagent-driven-development` | `parallel-pipeline-sweep.md` — `09-risk-tactics-gate` as the review half of the native two-stage pattern, so independence is structural rather than aspirational. |

@@ -27,7 +27,7 @@ not_connected
       → accepted → dm_draft_unlocked
       → declined
       → expired          (~6 months, no action taken by either side)
-      → withdrawn         (Kenechukwu pulls it back manually)
+      → withdrawn         (the candidate pulls it back manually)
 ```
 
 `dm_draft_unlocked` is the only state from which
@@ -73,7 +73,7 @@ connection:
   expires_at: null                 # sent_at + ~6 months, LinkedIn's own
                                     # FAQ figure as of this check — see
                                     # re-verify note below
-  free_tier_note_quota_used: null  # only tracked if Kenechukwu's account is
+  free_tier_note_quota_used: null  # only tracked if the candidate's account is
                                     # non-Premium; see inmail-credits.md's
                                     # sibling budget-tracking pattern
 ```
@@ -88,7 +88,7 @@ acceptance to *write* the DM — the persona/target-research/segment-
 research material that would inform the DM's content is already
 available at connection-request time. Drafting the DM immediately
 (status: `drafted`, sitting inert) means zero latency between
-acceptance and Kenechukwu being able to approve-and-send the actual message —
+acceptance and the candidate being able to approve-and-send the actual message —
 the only thing acceptance unlocks is `approval.status` being allowed to
 advance past `drafted` for that record. This is a genuine efficiency
 gain over waiting to draft until after acceptance, with no honesty cost
@@ -105,12 +105,12 @@ signals that actually get accounts restricted — send velocity,
 acceptance-rate drop-off, near-identical note text across many sends,
 skipping the profile-view-before-connect pattern a real human
 exhibits — are behavioral, not session-provenance-based, so running
-from Kenechukwu's own logged-in machine via `computer-use` closes the
+from the candidate's own logged-in machine via `computer-use` closes the
 IP/device-fingerprint gap real third-party tools like HeyReach got
 flagged on, but doesn't close the behavioral-pattern gap, which is the
 one LinkedIn's own acceptance-rate throttling and the roughly 23%
 restriction-rate figure are actually about). And separately: the
-outcome Kenechukwu actually asked for as the fallback — draft automatically,
+outcome the candidate actually asked for as the fallback — draft automatically,
 gate only the physical send behind his approval — is also exactly the
 general principle he set for the rest of this pipeline ("automation
 should stop at the point of sending... it should auto draft, only not
@@ -123,14 +123,14 @@ that this step is, mechanically, also a send.
 
 1. Note gets drafted automatically (`cold-dm-content-formula.md`'s
    connection-note formula, below), no manual trigger needed.
-2. Cued to Kenechukwu, same one-message-per-contact Telegram format Part B
+2. Cued to the candidate, same one-message-per-contact Telegram format Part B
    already uses for Tier 2/3 DMs — platform, target, the note text
    exactly as it would be typed, one line naming what prompted this
    target (persona match / manual_request / discovered posting).
-3. On explicit "approve," `computer-use` drives Kenechukwu's own logged-in
+3. On explicit "approve," `computer-use` drives the candidate's own logged-in
    LinkedIn session (session model 3, `site-access-model.md`) to open
    the target's profile, click Connect, paste the approved note, and
-   send — run only when Kenechukwu is actually at his machine, per that
+   send — run only when the candidate is actually at his machine, per that
    file's existing constraint, never as an unattended background job.
    This is mechanically identical to what `10-approval-and-submit`
    already does for filling and submitting an application form after
@@ -145,13 +145,13 @@ that this step is, mechanically, also a send.
    figure at the same cadence as the rest of the matrix, LinkedIn
    adjusts it without much notice).
 
-**`send_method: manual_cued`** remains available as a fallback (Kenechukwu
+**`send_method: manual_cued`** remains available as a fallback (the candidate
 pastes and sends by hand) for whenever he'd rather not have `computer-
 use` touch LinkedIn at all for a given batch — both paths write to the
 same `connection` block, `send_method` just records which happened.
 
 This is a genuine escalation from the original all-Tier-3-is-draft-only
-posture, and it's worth being honest that it raises Kenechukwu's own account
+posture, and it's worth being honest that it raises the candidate's own account
 risk somewhat above the zero-touch draft-only baseline — the mitigation
 is real (his own session, paced sends, per-message approval, note
 variation rather than one template blasted verbatim) but not a
@@ -178,7 +178,7 @@ source on this) is "give a real reason to accept," not to pitch:
   variables pushing a template over the limit.
 - **Free-tier accounts get roughly 5 personalized notes/month** before
   LinkedIn requires note-less requests (a 2024-era change per current
-  sourcing) — `free_tier_note_quota_used` tracks this if Kenechukwu's account
+  sourcing) — `free_tier_note_quota_used` tracks this if the candidate's account
   isn't on a paid tier, so the drafting step knows whether a note is
   even an option for a given send without checking LinkedIn's UI by
   hand each time.
@@ -187,13 +187,13 @@ source on this) is "give a real reason to accept," not to pitch:
 
 - **`kene_confirmed`** — the default. The cued approval message's
   `mark_as_sent` reply option (already Part B's pattern) gets a second
-  option once a request is sent: a later "connected" reply Kenechukwu sends
+  option once a request is sent: a later "connected" reply the candidate sends
   whenever he notices the acceptance (LinkedIn's own notification, or
   next time he's in his network tab) — zero extra polling, purely
-  event-driven off something Kenechukwu was going to see anyway.
+  event-driven off something the candidate was going to see anyway.
 - **`computer_use_check`** — optional, for volume: a periodic,
-  Kenechukwu-triggered (not cron-scheduled, per `site-access-model.md`'s
-  existing "occasional, light-touch, run when Kenechukwu's actually at his
+  the candidate-triggered (not cron-scheduled, per `site-access-model.md`'s
+  existing "occasional, light-touch, run when the candidate's actually at his
   machine" constraint — this specifically should not become a
   background poll loop) check of the "My Network → Sent invitations"
   page, diffing against the last recorded state to find newly-accepted
@@ -218,13 +218,13 @@ its own separate schedule.
 
 ```
 hermes cron create "0 8 * * 3" \
-  "Run job-hunting-social-discovery-outreach's connection-flow maintenance pass: for every social_outreach row with connection.status = request_sent_pending_acceptance, check connection.sent_at against a 6-month window and set status=expired for anything past it. Surface a short digest of newly-expired requests only — do not re-draft or re-send automatically. This job never checks LinkedIn itself; acceptance detection stays kene_confirmed or Kenechukwu-triggered computer_use_check per linkedin-connection-flow.md, never a scheduled read of LinkedIn's own pages. Use [SILENT] if nothing expired this week." \
+  "Run job-hunting-social-discovery-outreach's connection-flow maintenance pass: for every social_outreach row with connection.status = request_sent_pending_acceptance, check connection.sent_at against a 6-month window and set status=expired for anything past it. Surface a short digest of newly-expired requests only — do not re-draft or re-send automatically. This job never checks LinkedIn itself; acceptance detection stays kene_confirmed or the candidate-triggered computer_use_check per linkedin-connection-flow.md, never a scheduled read of LinkedIn's own pages. Use [SILENT] if nothing expired this week." \
   --skill job-hunting-social-discovery-outreach
 ```
 
 Deliberately date-math-only, no LinkedIn read at all — keeps the one
 LinkedIn-touching part of this system (the acceptance check) fully
-under Kenechukwu's direct trigger, consistent with `site-access-model.md`'s
+under the candidate's direct trigger, consistent with `site-access-model.md`'s
 existing caution about scheduled LinkedIn access.
 
 ## Where this plugs in

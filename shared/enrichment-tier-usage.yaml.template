@@ -63,7 +63,7 @@ providers:
 
 # Tier 3 (paid, last-resort) budget — see 22-contact-enrichment/
 # SKILL.md's Part B. Zero by default: Tier 3 spend is opt-in, never
-# assumed. Raising this requires Kenechukwu's explicit confirmation, same as
+# assumed. Raising this requires the candidate's explicit confirmation, same as
 # any other confirmed pipeline-behavior setting (Rule 11's spirit,
 # applied to spend rather than templates).
 tier3_monthly_budget_usd: 0

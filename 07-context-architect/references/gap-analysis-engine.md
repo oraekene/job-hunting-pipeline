@@ -1,6 +1,6 @@
 # Gap-Analysis Engine — Ask Only What's Actually Missing
 
-Origin: Kenechukwu's proposal to cross-reference the question bank, memory,
+Origin: the candidate's proposal to cross-reference the question bank, memory,
 and full profile documents (CV/portfolio) against each other, so the
 interview only asks about genuine information gaps — not every bank
 question that happens to lack a verbatim stored answer, and not
@@ -11,7 +11,7 @@ Q&A.
 
 **This is a good instinct and worth building** — it's the same
 principle production RAG/knowledge-base bootstrap systems use
-(retrieve-then-verify-then-fill-only-the-hole), applied to Kenechukwu's own
+(retrieve-then-verify-then-fill-only-the-hole), applied to the candidate's own
 career narrative instead of a document corpus. The existing
 `07-context-architect` Phase 2/3 already does a narrower version of
 this for STAR stories (the Quantification gate) — this generalizes that
@@ -23,10 +23,10 @@ pattern across the whole question bank rather than just quantification.
   actually ask.
 - **Memory + full profile** (`MEMORY.md`, `USER.md`, the STAR bank,
   `domain-knowledge.md`, `career-timeline.md`, plus raw CV/portfolio
-  ingested in Phase 1) — what's already known about Kenechukwu.
-- **Relevance to Kenechukwu specifically** — a bank question can have zero
+  ingested in Phase 1) — what's already known about the candidate.
+- **Relevance to the candidate specifically** — a bank question can have zero
   stored answer and still not be a gap, if it's simply inapplicable
-  (e.g. a healthcare-compliance question when Kenechukwu has never worked in
+  (e.g. a healthcare-compliance question when the candidate has never worked in
   healthcare and isn't targeting it — `shared/target-profile.yaml`
   already knows his target industries).
 
@@ -44,12 +44,12 @@ true` (`answer-variants.md`) skips this scoring entirely — it's never a
 narrative gap. Check `target-profile.yaml` directly for the relevant
 country's work-authorization facts; if present, high-confidence and
 done, no interview turn. If missing, the "gap" is a one-line addition to
-`target-profile.yaml` itself (a fact Kenechukwu states once, reusable across
+`target-profile.yaml` itself (a fact the candidate states once, reusable across
 every application to that country), not a STAR-story interview question
 — route it there instead of into Phase 3's interview worklist.
 
 For every other `(question_id, variant)` pair that's actually relevant
-given `target-profile.yaml` (skip variants for industries/stages Kenechukwu
+given `target-profile.yaml` (skip variants for industries/stages the candidate
 isn't targeting — cross-reference `variant_dimensions` from
 `answer-variants.md` against his real target list, don't score
 variants he'll never need), compute two scores during Phase 2:
@@ -80,7 +80,7 @@ Score low confidence when synthesis would have to invent, generalize
 past what's actually stored, or fall back to a variant that doesn't
 match. High confidence only when a synthesized answer would satisfy the
 downstream schema **verbatim**, matching the existing Phase 3 bar
-exactly ("05/06's own requirements are met, or Kenechukwu has explicitly said
+exactly ("05/06's own requirements are met, or the candidate has explicitly said
 no number exists").
 
 ## What actually becomes an interview question
@@ -89,7 +89,7 @@ no number exists").
 in Phase 3. Concretely, run this as a Phase 1.5 step, right after
 ingestion and before the existing Phase 2 analysis, so Phase 2/3 already
 receive a pre-filtered worklist instead of walking the entire bank live
-in front of Kenechukwu:
+in front of the candidate:
 
 1. For every bank question × relevant variant: attempt synthesis
    silently (no interview turn yet).
@@ -100,7 +100,7 @@ in front of Kenechukwu:
    synthesis, confirmation gate), but the confirmation for a
    high-confidence synthesized answer can be batched ("here are 40
    answers I'm confident about, confirm/edit any of these") rather than
-   interviewed one at a time, since Kenechukwu isn't generating new
+   interviewed one at a time, since the candidate isn't generating new
    information here, just approving what was already derivable.
 4. Anything low-confidence-but-relevant: this is the actual interview
    worklist — feeds Phase 3 exactly like today's flagged gaps
@@ -111,9 +111,9 @@ in front of Kenechukwu:
    `question-bank-pipeline.md`'s "bank coverage gap" note) but never
    surfaces as an interview question.
 
-This means the interview length scales with **how much of Kenechukwu's real
+This means the interview length scales with **how much of the candidate's real
 profile is actually thin**, not with the size of the question bank —
-adding more questions to the bank over time (Kenechukwu's stated worry about
+adding more questions to the bank over time (the candidate's stated worry about
 "hours long interviews") doesn't linearly grow the interview, because
 most new bank questions will either be irrelevant to him or already
 answerable from what's already been captured.
@@ -142,7 +142,7 @@ synthesis quality, not an independent check. That's an acceptable
 approximation (it mirrors what the existing Quantification gate already
 does for STAR stories), but it means the gap-analysis engine will
 systematically under-flag cases where the *model* is overconfident
-about a thin answer, not just cases where Kenechukwu's actual profile is
+about a thin answer, not just cases where the candidate's actual profile is
 thin. Keep Phase 3's existing bar — "satisfies downstream schemas
 verbatim" — as a hard mechanical check rather than a vibe check, since
 that's what keeps this self-assessment honest.

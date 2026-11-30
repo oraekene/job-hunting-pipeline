@@ -29,13 +29,13 @@ own pre-built databases (historical scraping + data partnerships,
 compiled by the vendor over time) cross-referenced against a LinkedIn
 profile URL. Query their API with a profile URL, get back whatever
 they've already indexed. **The vendor absorbs the data-collection risk
-here, not Kenechukwu's account** — this is the mode `22-contact-enrichment`'s
+here, not the candidate's account** — this is the mode `22-contact-enrichment`'s
 Tier 2 actually uses when one of these providers is in rotation.
 
 ## 4. Third-party tools, in **browser-extension mode** — real risk, not used here
 
 The same vendors above often also ship a Chrome extension that runs
-*inside Kenechukwu's own logged-in LinkedIn session*, reading whatever
+*inside the candidate's own logged-in LinkedIn session*, reading whatever
 profile is currently open and querying the vendor's database live.
 This reintroduces exactly the account-risk `platform-capability-
 matrix.md` already flags for LinkedIn automation generally — running

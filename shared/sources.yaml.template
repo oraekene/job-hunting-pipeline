@@ -25,7 +25,7 @@
 # it applies uniformly across every open-web sweep regardless of how many
 # open_web_search entries exist.
 exclude_domains: []
-  # - "somecompany.com"      # e.g. a past employer, or a board Kenechukwu
+  # - "somecompany.com"      # e.g. a past employer, or a board the candidate
   #                           # explicitly doesn't want surfaced
 
 sources:

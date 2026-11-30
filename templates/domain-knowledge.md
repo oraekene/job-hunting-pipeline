@@ -1,4 +1,4 @@
-# Domain Knowledge — Kenechukwu Oraelosi
+# Domain Knowledge — the candidate
 
 ## Technical Expertise
 

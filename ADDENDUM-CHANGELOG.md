@@ -101,7 +101,7 @@ Per-outreach relevance without per-outreach variants: **stable anchors**
 per work item, deep-linked from outreach. The tailoring that matters is
 which item they see first, and an anchor does that for free.
 
-**Selection is Kenechukwu's (`portfolio-manifest.yaml`).** A generated pool he
+**Selection is the candidate's (`portfolio-manifest.yaml`).** A generated pool he
 never types, `always_include` / `never_include` globals where `never`
 beats everything, and an ordered per-variant pick. Order is meaningful.
 Two behaviours matter more than the schema: **a rebuild never silently
@@ -121,7 +121,7 @@ the account, and this package's folder is *synced* (v25). A token in a
 file here is a token replicated to every machine that folder reaches. The
 tools already solve it — `wrangler login` keeps its token in
 `~/.config/`, headless uses `CLOUDFLARE_API_TOKEN` from the environment.
-Kenechukwu does one thing himself: the one-time login.
+the candidate does one thing himself: the one-time login.
 
 **A real design (`assets/portfolio-template.html`,
 `23-portfolio-onepager/references/page-design.md`).** The signature is a *receipt rail* — a
@@ -156,7 +156,7 @@ undifferentiated store, which is what it was adopted to improve on.
 
 The grading rule is deliberately conservative about `unhelpful`, because
 the feedback is asymmetric (+0.05 / −0.10, so two bad ratings undo four
-good ones): only a fact Kenechukwu **edited out**, or one whose claim a gate
+good ones): only a fact the candidate **edited out**, or one whose claim a gate
 rejected, counts against it. **A rejected application does not**, and no
 response is not a miss either — most rejections have nothing to do with
 which story was picked, and rating on outcome alone would walk the whole
@@ -166,8 +166,8 @@ revisited.
 
 **Fact influence (`fact-influence-scoring.md`, `_17.sql`) — the real
 work.** Wiring feedback on makes trust scores move, but only along the
-*reliability* axis. Nothing measured importance: "Kenechukwu's daughter is
-called Ada" can be perfectly trustworthy and irrelevant, "Kenechukwu will not
+*reliability* axis. Nothing measured importance: "the candidate's daughter is
+called Ada" can be perfectly trustworthy and irrelevant, "the candidate will not
 relocate" is decisive, and both sat at 0.5.
 
 Influence counts only events where a fact **materially changed an
@@ -215,7 +215,7 @@ a frequent job rather than a lower budget.
 Deferred across several passes because it is the only addition that makes
 a new user-facing deliverable rather than improving one. The answer is
 build it: everything a one-pager needs is already confirmed memory, and
-not building it means Kenechukwu hand-assembles the single most reusable
+not building it means the candidate hand-assembles the single most reusable
 artifact in the search from a corpus this pipeline maintains.
 
 The scope is where the judgement is. One page, static HTML, no build
@@ -243,7 +243,7 @@ pulling toward it is *replication* — wanting the data on a laptop as well
 as the cloud instance. Different problem, different answer: sync a
 `.backup` snapshot, never the live file.
 
-**The Syncthing hazard — the important find.** Kenechukwu's Hermes instance
+**The Syncthing hazard — the important find.** the candidate's Hermes instance
 syncs via Syncthing, and WAL creates `-wal` and `-shm` sidecars. A
 file-level syncer replicates those independently, producing torn state,
 meaningless cross-host `-shm` files, or a `.sync-conflict-*` copy in
@@ -375,7 +375,7 @@ regardless of budget, a discovery tick can wait. Nothing here can block
 default, corrected to match `cron-jobs.md`.
 
 **A7 — the pressure drill (`13-interview-prep` Part 3c).** The last
-A-series item outstanding. Parts 3 and 3b test whether Kenechukwu can recall
+A-series item outstanding. Parts 3 and 3b test whether the candidate can recall
 his material; nothing tested whether it holds up when an interviewer says
 "that sounds like your team's win." Named "pressure drill" rather than
 "hostile interviewer" deliberately — the version that simulates rudeness
@@ -411,7 +411,7 @@ in substance:
    `tenure_gated` / `credential_gated`. The piece the old design had no
    equivalent of, and the one the rest rests on: a `role_gated` gap
    ("has managed people", "has owned a budget") cannot be closed by any
-   roadmap item, because no amount of Kenechukwu's own effort closes it. That
+   roadmap item, because no amount of the candidate's own effort closes it. That
    is the actual reason stepping stones exist, and without the
    distinction the feature is a seniority-interpolation trick.
 2. **Four triggers, not one.** The `job_zone` rule stays as the first;
@@ -423,17 +423,17 @@ in substance:
    move" rather than an invented hop.
 3. **Two-sided scoring**, `reachability × bridge_value` — a product, so
    that a candidate closing nothing cannot rank on reachability alone.
-   `bridge_value` (of the gaps Kenechukwu cannot close where he is, how many
+   `bridge_value` (of the gaps the candidate cannot close where he is, how many
    does this role structurally hand him) is where most of the value sits
    and had no representation at all before.
 4. **Four disqualifying checks** — monotonicity, comp non-regression
    (allowed, but priced explicitly and asked as its own question, with a
    scoped exemption from addendum 13's `seniority_floor`), market
-   liquidity via a read-only posting census in Kenechukwu's real market, and
+   liquidity via a read-only posting census in the candidate's real market, and
    dwell time.
 5. **Hop-scoped roadmap.** `career_path_plan_roadmap_items` gains
    `hop_id`; Step 2 runs once per hop. This is the change with the most
-   day-to-day effect — the difference between a list Kenechukwu can start on
+   day-to-day effect — the difference between a list the candidate can start on
    Monday and a list of requirements for a role two moves away, which is
    the standard way career plans fail.
 6. **A real lifecycle.** `achieved` → `matured` (holding the role is not
@@ -447,7 +447,7 @@ role two moves away while the actionable one went unsearched. **Cron job
 14 proposes rather than re-plans** — a matured hop means the remaining
 path was scored against a profile that no longer exists and must be
 regenerated, which ends in a one-three-one choice and is therefore a
-conversation, not something a Monday cron job settles on Kenechukwu's behalf.
+conversation, not something a Monday cron job settles on the candidate's behalf.
 
 The three-path presentation is also what makes the existing
 `one-three-one-rule` adoption (S11) real rather than formal: with a
@@ -492,11 +492,11 @@ things be easier from a logged-in session?"** Answered honestly: this
 was never explicitly specified before — several skills referenced
 "browser reads" without ever saying whose session. `shared/site-
 access-model.md` names four real models (no-login, OAuth-app-level
-delegation, Kenechukwu's own already-authenticated session driven via the
+delegation, the candidate's own already-authenticated session driven via the
 Hermes-native bundled `computer-use` skill, and avoid) and answers the
 question directly: yes, some things are genuinely easier from a
 logged-in session — LinkedIn chief among them — and the right mechanism
-for that is driving Kenechukwu's *own* browser via `computer-use` rather than
+for that is driving the candidate's *own* browser via `computer-use` rather than
 Hermes independently storing or managing his credentials, which gets
 the capability benefit without creating a new credential-security
 surface. Wired into `platform-capability-matrix.md`,
@@ -723,11 +723,11 @@ than glossed over.
 
 - **`20-interests-profile/`** (new) — a genuinely new memory dimension:
   hobbies, side projects (including unfinished/unmonetized ones),
-  volunteer work, things Kenechukwu likes, childhood interests, and things
+  volunteer work, things the candidate likes, childhood interests, and things
   others have noticed or complimented him on. Checked O*NET's actual
   Interest Profiler first (confirmed: a 30/60-item RIASEC survey, with
   a specific "Career Starter" version O*NET itself built for people
-  with no work history yet — validates Kenechukwu's target audience as
+  with no work history yet — validates the candidate's target audience as
   something the field already recognizes as distinct) — ours is a
   different shape on purpose: a conversation capturing specific,
   textured personal history, not a fixed abstract item bank, with **no
@@ -739,7 +739,7 @@ than glossed over.
   matching only" pattern `content-model-overlap.md` established.
   `20-interests-profile/references/riasec-mapping.md` pulls O*NET's Occupational Interests
   domain (additive to the same taxonomy record `content-model-
-  overlap.md` already extended) and maps Kenechukwu's confirmed entries onto
+  overlap.md` already extended) and maps the candidate's confirmed entries onto
   it, batched-confirmed once, not a second survey.
 - **`19-career-path-planner`** gets a new Step 1.5 (interest-fit as a
   score layered across *every* mode, kept deliberately separate from
@@ -775,7 +775,7 @@ than glossed over.
   Content Model (the ~120 standardized, numerically-rated Skills/
   Abilities/Knowledge elements every occupation is already scored
   against) — genuinely comparable across occupations regardless of
-  title/domain, unlike free-text embedding similarity. Kenechukwu's own side
+  title/domain, unlike free-text embedding similarity. the candidate's own side
   of the comparison is *derived*, not a new interview: existing,
   already-confirmed `domain-knowledge.md`/STAR-bank entries get mapped
   onto the nearest O*NET elements, confirmed once in a batched pass.
@@ -819,7 +819,7 @@ than glossed over.
   SIMPLE tier (the minimum that makes the pipeline produce even one
   staged application — one uninterrupted first session) and an ADVANCED
   tier (every other setting across the whole package, paced over
-  following sessions, cadence read from how Kenechukwu actually interacts
+  following sessions, cadence read from how the candidate actually interacts
   rather than a fixed schedule). `onboarding/references/settings-catalog.md` is the
   full enumeration, every setting tagged by the same test: does the
   pipeline run without it? Language, tone, and exact medium per question
@@ -858,7 +858,7 @@ cache) or config already covered by earlier `.yaml` files.
   package's* company-research skill (not just the interview feature)
   with Glassdoor/Reddit/social candidate-sentiment research, as its own
   section in the same cache file every existing consumer already reads.
-- **`15-interview-prep`** — kept as designed, extended per Kenechukwu's two
+- **`15-interview-prep`** — kept as designed, extended per the candidate's two
   additions: a new `13-interview-prep/references/interview-intel-research.md` scrub
   (YouTube/Reddit/LinkedIn/blogs/company pages, three cached scopes —
   role-general, role-in-industry, role-at-company — for actual reported
@@ -873,7 +873,7 @@ cache) or config already covered by earlier `.yaml` files.
   feature. New `14-social-discovery-outreach/references/discovery-query-design.md` — manual +
   Hermes-generated + example-guided queries, plus a self-improving query
   loop. **`cold-dm-email-schema.md` is now marked officially confirmed**,
-  per Kenechukwu — extend it going forward, don't replace it.
+  per the candidate — extend it going forward, don't replace it.
 - **`16-career-pulse`** — journal check-in now explicitly reuses
   `voice-interview-mode.md`'s exact setup (not a second voice
   integration) including its number-confirmation safeguard. Employment-
@@ -910,7 +910,7 @@ cache) or config already covered by earlier `.yaml` files.
   genuinely solid, though (Tier 1) — worth using for reach even where the
   DM side is closed.
 - **New skill: `17-cold-prospecting/`** — outreach with no posting behind
-  it at all: proposing Kenechukwu for an existing-style role, pitching a role
+  it at all: proposing the candidate for an existing-style role, pitching a role
   that doesn't currently exist at the target, or offering a standalone
   service. Built around a confirmed **pitch catalog**
   (`shared/pitch-catalog.yaml.template` + `.md`) rather than generating

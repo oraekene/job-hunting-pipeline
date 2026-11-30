@@ -9,11 +9,11 @@
 -- wrong answer, because there are two reasons an entry gets deleted and
 -- they want opposite things:
 --   (a) it was wrong  -> recovery is welcome
---   (b) it held something Kenechukwu does not want retained -> keeping a copy
+--   (b) it held something the candidate does not want retained -> keeping a copy
 --       somewhere he cannot see or reach is the exact opposite of what he
 --       asked for, however well-intentioned the copy is
 -- A permanent archive serves (a) and betrays (b). Backups already serve
--- (a) properly: versioned, encrypted, under Kenechukwu's control, and — the
+-- (a) properly: versioned, encrypted, under the candidate's control, and — the
 -- part that matters — they EXPIRE. Recovery should be bounded, not
 -- eternal.
 --
@@ -33,7 +33,7 @@ ALTER TABLE career_journal ADD COLUMN deleted_at TEXT;
 ALTER TABLE career_journal ADD COLUMN delete_reason TEXT;
 -- 'mistake' | 'private' | 'superseded' | NULL
 -- 'private' is the one that matters: it means hard-delete on schedule and
--- do not offer recovery prompts. Kenechukwu said remove it, not remind him.
+-- do not offer recovery prompts. the candidate said remove it, not remind him.
 
 CREATE INDEX IF NOT EXISTS idx_career_journal_deleted
   ON career_journal(deleted_at);

@@ -15,7 +15,7 @@ metadata:
 
 ## When this skill applies
 
-Use this skill to gather and cache what's publicly known about a specific employer — mission/values language beyond what the JD quotes, recent news (funding, launches, leadership changes), product/market position, and company stage — for use by resume tailoring, cover letters, application Q&A, and STAR-story-variant selection. Triggers: being handed a company name by 02-jd-parser's output, 'research this company', or any downstream skill needing a fact it doesn't have cached. Runs once per company, not once per application — check the cache first. Do NOT use this to verify claims about Kenechukwu himself (that's 09-risk-tactics-gate) — this skill only researches the employer.
+Use this skill to gather and cache what's publicly known about a specific employer — mission/values language beyond what the JD quotes, recent news (funding, launches, leadership changes), product/market position, and company stage — for use by resume tailoring, cover letters, application Q&A, and STAR-story-variant selection. Triggers: being handed a company name by 02-jd-parser's output, 'research this company', or any downstream skill needing a fact it doesn't have cached. Runs once per company, not once per application — check the cache first. Do NOT use this to verify claims about the candidate himself (that's 09-risk-tactics-gate) — this skill only researches the employer.
 
 Origin: a gap found by checking the built pipeline against
 `06-cover-letter/references/cover-letter-formula.md`'s own requirement
@@ -29,7 +29,7 @@ real.
 
 ## Cache first, always
 
-Research is per-**company**, not per-application — if Kenechukwu applies to
+Research is per-**company**, not per-application — if the candidate applies to
 the same company twice, don't re-research. Check
 `shared/company_research_cache/{company_slug}.md` first:
 
@@ -45,7 +45,7 @@ the same company twice, don't re-research. Check
    application — company name, stated values, section headers. Don't
    re-derive what's already sitting in the JD analysis.
 2. Gather, using whatever search/browse capability is configured
-   (Nous Tool Gateway's web search if Kenechukwu's on a paid Nous Portal
+   (Nous Tool Gateway's web search if the candidate's on a paid Nous Portal
    plan, or the same browser-automation tooling already wired in for
    `10-approval-and-submit`'s form-filling, pointed at read-only pages
    instead — either works, this skill doesn't need a specific one).
@@ -111,7 +111,7 @@ for a capability that was never claimed.
    which is unusual paired with this posting's claim of being an
    established 500-person company; worth a second look before investing
    time" or, the ordinary case, "domain registered 2014, consistent with
-   an established company; no notable signal." Kenechukwu makes the call, this
+   an established company; no notable signal." the candidate makes the call, this
    skill surfaces what it found.
 
 2.6. **Candidate and employee sentiment.** Alongside the sources above,
@@ -249,7 +249,7 @@ own files.
   our mission," "how would you approach [X] here" all read this cache
   before drafting.
 - **`09-risk-tactics-gate`**: out of scope for that skill's actual job
-  (it verifies claims *about Kenechukwu*, not about the employer) — but worth
+  (it verifies claims *about the candidate*, not about the employer) — but worth
   a light manual gut-check when reviewing a draft: does a claim like
   "I noticed you recently launched X" match what this cache actually
   found, not a plausible-sounding guess. Not a formal gate, just worth
@@ -257,9 +257,9 @@ own files.
 - **`10-approval-and-submit`**: if step 2.5's domain signal came back
   flagged as notable (not the ordinary "no signal" case), that note
   goes into the Telegram approval message, near the top, before the
-  usual package review — Kenechukwu should see it before deciding, not have
+  usual package review — the candidate should see it before deciding, not have
   to go dig for it. Say nothing extra when the signal is unremarkable;
-  a flag on every application trains Kenechukwu to ignore all of them.
+  a flag on every application trains the candidate to ignore all of them.
 - **`13-interview-prep`**: reads this cache for the company snapshot in
   the prep brief, and for named-interviewer research it does on its own
   (see that skill's own "Interviewer research" section) — a distinct,
@@ -273,7 +273,7 @@ aggregators as reliable — if used at all, flag them explicitly as "a
 review-site signal, treat with the same skepticism as any self-selected
 sample" rather than presenting them as fact. Step 2.5's domain signal is
 informational only — it never blocks the pipeline or forces a decision;
-Kenechukwu weighs it the same way he weighs everything else this skill
+the candidate weighs it the same way he weighs everything else this skill
 surfaces. Researching a *specific named interviewer* is
 `13-interview-prep`'s job, not this skill's — this skill stays scoped to
 the employer as an organization.

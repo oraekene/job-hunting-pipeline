@@ -35,7 +35,7 @@ except not act on it.
 | # | Audit finding | Where it landed |
 |---|---|---|
 | A8 | `ocr-and-documents` — "no PDF can enter this pipeline at all" | `02-jd-parser/SKILL.md:34-48` (PDF job specs) and `07-context-architect/SKILL.md:456-473` (PDF resume/portfolio intake, plus offer letters at stage 10). Text layer first, OCR as fallback, OCR flagged in output, and OCR'd *figures* re-confirmed before being written under Rule 5 — the "32% read as 3.2%" case the audit would have wanted covered. |
-| A9 | `nano-pdf` — fix a typo without regenerating | `05-resume-customizer/SKILL.md:189-195`, with the right reason given (regeneration re-rolls wording Kenechukwu already approved). |
+| A9 | `nano-pdf` — fix a typo without regenerating | `05-resume-customizer/SKILL.md:189-195`, with the right reason given (regeneration re-rolls wording the candidate already approved). |
 | A10 | `excel-author` — offer-comparison workbook | `10-approval-and-submit/SKILL.md:182-186`. Models equity under three assumptions and deliberately produces no single score. |
 | A14 | `xurl` — the X stubs | `14-social-discovery-outreach/references/platform-capability-matrix.md:50`, named explicitly, with the scope boundary stated (available ≠ in scope for the quote/post stubs). |
 | A15 | `youtube-content` — earnings calls, hiring-manager talks | `12-company-research/SKILL.md:144-150` and `13-interview-prep`'s intel scrub. Transcripts only, target-conditional rather than a default sweep. |

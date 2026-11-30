@@ -16,9 +16,9 @@ metadata:
 
 ## When this skill applies
 
-Use this skill for anything that keeps Kenechukwu's memory bank current between job searches, not just when a specific application surfaces a discrepancy: a scheduled journal check-in, a scan of his explicitly-connected career profiles (LinkedIn, portfolio, GitHub, blog) for changes, or a career-event trigger (new job, new skill, completed project, job loss) that should cascade into other parts of the pipeline. Triggers: the journal cadence cron firing, the profile-monitor cadence cron firing, or Kenechukwu mentioning a career update in passing conversation. Do NOT write anything to MEMORY.md/USER.md/target-profile.yaml/the STAR bank directly — this skill surfaces candidate updates, 07-context-architect is still the only skill that writes confirmed facts (Rule 5), unchanged.
+Use this skill for anything that keeps the candidate's memory bank current between job searches, not just when a specific application surfaces a discrepancy: a scheduled journal check-in, a scan of his explicitly-connected career profiles (LinkedIn, portfolio, GitHub, blog) for changes, or a career-event trigger (new job, new skill, completed project, job loss) that should cascade into other parts of the pipeline. Triggers: the journal cadence cron firing, the profile-monitor cadence cron firing, or the candidate mentioning a career update in passing conversation. Do NOT write anything to MEMORY.md/USER.md/target-profile.yaml/the STAR bank directly — this skill surfaces candidate updates, 07-context-architect is still the only skill that writes confirmed facts (Rule 5), unchanged.
 
-Origin: Kenechukwu's point that the memory bank should get updated on more than
+Origin: the candidate's point that the memory bank should get updated on more than
 just "when a discrepancy forces it" — a scheduled rhythm for capturing
 both the stuff that lives on explicit platforms (LinkedIn, GitHub,
 portfolio) and the stuff that only ever gets said out loud (a resolved
@@ -29,7 +29,7 @@ target: `07-context-architect`'s confirm-before-write interview.
 
 ## 1. The journal check-in
 
-A scheduled, conversational prompt (cron-triggered, cadence Kenechukwu sets —
+A scheduled, conversational prompt (cron-triggered, cadence the candidate sets —
 daily is the max useful frequency, a few times a week is a reasonable
 default) asking some rotation of: what got hard this week, what got
 resolved, what shipped, who you worked with and how it went, what you'd
@@ -46,7 +46,7 @@ unattended check-in.
   (FTS5 search over everything actually said). A journal entry has value
   as raw recall even before anything in it becomes a durable fact.
 - **Candidate facts get surfaced, not written.** After each entry (or
-  batched weekly — Kenechukwu's call), this skill flags anything that reads
+  batched weekly — the candidate's call), this skill flags anything that reads
   like a durable fact ("shipped the migration solo," "picked up
   Kubernetes on that project," "resolved the recurring conflict with
   [vendor] by...") and hands it to `07-context-architect` as a proposed
@@ -59,7 +59,7 @@ unattended check-in.
 - **Voice, not just text.** A real week's worth of detail — a conflict
   that took three conversations to resolve, a project that shipped
   after a genuine scramble — is exhausting to type out, especially on
-  Kenechukwu's Windows/i3 laptop or via Telegram on a phone. Reuses exactly
+  the candidate's Windows/i3 laptop or via Telegram on a phone. Reuses exactly
   the setup `07-context-architect/references/voice-interview-mode.md`
   already documents and configures, not a second voice integration:
   Telegram voice notes are transcribed automatically (`stt.enabled:
@@ -69,7 +69,7 @@ unattended check-in.
   file's setup checklist is followed, no separate journal-specific
   voice work required. Same non-default-but-always-available posture
   that file recommends: prompts arrive as text (skimmable, re-readable
-  before answering), Kenechukwu replies however's easier in the moment —
+  before answering), the candidate replies however's easier in the moment —
   typed or a voice note, no mode switch needed.
 - **The one safeguard carried over, not re-invented**: voice-interview-
   mode.md's rule that any voice-derived answer containing a number,
@@ -83,7 +83,7 @@ unattended check-in.
 
 ## 2. Explicit-channel monitoring
 
-For each profile Kenechukwu explicitly connects (LinkedIn, portfolio site,
+For each profile the candidate explicitly connects (LinkedIn, portfolio site,
 GitHub, blog, anything else he names), a lower-frequency scheduled check
 for changes since last read, surfaced as a diff digest — "your GitHub
 shows two new merged PRs on [repo] since last check, want these folded
@@ -98,7 +98,7 @@ as one of its four sources rather than a separate pass.
   documents for LinkedIn messaging — but scheduled, repeated automated
   reads of the same profile still resemble bot traffic at high enough
   frequency. Prefer LinkedIn's own data-export feature on a monthly-ish
-  cadence, or an occasional Kenechukwu-triggered fetch of a URL he hands over,
+  cadence, or an occasional the candidate-triggered fetch of a URL he hands over,
   over a tight automated poll loop.
 - **GitHub/portfolio/blog**: no comparable risk, safe to poll more often
   via normal fetch/API means.
@@ -107,10 +107,10 @@ as one of its four sources rather than a separate pass.
 
 The actual point of all this collection: once `07-context-architect`
 confirms a genuinely profile-changing fact (new role, new skill, a
-completed project that changes Kenechukwu's seniority signal, a role ending),
+completed project that changes the candidate's seniority signal, a role ending),
 that confirmation should trigger more than just a memory write. This
 isn't new philosophy — `07-context-architect/references/title-taxonomy.md`
-already documents an "immediately, either cadence: when Kenechukwu's target
+already documents an "immediately, either cadence: when the candidate's target
 profile changes significantly" trigger for Phase 1.5's re-run. This
 skill is what actually fires that trigger from a `career_journal` or
 profile-monitor event instead of only from a hand-edited
@@ -123,20 +123,20 @@ profile-monitor event instead of only from a hand-edited
   a different trigger than an employment-status change, and both are
   handled there, not here; this skill's job is just to fire the signal.
 - If the event is specifically a role change (new job or a role ending),
-  prompt Kenechukwu directly for `employment_status` — see below.
+  prompt the candidate directly for `employment_status` — see below.
 
 ### Tracking employment status
 
 Answering directly: this is **never inferred and auto-written**. Four
 soft signals feed a *prompt*, never a silent conclusion — three from
 before, plus explicit-channel monitoring (section 2) now doing its
-share too, since Kenechukwu specifically wanted status-tracking routed through
+share too, since the candidate specifically wanted status-tracking routed through
 there as well, not left to journal/DB signals alone:
 
 - An `applications` row hitting `outcome: offer_accepted` — a strong
-  signal, but not proof Kenechukwu started, or that he didn't already have a
+  signal, but not proof the candidate started, or that he didn't already have a
   separate role end independently.
-- Kenechukwu stating it directly in a journal entry or ordinary conversation
+- the candidate stating it directly in a journal entry or ordinary conversation
   (session search catches this even if it's said in passing, same
   pattern the README already describes for other informal disclosures).
 - A long stretch with no journal activity and no application outcomes at
@@ -177,7 +177,7 @@ nothing is ever lost — was considered and rejected, because there are two
 reasons an entry gets deleted and they want opposite things:
 
 - **It was wrong.** Recovery is welcome.
-- **It held something Kenechukwu does not want retained.** Keeping a copy
+- **It held something the candidate does not want retained.** Keeping a copy
   somewhere he cannot see or reach is the exact opposite of what he
   asked for, however well-intentioned the copy is, and however
   unreachable it is claimed to be.
@@ -191,12 +191,12 @@ a real option, but it is a *backup* decision, not a journal feature.
 
 Accidental loss is already covered, and covered better:
 `security/backup-and-recovery.md` keeps 7 daily, 13 weekly and 12 monthly
-versioned snapshots, encrypted, under Kenechukwu's control. The important
+versioned snapshots, encrypted, under the candidate's control. The important
 property there is the one an archive lacks — **they expire**. Recovery
 should be bounded, not eternal.
 
 `delete_reason: private` is the flag that matters. It means hard-delete on
-schedule and never prompt about recovery. Kenechukwu said remove it, not remind
+schedule and never prompt about recovery. the candidate said remove it, not remind
 him about it.
 
 ## Journal retention
@@ -213,7 +213,7 @@ detail decays with age, nothing becomes invisible, and the collapsed
 period is still searchable as a period.
 
 Collapsing is a **propose-and-confirm** step under Rule 5, not an
-automatic rewrite. The journal is Kenechukwu's own account of his working life;
+automatic rewrite. The journal is the candidate's own account of his working life;
 summarising four quarters of it without asking is not a maintenance task.
 
 ## What a recruiter finds when they search you (S9)
@@ -221,11 +221,11 @@ summarising four quarters of it without asking is not a maintenance task.
 This package spends real effort finding information about other people —
 `22-contact-enrichment` runs `sherlock` across hundreds of platforms and
 buys lookups from data brokers. The inverse was never asked: **what does
-a hiring manager find when they run the same search on Kenechukwu?**
+a hiring manager find when they run the same search on the candidate?**
 
 Recruiters do search. Data-broker profiles are a routine result, and they
 routinely carry an outdated employer, a wrong location, or a home address
-Kenechukwu never chose to publish. None of that is illegal for them to hold; it
+the candidate never chose to publish. None of that is illegal for them to hold; it
 is simply available, and it shapes an impression before any conversation.
 
 `security/unbroker` submits opt-out and removal requests to data-broker
@@ -234,7 +234,7 @@ re-scrape, so a removal is a maintenance task rather than a fix.
 
 Two boundaries worth naming, because this could easily overreach:
 
-- **Kenechukwu's own footprint only.** The same removal machinery pointed at
+- **the candidate's own footprint only.** The same removal machinery pointed at
   anyone else — a recruiter, a competitor for a role — is not a
   job-hunting feature and is not in scope here.
 - **Removal, not curation.** Correcting a wrong employer on a broker
@@ -242,7 +242,7 @@ Two boundaries worth naming, because this could easily overreach:
   activity, and one this skill should not quietly become a tool for.
 
 Pairs naturally with the existing check-in: the journal already asks what
-changed in Kenechukwu's working life, and a changed employer is exactly what a
+changed in the candidate's working life, and a changed employer is exactly what a
 stale broker profile will still be showing.
 
 ### How a quarter actually gets collapsed
@@ -256,7 +256,7 @@ The schema for this is in `applications_db_schema_addendum_9.sql`
    what resolved, who recurred. Preserve any entry that
    `07-context-architect` already promoted to a durable fact — those are
    load-bearing and must survive verbatim in the summary text.
-3. **Propose, don't apply.** Show Kenechukwu the quarter, the entry count, and
+3. **Propose, don't apply.** Show the candidate the quarter, the entry count, and
    the draft summary. Rule 5 applies with more force than usual here: the
    journal is his own account of his working life, and collapsing four
    quarters of it without asking is not a maintenance task.
@@ -274,7 +274,7 @@ detail is what the check-ins are for.
 
 Until now the journal was an *input*: it fed the STAR bank, the
 career-event cascade, calibration. Every one of those serves a job
-search. None of them serves Kenechukwu between searches, which is when he is
+search. None of them serves the candidate between searches, which is when he is
 actually writing the entries.
 
 Seven uses, all drawn from data already in `career_journal`. Each is
@@ -286,7 +286,7 @@ worse thing.
 
 "Write my performance review" and "build my case for promotion" are the
 same evidence-assembly problem as a résumé, from the same store — and
-both are things Kenechukwu would otherwise reconstruct from memory once a year,
+both are things the candidate would otherwise reconstruct from memory once a year,
 badly, under time pressure.
 
 Pull the period's entries, group by theme rather than chronology, and
@@ -307,7 +307,7 @@ level. Same entries, different argument.
 journal, which holds the only longitudinal evidence available.
 
 On request, summarise the trajectory: what has grown, what has stalled,
-what keeps recurring unresolved. Present it as **material for Kenechukwu's
+what keeps recurring unresolved. Present it as **material for the candidate's
 judgement, never as a recommendation**. "Scope has grown, the same
 blocker has recurred for eight months" is an observation he can act on.
 "You should leave" is a conclusion this tool has no standing to draw
@@ -338,7 +338,7 @@ and what they worked on together. **The `confirmed` column is the point:**
 extraction is heuristic, and reaching out to someone on the strength of a
 name a regex found is exactly the failure this guards against. An
 unconfirmed row is a candidate; only a confirmed one is a contact, and
-confirmation is Kenechukwu's.
+confirmation is the candidate's.
 
 Handing `17-cold-prospecting` a warm name is materially different from
 handing it a cold one — the outreach should say so rather than
@@ -359,7 +359,7 @@ overreach would do the most harm, so the scope is tight:
   an assessment of a person, and the difference matters.
 - **Reflect, don't conclude.** "The last two months mention the same
   blocker and less about shipping than the six before" is an observation
-  Kenechukwu can weigh. Anything that reads as a verdict on his state is out of
+  the candidate can weigh. Anything that reads as a verdict on his state is out of
   scope, and if he wants to talk about how he is doing, a person is the
   right audience for that, not this.
 
@@ -384,7 +384,7 @@ journal exists to prevent, and it was going unchecked.
 ---
 
 **A note on what these have in common.** All seven read the journal and
-none of them write to it. The journal stays what it is — Kenechukwu's own
+none of them write to it. The journal stays what it is — the candidate's own
 record, appended by him. These are readings of it, and a reading that
 started editing the record would be the end of it being trustworthy.
 

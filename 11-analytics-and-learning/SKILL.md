@@ -36,17 +36,17 @@ field this skill needs, that's a bug in the calling skill, not something
 to shrug off here.
 
 Outcome updates (a response came in, an interview got scheduled, an
-offer arrived, a rejection landed) get logged the moment Kenechukwu reports
+offer arrived, a rejection landed) get logged the moment the candidate reports
 them — via a quick message to Hermes ("got a rejection from Acme," "Acme
 wants a screening call Thursday"). This skill parses that into the right
-DB update. It does not require Kenechukwu to fill out a form; a normal sentence
+DB update. It does not require the candidate to fill out a form; a normal sentence
 is enough. Log `outcome_source: user_reported` on every update logged
 this way.
 
 **Email-scan outcome detection (built)** — requires Hermes's bundled
 `himalaya` skill configured per `security/email-integration-setup.md`.
 Runs as part of the daily ghost-check cron job (`cron/cron-jobs.md` job
-#3), before the "ask Kenechukwu" step, not as a separate job:
+#3), before the "ask the candidate" step, not as a separate job:
 
 1. For every application with `sent_at` set and `outcome` still
    `'pending'`: `himalaya envelope list --folder INBOX` (or a broader
@@ -64,7 +64,7 @@ Runs as part of the daily ghost-check cron job (`cron/cron-jobs.md` job
    interview_request`) plus offer/no-signal. **Only write to the DB on
    a confident classification** — an auto-generated "thanks for
    applying" acknowledgment is not a response, and an ambiguous message
-   should fall through to the ghost-check's normal "ask Kenechukwu" path
+   should fall through to the ghost-check's normal "ask the candidate" path
    rather than guessing. This mirrors the schema's own comment: an
    automated read is a judgment call that can be wrong, so silence here
    defaults to *not writing*, not to a best guess.
@@ -87,7 +87,7 @@ Runs as part of the daily ghost-check cron job (`cron/cron-jobs.md` job
    rather than moving keeps it wherever it already was.
 5. Anything still `pending` after this pass **and** with no
    `JobHunt/Processed` label anywhere in its history is what actually
-   reaches Kenechukwu in the ghost-check ping — the daily nudge is now
+   reaches the candidate in the ghost-check ping — the daily nudge is now
    genuinely scoped to the untrackable remainder (verbal offers from a
    call, silent ghosting with no email trace) rather than everything,
    which was the original design intent noted in `cron/cron-jobs.md`
@@ -95,7 +95,7 @@ Runs as part of the daily ghost-check cron job (`cron/cron-jobs.md` job
 
 This runs read-only against the inbox (`envelope list` / `message
 read` / `message copy` only — no `message delete`, no `template send`
-in this skill's usage here) and never drafts a reply on Kenechukwu's behalf;
+in this skill's usage here) and never drafts a reply on the candidate's behalf;
 that stays entirely outside this skill's authority. Writes are limited to
 `applications` (step 4) and `email_insights` (step 3.5) — both are
 Hermes's own local DB, nothing goes back out to the inbox or the employer.
@@ -135,10 +135,10 @@ follows here. Nothing below assumes Tier 2 exists or has run.
    `skill_manage` tool with the `skills.write_approval` gate enabled**
    (see `security/security-setup.md` — note that gate is global, not
    scoped to this package) — the change gets staged under
-   `~/.hermes/pending/skills/` and Kenechukwu reviews and approves it before it
+   `~/.hermes/pending/skills/` and the candidate reviews and approves it before it
    takes effect. Self-improvement here means "propose a tested change,"
    not "silently rewrite the pipeline's logic." Log the proposal and
-   Kenechukwu's decision to `skill_self_edits` (see the SQL schema).
+   the candidate's decision to `skill_self_edits` (see the SQL schema).
 5. Deliver a weekly digest to Telegram: funnel counts, response/interview/
    offer rates, the correlation findings, any pending skill-edit
    proposals awaiting approval, and any `email_insights` rows (from step
@@ -164,7 +164,7 @@ follows here. Nothing below assumes Tier 2 exists or has run.
 
    **What counts as a clear miss**, stated tightly because the asymmetry
    is punitive (+0.05 helpful, −0.10 unhelpful — two bad ratings undo
-   four good ones): a fact is `unhelpful` only when Kenechukwu **edited it out**
+   four good ones): a fact is `unhelpful` only when the candidate **edited it out**
    of a draft, or when `08-application-qa` or `09-risk-tactics-gate`
    rejected the claim it supported. A rejection is not a miss. Most
    applications are rejected for reasons having nothing to do with which
@@ -206,7 +206,7 @@ say so rather than presenting a noisy percentage as a trend.
 
 ## What this skill does not do
 
-It does not change Kenechukwu's daily volume cap, does not change the
+It does not change the candidate's daily volume cap, does not change the
 approval requirement in `10-approval-and-submit`, and does not touch
 `shared/pipeline-rules.md` — those are outside its authority regardless
 of what the data seems to suggest. Self-improvement here is scoped to
@@ -230,7 +230,7 @@ skills.
 
 This skill does not use that path. Job 5 writes through `skill_manage`
 with `skills.write_approval`, which stages edits under
-`~/.hermes/pending/skills/` for Kenechukwu to approve — a consented, foreground
+`~/.hermes/pending/skills/` for the candidate to approve — a consented, foreground
 path that works on unadopted skills. So the package self-improves without
 ever entering the curator's candidate list, and therefore without
 exposure to the 90-day archival clock or to consolidation.
@@ -251,8 +251,8 @@ dismissed **permanently burns a slot** for something real.
 
 | Mechanism | Cadence | Owns | Never does |
 |---|---|---|---|
-| **Hermes background review** | After turns | Durable facts about Kenechukwu into memory; class-level techniques into skills | Anything about *this* pipeline's thresholds or correlations — it has no access to the applications DB |
-| **This skill (job 5)** | Weekly | Everything derived from outcome data: pitch selection, keyword weighting, calibration proposals, threshold tuning | Facts about Kenechukwu. Those are memory's, not a skill edit |
+| **Hermes background review** | After turns | Durable facts about the candidate into memory; class-level techniques into skills | Anything about *this* pipeline's thresholds or correlations — it has no access to the applications DB |
+| **This skill (job 5)** | Weekly | Everything derived from outcome data: pitch selection, keyword weighting, calibration proposals, threshold tuning | Facts about the candidate. Those are memory's, not a skill edit |
 | **Hermes curator** | Weekly, idle-triggered | Skill lifecycle — stale, archived, consolidated | Content. And nothing at all here unless skills are adopted, which `README.md` recommends against |
 | **`18-skill-composer`** | On demand | Authoring a new skill, or restructuring one, once a need is established | Detecting that need — see below |
 | **`cron/suggestions.py` `usage` source** | Continuous | Noticing a recurring ask and proposing an automation for it | Writing anything; it proposes and waits |
@@ -264,9 +264,9 @@ into a proposed job. Nothing in this package should poll for the same
 signal. `18-skill-composer` runs *when those fire*; it does not hunt.
 Job 16 dropped two passes on exactly this reasoning.
 
-**The boundary that actually matters.** Memory holds who Kenechukwu is and what
+**The boundary that actually matters.** Memory holds who the candidate is and what
 state his search is in. Skills hold how to do this class of task for him.
-When Kenechukwu corrects *how* something was done, the fix belongs in the skill
+When the candidate corrects *how* something was done, the fix belongs in the skill
 body — not only in memory, which is where it would otherwise land by
 default and quietly fail to change behaviour.
 

@@ -45,19 +45,19 @@ own careers page/engineering blog/hiring posts where scope 3 applies.
 - **Reportedly good/preferred answers or answer structures** — the
   *shape* of what worked (e.g. "candidates report structuring the system-
   design answer around trade-offs, not just a final design"), not a
-  specific person's specific verbatim answer presented as Kenechukwu's own
+  specific person's specific verbatim answer presented as the candidate's own
   material to recite.
 
 ## The rule that matters most here
 
 **A reported "preferred answer" is a structural cue, never a script.**
 This skill's whole job upstream of the brief (`13-interview-prep/
-SKILL.md` step 3) is mapping likely questions to Kenechukwu's *own* STAR-bank
+SKILL.md` step 3) is mapping likely questions to the candidate's *own* STAR-bank
 entries — this cache tells it which questions and what shape of answer
-tends to land, it never supplies the answer content itself. Handing Kenechukwu
+tends to land, it never supplies the answer content itself. Handing the candidate
 someone else's reported answer to recite would be a fidelity problem
 worse than anything `09-risk-tactics-gate` normally has to catch — it's
-not embellishing Kenechukwu's own background, it's rehearsing someone else's.
+not embellishing the candidate's own background, it's rehearsing someone else's.
 Same "never fabricate/never launder a finding into something it isn't"
 discipline the company-research skill already established, applied here
 to a different failure mode.

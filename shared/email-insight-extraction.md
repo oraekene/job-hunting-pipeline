@@ -1,6 +1,6 @@
 # Email Insight Extraction
 
-Origin: Kenechukwu's request that reading an email not stop at labeling it and
+Origin: the candidate's request that reading an email not stop at labeling it and
 updating the tracker — the body itself often carries something worth
 noting (an interviewer's name, a stated format for the call, a deadline,
 a specific piece of feedback) that should reach him and, later, feed
@@ -36,9 +36,9 @@ one, or several rows:
 - **`feedback`** — anything evaluative a human actually wrote, not
   auto-generated boilerplate: "the team felt your systems experience was
   strong but wanted more startup-pace examples."
-- **`deadline`** — a stated date/window Kenechukwu needs to act within
+- **`deadline`** — a stated date/window the candidate needs to act within
   (respond by, complete a task by, availability requested by).
-- **`action_item`** — something Kenechukwu needs to actually do (reply with
+- **`action_item`** — something the candidate needs to actually do (reply with
   availability, complete an assessment, send a reference).
 - **`sentiment_signal`** — a read on how warm/cold a reply is, when it's
   not a clean `response_type` classification on its own but is still
@@ -63,11 +63,11 @@ look thorough.
 
 ## Extraction rule: paraphrase, don't quote
 
-Write `detail_text` as one plain, Kenechukwu-readable sentence in your own
+Write `detail_text` as one plain, the candidate-readable sentence in your own
 words — "Interviewer is Sarah from the platform team; panel round,
 focused on system design" — not a copied block of the original email
 text. Two reasons, not one: it keeps the digest/tracker readable instead
-of pasting raw email fragments back at Kenechukwu, and it avoids the DB
+of pasting raw email fragments back at the candidate, and it avoids the DB
 accumulating verbatim third-party correspondence (a recruiter's own
 written words) beyond what's actually useful to retain.
 
@@ -77,7 +77,7 @@ written words) beyond what's actually useful to retain.
   `action_item` row gets included in the next Telegram digest/tracker
   notification (the cron digest already described in
   `01-job-discovery`'s step 7 and `11-analytics-and-learning`'s weekly
-  digest) — these are the categories where Kenechukwu missing it has a real
+  digest) — these are the categories where the candidate missing it has a real
   cost. `feedback` and `sentiment_signal` rows surface too, but batched
   rather than urgent.
 - **On demand**: "what's the latest on the Acme application" should pull
@@ -90,7 +90,7 @@ written words) beyond what's actually useful to retain.
 
 `12-company-research`'s own SKILL.md already names this seam: it
 explicitly doesn't do interviewer research or anything post-application,
-and flags that "if Kenechukwu later adds an interview-prep stage, this is the
+and flags that "if the candidate later adds an interview-prep stage, this is the
 stage where research pays off hardest." `email_insights` is the other
 half of that same seam — a future interview-prep stage's natural inputs
 are exactly `12-company-research`'s cached company research plus every

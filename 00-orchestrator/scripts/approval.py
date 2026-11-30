@@ -14,7 +14,7 @@ contract, not the channel.
         Any channel can carry this text.
 
     python 00-orchestrator/scripts/approval.py --record 233 --decision approve \
-        --by "Kenechukwu" [--note "overrides gate: on-site London accepted"]
+        --by "the candidate" [--note "overrides gate: on-site London accepted"]
         Write the decision. `approve` and `skip` are the only two values.
         `--by` is mandatory: an approval with no named human is not one.
 

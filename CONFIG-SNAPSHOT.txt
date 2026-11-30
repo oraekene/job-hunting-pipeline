@@ -6,7 +6,7 @@
 # boards.greenhouse.io/<slug>; a Lever company's is jobs.lever.co/<slug>.
 #
 # Keep the tag lists honest — tag by what the ROLE actually is, not by
-# what Kenechukwu would apply for. This bank has to generalize across the
+# what the candidate would apply for. This bank has to generalize across the
 # full diversity matrix, not just his own target roles (those are
 # already covered by shared/target-profile.yaml and 01-job-discovery).
 
@@ -247,19 +247,19 @@ jobs:
 # shared/dynamic-target-calibration.yaml — governs how strict/loose the
 # pipeline is about what counts as "worth staging," and how that
 # strictness is allowed to move over time.
-# Copy of template, seeded with confirmed values for Kenechukwu Oraelosi.
+# Copy of template, seeded with confirmed values for the candidate.
 
 calibration_mode: "hybrid"
-#   manual - only Kenechukwu's confirmed edits move anything. Nothing here changes on its own.
+#   manual - only the candidate's confirmed edits move anything. Nothing here changes on its own.
 #   auto   - system recalculates thresholds on schedule and applies directly, logged for audit.
 #   hybrid - (recommended) system recalculates on schedule, but every proposed
 #            change is staged into skill_self_edits — same pattern as
 #            11-analytics-and-learning's skill-edit proposals — and only takes
-#            effect once Kenechukwu approves. Auto's math, manual's control.
+#            effect once the candidate approves. Auto's math, manual's control.
 
 match_score:
   minimum: 65          # lowered from 70 because profile_stage is returning_after_gap
-                        # and Kenechukwu is targeting mid-level with openness to junior/entry.
+                        # and the candidate is targeting mid-level with openness to junior/entry.
   stretch:
     enabled: true
     floor: 50           # 50-65 = stretch band, flagged [STRETCH] for review
@@ -272,7 +272,7 @@ overqualification_tolerance: "balanced"
 employment_status: "between_roles"
   # unemployed | between_roles | returning_after_gap | freelance_between_contracts
   # | employed | unspecified
-  # Written by 16-career-pulse's periodic check-in, confirmed by Kenechukwu.
+  # Written by 16-career-pulse's periodic check-in, confirmed by the candidate.
   # Set to returning_after_gap per onboarding.
 
 status_changed_at: "2026-08-06T00:00:00Z"
@@ -300,7 +300,7 @@ auto_relax_schedule:
     overqualification_tolerance: "relaxed"
     also_widen_title_taxonomy_similarity_threshold: true
     note: "A year+ gap doesn't mean widen numeric gates further — it means
-      prompt Kenechukwu to re-examine profile currency (recent skills/projects,
+      prompt the candidate to re-examine profile currency (recent skills/projects,
       updated STAR bank). The profile, not the thresholds, is what ages."
 
 recalibration_log:
@@ -379,7 +379,7 @@ providers:
 
 # Tier 3 (paid, last-resort) budget — see 22-contact-enrichment/
 # SKILL.md's Part B. Zero by default: Tier 3 spend is opt-in, never
-# assumed. Raising this requires Kenechukwu's explicit confirmation, same as
+# assumed. Raising this requires the candidate's explicit confirmation, same as
 # any other confirmed pipeline-behavior setting (Rule 11's spirit,
 # applied to spend rather than templates).
 tier3_monthly_budget_usd: 0
@@ -6669,7 +6669,7 @@ sources:
 # Owned by 07-context-architect. Written together with USER.md from the
 # same confirmed interview. Do not hand-edit; re-run context-architect to update.
 #
-# Confirmed with Kenechukwu on 2026-11-26: $12,000 USD annual salary floor,
+# Confirmed with the candidate on 2026-11-26: $12,000 USD annual salary floor,
 # the existing sponsorship rule, and discovery of every title.
 
 seniority_band: "mid"
@@ -6780,7 +6780,7 @@ active_tier: starter
 
 tiers:
   starter:
-    daily_staging_cap: 15          # range Kenechukwu described: 10-20/day
+    daily_staging_cap: 15          # range the candidate described: 10-20/day
     description: "Default tier — enough volume for one person's active search."
 
   pro:
@@ -6789,7 +6789,7 @@ tiers:
 
   max:
     daily_staging_cap: 200
-    description: "Upper end Kenechukwu described. At this volume, Kenechukwu's own
+    description: "Upper end the candidate described. At this volume, the candidate's own
       approval throughput becomes the real bottleneck, not the pipeline —
       see approval_rate and approval_latency in weekly_metrics_snapshots.
       If this tier is ever offered externally, each customer still

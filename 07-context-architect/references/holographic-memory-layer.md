@@ -26,7 +26,7 @@ what makes them searchable, entity-linkable, and open to a consistency
 check the flat markdown file can't offer on its own.
 
 **Turn this on only if the STAR bank has grown past the size where
-Kenechukwu (or whoever's maintaining it) can reliably eyeball it for
+the candidate (or whoever's maintaining it) can reliably eyeball it for
 consistency.** For a small bank, reading the file is still faster and
 more reliable than any of this.
 
@@ -181,7 +181,7 @@ Quantification gate):
    through the tool interface, and doesn't need to: the finding stands
    regardless, since even the lower threshold I tested directly still
    missed it.
-5. If step 3 or step 4 surfaces a genuine conflict, resolve it with Kenechukwu
+5. If step 3 or step 4 surfaces a genuine conflict, resolve it with the candidate
    the same way any STAR-bank inconsistency gets resolved — the
    markdown file is still the fix of record. Then reconcile the
    fact-store side: `fact_store(action="update", fact_id=..., ...)` or
@@ -214,7 +214,7 @@ the real choice is between recording it and throwing it away.
 `11-analytics-and-learning` step 6 owns the call, batched per cycle. The
 grading rule lives there and is deliberately conservative about
 `unhelpful`, because the feedback is asymmetric (+0.05 vs −0.10): only a
-fact Kenechukwu edited out, or one whose claim `08-application-qa` or
+fact the candidate edited out, or one whose claim `08-application-qa` or
 `09-risk-tactics-gate` rejected, counts against it. A rejected
 application does not — most rejections have nothing to do with which
 story was chosen, and rating on outcome alone would walk the entire bank
@@ -229,7 +229,7 @@ preference and it should be a decision, not a default nobody revisited.
 
 Rule 5 (`shared/pipeline-rules.md`) still applies exactly as written —
 `07-context-architect` is the only skill that writes here, same as
-`MEMORY.md`/`USER.md`/the STAR bank, and only after Kenechukwu has confirmed
+`MEMORY.md`/`USER.md`/the STAR bank, and only after the candidate has confirmed
 the underlying fact. This layer is a different *storage location* for
 facts context-architect already had authority to write, not a new
 write-path for anyone else.

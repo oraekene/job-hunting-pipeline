@@ -6,7 +6,7 @@ title-taxonomy.md for the full design reasoning; this is the
 implementation of the four stages described there.
 
 WHERE TO RUN THIS: same constraint as question_bank_crawler.py — an
-environment with open internet access (Hermes box or Kenechukwu's laptop), not
+environment with open internet access (Hermes box or the candidate's laptop), not
 a sandboxed chat tool. `build-core` and `enrich` both make outbound HTTP
 calls this script cannot make from inside a restricted tool sandbox.
 
@@ -175,7 +175,7 @@ def fetch_adzuna(query: str, country: str, app_id: str, app_key: str, results: i
 
 def _relevant_occupations(core_path: Path, target_profile_path: Path) -> set:
     """Filter to occupations worth crawling right now — same 'don't
-    enrich wildly outside Kenechukwu's domain' discipline title-taxonomy.md
+    enrich wildly outside the candidate's domain' discipline title-taxonomy.md
     describes. Matches on simple substring overlap between the target
     profile's title_variants and each occupation's title/alternate
     titles; a rough filter is fine here since it only controls crawl

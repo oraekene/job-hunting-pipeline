@@ -24,7 +24,7 @@ new caution, it's a hard mechanical fact: leaf subagents cannot call
 `send_message` (confirmed in `user-guide/features/delegation.md`'s
 "Key Properties" list — `delegate_task`, `clarify`, `memory`,
 `send_message`, `cronjob` are all blocked for leaf children). A child
-that finished building a package has no way to actually tell Kenechukwu about
+that finished building a package has no way to actually tell the candidate about
 it. That's the reason the status flow below exists.
 
 ## The one thing I could not fully verify
@@ -135,7 +135,7 @@ Company research cache, if present: <excerpt from shared/company_research_cache/
 When 09-risk-tactics-gate passes (or the posting fails and needs to stay
 at 'building' with a logged reason — do NOT silently mark a failed
 build as staged), write status='staged' directly to this posting's row
-in shared/applications.db. Do not attempt to message Kenechukwu — you cannot,
+in shared/applications.db. Do not attempt to message the candidate — you cannot,
 and you shouldn't try. Your final summary should state clearly whether
 the posting reached 'staged' or failed, and why.
 
@@ -174,13 +174,13 @@ tick, unconditionally, before touching anything new:
 
 1. Any posting at `status='staged'` — run `10-approval-and-submit`'s
    ping step for it now. This is what actually gets a completed,
-   delegated build in front of Kenechukwu; nothing else does, since the child
+   delegated build in front of the candidate; nothing else does, since the child
    that built it couldn't message him itself.
 2. Any posting at `status='building'` or `status='staged'` for **longer
    than one full sweep cycle plus a safety margin** (roughly 7 hours,
    given the ~3.5-hour default cadence between ticks — long enough that
    "it'll get picked up next tick" isn't a plausible explanation
-   anymore) — surface this to Kenechukwu as a stuck-batch warning rather than
+   anymore) — surface this to the candidate as a stuck-batch warning rather than
    silently retrying or silently ignoring it. This is the actual safety
    net for the async-timing question above: whether the ambiguity
    resolves as "same-turn" or "later message," a genuinely dropped or
@@ -226,7 +226,7 @@ tick, unconditionally, before touching anything new:
      `<build_artifacts_path>.failed-{n}/` first. **A retry restarts at
      stage 2**, never mid-pipeline — resuming from the failed stage means
      trusting artifacts produced by a run that demonstrably failed.
-   - `build_attempts >= 3`: leave it at `failed`, surface it to Kenechukwu
+   - `build_attempts >= 3`: leave it at `failed`, surface it to the candidate
      **once** with the reason, and never retry it again. Three failures
      is information about the posting or the pipeline, and a fourth
      attempt is not the response to it.

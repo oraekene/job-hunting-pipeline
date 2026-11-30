@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """16-career-pulse: journal check-in.
 
-Sends a low-key rotation prompt to Kenechukwu via Telegram, then polls the
+Sends a low-key rotation prompt to the candidate via Telegram, then polls the
 gateway's message store (state.db) for his reply.  When a reply lands, the
 raw text is written to career_journal and candidate facts are flagged for
 07-context-architect.
@@ -93,7 +93,7 @@ def current_max_msg_id(db, session_id):
 
 
 def wait_for_reply(db, session_key, baseline_id, timeout):
-    """Poll state.db messages table for a new user message from Kenechukwu."""
+    """Poll state.db messages table for a new user message from the candidate."""
     conn = sqlite3.connect(db)
     conn.row_factory = sqlite3.Row
     deadline = time.time() + timeout

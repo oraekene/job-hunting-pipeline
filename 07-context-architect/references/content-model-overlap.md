@@ -1,6 +1,6 @@
 # Content Model Overlap — a real transferable-skills matching engine
 
-Answers Kenechukwu's direct question for `19-career-path-planner` mode (c):
+Answers the candidate's direct question for `19-career-path-planner` mode (c):
 **does a complete transferable-skills matching system already exist in
 this pipeline?** No — and it's worth being precise about why, because
 the honest answer isn't "nothing exists," it's "something exists and
@@ -15,7 +15,7 @@ tool for mode (b) — but look at how it's actually built: each
 occupation's `tasks`/`knowledge`/`skills`/`abilities` fields are
 **free-text lists, concatenated into one blob and embedded as a single
 vector** (that file's own words: "concatenate tasks + knowledge +
-skills + abilities into one text blob per occupation"). Kenechukwu's side
+skills + abilities into one text blob per occupation"). the candidate's side
 works the same way — one embedding built from the whole of
 `domain-knowledge.md` + the STAR bank + his resume. Matching is then
 whole-vector cosine similarity.
@@ -27,7 +27,7 @@ context — scoring far apart on whole-blob similarity — while still
 overlapping heavily on three or four *specific* skills or abilities
 that would transfer perfectly well. Whole-text embedding similarity
 structurally can't surface that case, because the signal gets diluted
-into an aggregate. Adding a seniority tag to this query, as Kenechukwu
+into an aggregate. Adding a seniority tag to this query, as the candidate
 suggested might already be all that's needed, would filter the *wrong*
 candidate set by seniority — it wouldn't fix the underlying reason mode
 (c) needs a different mechanism in the first place.
@@ -64,9 +64,9 @@ content_model:
   # importance, level} shape
 ```
 
-## Building Kenechukwu's own Content Model vector — derived, not a new interview
+## Building the candidate's own Content Model vector — derived, not a new interview
 
-The important design choice: **this doesn't require interviewing Kenechukwu
+The important design choice: **this doesn't require interviewing the candidate
 about 120 abstract elements he's never heard of.** He's already
 answered the questions that matter — `domain-knowledge.md` and the STAR
 bank already hold evidence-cited, confirmed proficiency claims. This
@@ -98,7 +98,7 @@ than what mode (b)'s embedding query needs, and a clean `execute_code`
 job per `hermes-capability-audit.md`'s rule of thumb (mechanical,
 deterministic work belongs there, not in a reasoning turn):
 
-- `transferable_skill_score` = weighted overlap between Kenechukwu's rated
+- `transferable_skill_score` = weighted overlap between the candidate's rated
   elements and a candidate occupation's rated elements, restricted to
   elements both sides actually have a rating for (no invented overlap
   on elements neither side evidences).

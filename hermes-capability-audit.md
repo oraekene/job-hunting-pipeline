@@ -1,6 +1,6 @@
 # Hermes Agent Capability Audit — what else could help, across the whole tool
 
-Kenechukwu asked me to actually go read Hermes's own documentation rather than
+the candidate asked me to actually go read Hermes's own documentation rather than
 work from what this pipeline had already touched on in passing (mostly
 subagents, cron, and voice, each mentioned once for a specific feature).
 This is that pass, done properly, mapped against every stage of the
@@ -67,7 +67,7 @@ isn't a useful list.
 | `01-job-discovery` | Subagent delegation | Scanning N sources (boards, APIs, `social_listening` platforms) is currently implied sequential. One subagent per source, run concurrently, cuts wall-clock time on a full discovery pass with no change to what gets found. |
 | `02-jd-parser` | `execute_code` | Structured field extraction from a JD is closer to parsing than judgment once the JD text is in hand — worth checking whether the mechanical parts (pulling out salary figures, location, req IDs) are being done as full LLM reasoning turns when a scripted extraction would be faster and more consistent. |
 | `03-resume-match` | `execute_code` | The scoring *math* itself (and, per this audit, the new `title_delta`/`comp_delta` overqualification calculations) is deterministic arithmetic once the inputs are known — a natural `execute_code` job, not a reasoning job, and more auditable as a script than as an LLM doing mental math. |
-| `07-context-architect` Phase 1.5 | `execute_code` | Embedding-similarity search over ~50k title records is vector math — the LLM's job is deciding what to do with the ranked results (which to propose, how to explain them to Kenechukwu), not computing cosine similarity itself. |
+| `07-context-architect` Phase 1.5 | `execute_code` | Embedding-similarity search over ~50k title records is vector math — the LLM's job is deciding what to do with the ranked results (which to propose, how to explain them to the candidate), not computing cosine similarity itself. |
 | `09-risk-tactics-gate` | Subagent delegation | On a batch-application day, the fidelity check for each application is an independent, narrowly-scoped task — parallelizable the same way `12-company-research` targets are, rather than gating applications one at a time. |
 | `10-approval-and-submit` | Checkpoints | Currently unused anywhere in this pipeline. Worth adopting deliberately: if a form-fill run corrupts a generated resume file or partially writes something mid-submission, `/rollback` is a real, already-built safety net rather than something this pipeline would need to invent. |
 | `11-analytics-and-learning` | Native self-improvement + `execute_code` | The `skill_self_edits` pattern this pipeline leans on repeatedly (calibration recalibration, pitch-catalog tuning, query tuning) isn't a pattern invented for job-hunting — it's Hermes's own background self-improvement mechanism, pointed at this domain. The actual correlation math behind it (tactic-vs-outcome, catalog-entry-vs-reply-rate) belongs in `execute_code`, not eyeballed by an LLM turn. |

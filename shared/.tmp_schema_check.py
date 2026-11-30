@@ -1,5 +1,5 @@
 import sqlite3, os, json
-DB = "C:/Users/rotim/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
+DB = "C:$HOME/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
 con = sqlite3.connect(DB)
 con.row_factory = sqlite3.Row
 

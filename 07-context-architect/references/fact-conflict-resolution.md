@@ -17,7 +17,7 @@ That mattered because the pipeline's memory is append-only by design and
 correctly so — `07-context-architect`'s Rule 5 discipline means facts are
 added on confirmation and nothing silently overwrites. The cost of
 append-only is that a superseded fact and a current fact sit side by side
-looking identical. Kenechukwu's salary floor from eighteen months ago and his
+looking identical. the candidate's salary floor from eighteen months ago and his
 salary floor from last week are both true statements that were confirmed;
 only one of them is true now.
 
@@ -38,8 +38,8 @@ problem using a field that already exists and is already written.
 
 Three parts worth stating precisely:
 
-- **Same entity, same attribute.** "Kenechukwu's salary floor" is an attribute.
-  "Kenechukwu wants to work in fintech" and "Kenechukwu wants to work in climate
+- **Same entity, same attribute.** "the candidate's salary floor" is an attribute.
+  "the candidate wants to work in fintech" and "the candidate wants to work in climate
   tech" are *not* a conflict — a person can want both, and treating
   preferences as single-valued is how a system talks itself into deleting
   true things. Conflict detection applies to attributes the schema treats
@@ -49,7 +49,7 @@ Three parts worth stating precisely:
   It stays queryable, because "what did I think my floor was last year"
   is a real question and because a wrong supersession has to be
   recoverable.
-- **Confirmation, not observation.** `last_confirmed_at` moves when Kenechukwu
+- **Confirmation, not observation.** `last_confirmed_at` moves when the candidate
   confirms a fact, not when the pipeline reads or re-derives it. A fact
   the system re-inferred from the same stale source is not fresher for
   having been looked at again.
@@ -57,7 +57,7 @@ Three parts worth stating precisely:
 ### Ties and near-ties
 
 Equal timestamps, or two confirmations inside the same session: **do not
-resolve automatically.** Surface both to Kenechukwu and ask. This is rare
+resolve automatically.** Surface both to the candidate and ask. This is rare
 enough that asking costs nothing, and a coin-flip between two facts he
 confirmed minutes apart is a coin-flip on which one he meant.
 
@@ -79,7 +79,7 @@ Every fact carries `volatility`:
 
 `durable` facts are the majority of the STAR bank and most of the resume
 base. They do not need aging and should not get it — a 2019 project
-shipped in 2019 forever, and a system that asks Kenechukwu to reconfirm his
+shipped in 2019 forever, and a system that asks the candidate to reconfirm his
 degree annually will train him to click through confirmations without
 reading them, which costs more than it buys.
 
@@ -96,7 +96,7 @@ fact_aging:
 
 `stale_action: flag` is the default deliberately. `suppress` — dropping
 stale facts from reads — is tempting and wrong: a stale fact is usually
-*mostly* right, and silently withholding Kenechukwu's salary floor because it
+*mostly* right, and silently withholding the candidate's salary floor because it
 was confirmed thirteen months ago degrades every downstream decision to
 protect against a smaller error. Flagging tells the truth, which is that
 the fact is probably still good and nobody has checked.
@@ -108,12 +108,12 @@ When a `volatile` fact past its interval is read:
 - It is still returned. It is the best available answer.
 - It is tagged `[LAST CONFIRMED: 2025-03-14 — 16 months ago]` at the
   point of use.
-- If it is load-bearing for a decision Kenechukwu is being asked to make now —
+- If it is load-bearing for a decision the candidate is being asked to make now —
   a salary floor in an offer comparison, visa status in a risk-gate pass
   — that decision includes a one-line reconfirmation prompt.
 
 The label matters more than the prompt. A visible timestamp on a fact
-that turns out to be wrong lets Kenechukwu catch it in the moment; a silent
+that turns out to be wrong lets the candidate catch it in the moment; a silent
 one does not.
 
 ## Rule 4 — Urgency is derived, never stored
@@ -190,7 +190,7 @@ clean is the better trade here, and the drift is detectable.
   That is what a human reading two facts side by side is for, and the
   package is honest elsewhere that this remains the primary mechanism.
 - **It does not reconfirm anything automatically.** Every reconfirmation
-  is a question to Kenechukwu under Rule 5. A system that refreshed its own
+  is a question to the candidate under Rule 5. A system that refreshed its own
   timestamps would be recording that it had checked, not that he had.
 - **It does not make old facts wrong.** The single most likely misuse of
   this machinery is treating `stale` as `false`. A twelve-month-old

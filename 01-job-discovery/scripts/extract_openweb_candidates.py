@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-SKILL_ROOT = Path("C:/Users/rotim/AppData/Local/hermes/skills/job-hunting")
+SKILL_ROOT = Path("C:$HOME/AppData/Local/hermes/skills/job-hunting")
 DB_PATH = SKILL_ROOT / "shared" / "applications.db"
 
 headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.6; Win64; x64) AppleWebKit/537.36'}

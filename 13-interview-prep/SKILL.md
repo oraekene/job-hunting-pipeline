@@ -33,13 +33,13 @@ skill.
 
 1. **Build** (Part 1 + Part 2) — assembling the brief and creating
    flashcards. This can run unattended, triggered by cron. Nothing here
-   needs Kenechukwu present.
+   needs the candidate present.
 2. **Study** (Part 3) — an actual practice session, question-by-question,
-   graded on Kenechukwu's free-text answers. This is `memento-flashcards`'
+   graded on the candidate's free-text answers. This is `memento-flashcards`'
    own interaction model and it is **inherently live** — it cannot run
-   from a cron job, because it needs Kenechukwu's answer before it can grade
+   from a cron job, because it needs the candidate's answer before it can grade
    it and move to the next question. Never attempt to "batch" a study
-   session or simulate Kenechukwu's answers to pre-fill the review.
+   session or simulate the candidate's answers to pre-fill the review.
 
 Getting this boundary right matters the same way it mattered for
 `10-approval-and-submit`'s delegate_task boundary — a build step that
@@ -68,7 +68,7 @@ grading itself.
 ## Part 1 — Build the prep brief
 
 Inputs, all already sitting in the pipeline's own data — this stage
-originates nothing new about Kenechukwu's career, it assembles what's already
+originates nothing new about the candidate's career, it assembles what's already
 there:
 
 - `12-company-research`'s cache for this employer (`shared/
@@ -78,11 +78,11 @@ there:
 - Every `email_insights` row for this `application_id` with `category
   IN ('interview_detail', 'feedback')` — interviewer name(s), stated
   format, focus areas, round number, platform, anything a human already
-  told Kenechukwu in writing.
+  told the candidate in writing.
 - `09-risk-tactics-gate`'s change-log for the actual package sent for
   this application — what claims were made, which tactics were applied
   (exact-phrase mirrors, a title match, anything `[UNVERIFIED]`). An
-  interviewer can ask about anything on the resume Kenechukwu actually sent;
+  interviewer can ask about anything on the resume the candidate actually sent;
   he should walk in knowing exactly what that was, not re-reading his
   own resume cold.
 - `02-jd-parser`'s original structured JD analysis for this
@@ -129,7 +129,7 @@ flag-it-for-the-human principle Rule 2 applies elsewhere.
 ### Interviewer research — new, and deliberately scoped
 
 If an interviewer's full name is known (from an `email_insights`
-`interview_detail` row — the interviewer gave Kenechukwu their own name in a
+`interview_detail` row — the interviewer gave the candidate their own name in a
 professional context), look up their **public professional
 information only**: their role and background as they present it
 professionally (LinkedIn-style bio, the company's own team/bio page,
@@ -202,7 +202,7 @@ interview, not a re-paste of the whole JD analysis]
 
 ## What you actually claimed (from the risk-tactics gate change-log)
 [every applied tactic on the sent package — exact phrases mirrored,
-any title match, anything flagged UNVERIFIED — Kenechukwu should be ready to
+any title match, anything flagged UNVERIFIED — the candidate should be ready to
 speak to every one of these, not surprised by a question about them]
 
 ## What's already known about this interview (from email)
@@ -234,7 +234,7 @@ Flashcard deck: "Interview - {Company} - {Role} - {application_id}"
 {application_id}` — the application id keeps two applications to the
 same company from colliding, and makes `delete-collection` a clean way
 to retire a deck once the process for that specific application ends
-(offer, rejection, or Kenechukwu says he's done with it — never delete
+(offer, rejection, or the candidate says he's done with it — never delete
 automatically).
 
 **What becomes a card** — three categories, not an undifferentiated
@@ -246,10 +246,10 @@ dump of everything available:
    subset relevant to this role/company — same relevance filtering
    `07-context-architect/references/gap-analysis-engine.md` already
    applies, reused here rather than re-derived. Card front: the
-   question as asked (`qb_XXXX`'s text). Card back: Kenechukwu's own
+   question as asked (`qb_XXXX`'s text). Card back: the candidate's own
    confirmed answer (the matching variant if one exists, e.g. company-
    stage-matched; the general answer otherwise). If `shared/
-   question_bank.yaml` doesn't exist yet (Kenechukwu hasn't run the one-time
+   question_bank.yaml` doesn't exist yet (the candidate hasn't run the one-time
    crawler setup — see `07-context-architect/references/HOW-TO-RUN.md`),
    skip this category and say so in the brief rather than erroring. If
    the Holographic memory layer is configured (optional — see
@@ -260,13 +260,13 @@ dump of everything available:
 2. **Company facts.** 2–4 cards built from the company-research cache —
    "What does {Company} do, in one sentence?", "What's {Company}'s
    stage/size signal?", pulling the answer straight from the cache file
-   so Kenechukwu isn't caught blank on something already sitting in the
+   so the candidate isn't caught blank on something already sitting in the
    pipeline's own data.
 3. **Claims-verification cards.** One card per tactic in the
    risk-tactics-gate change-log for this application — front: "What did
    you claim about X on this resume?", back: the exact phrase/title
    used plus the evidence it was backed by (or the `[UNVERIFIED]` note
-   if it wasn't). This is the category that exists specifically so Kenechukwu
+   if it wasn't). This is the category that exists specifically so the candidate
    never gets asked "tell me more about X" on a claim he doesn't
    immediately recognize as his own.
 
@@ -275,7 +275,7 @@ dump of everything available:
 ```bash
 python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/memento_cards.py add \
   --question "Why do you want to work here?" \
-  --answer "<Kenechukwu's confirmed answer, or the relevant variant>" \
+  --answer "<the candidate's confirmed answer, or the relevant variant>" \
   --collection "Interview - Acme - Product Manager - 42"
 ```
 
@@ -296,10 +296,10 @@ python3 ~/.hermes/skills/productivity/memento-flashcards/scripts/memento_cards.p
   --collection "Interview - Acme - Product Manager - 42"
 ```
 
-Then the exact question → wait for free-text answer → grade → tell Kenechukwu
+Then the exact question → wait for free-text answer → grade → tell the candidate
 the correct answer and how he did → rate the card → next question loop
 that skill's own `SKILL.md` specifies. This skill does not reimplement
-that flow or shortcut any step (skipping the "tell Kenechukwu the correct
+that flow or shortcut any step (skipping the "tell the candidate the correct
 answer" step, for instance, is explicitly called out as never-skip in
 that skill's own docs). If no cards are due (everything's been reviewed
 recently per the spaced-repetition schedule), say so and offer to review
@@ -314,7 +314,7 @@ useful thing prep can find, and it was the one thing prep did nothing
 with.
 
 Route it to `07-context-architect` as an elicitation request. **Not** to
-be answered for Kenechukwu — that is the fabrication line and it does not move.
+be answered for the candidate — that is the fabrication line and it does not move.
 What gets supplied is *structure*, and the structure is public knowledge
 about how such questions are assessed, not content about his life:
 
@@ -335,21 +335,21 @@ about how such questions are assessed, not content about his life:
 
 Three rules keep this on the right side of the line:
 
-- **Candidates come from Kenechukwu's own records** — the journal, the career
+- **Candidates come from the candidate's own records** — the journal, the career
   timeline, the STAR bank's existing entries — never invented and never
   drawn from the intel scrub's reported "preferred answers". The scrub
   says what other candidates reportedly said; that is other people's
   material.
 - **Structure is not content.** "This question is testing whether you can
   disagree without escalating" is an observation about the question.
-  "You handled that well" is a claim about Kenechukwu, and only he can make it.
+  "You handled that well" is a claim about the candidate, and only he can make it.
 - **A confirmed answer becomes a STAR entry** through
   `07-context-architect`'s normal Rule 5 write path, which means it is
   available to every future application rather than just this interview.
   This is the payoff: an unanswerable question is a permanent gap in the
   bank, and closing it once closes it for good.
 
-If Kenechukwu says neither candidate fits and nothing else comes to mind, record
+If the candidate says neither candidate fits and nothing else comes to mind, record
 that honestly — the gap is real, and going into the interview knowing
 which question you have no answer for is materially better than being
 surprised by it. Do not keep pushing for a story that is not there.
@@ -360,7 +360,7 @@ Two things, not one:
 
 - **Log the outcome and the debrief.** The schema's existing outcome
   fields (`second_round_at`, `final_round_at`, etc.) plus a new
-  `interview_debrief` entry capturing Kenechukwu's own read of how it went —
+  `interview_debrief` entry capturing the candidate's own read of how it went —
   the kind of detail the README's cross-session-recall section flags as
   easy to lose when it is only ever said in passing.
 - **Draft a thank-you note** using
@@ -385,7 +385,7 @@ Two things, not one:
   is consent-first, caps pending proposals at 5, and latches dismissals
   by `dedup_key`. Nothing here is ever auto-scheduled — this job, and the
   discovery/sweep/weekly-review blueprints alongside it, all wait in
-  `/suggestions` until Kenechukwu accepts them.
+  `/suggestions` until the candidate accepts them.
 
   Worth stating precisely rather than loosely, because the loose version
   causes a specific failure: a user who believes four jobs are already
@@ -396,21 +396,21 @@ Two things, not one:
 
 The gap between *can recall the story* and *can hold the story up under
 pressure* is exactly what a real interview tests, and Parts 3 and 3b test
-only the first. A flashcard session confirms Kenechukwu knows his material. It
+only the first. A flashcard session confirms the candidate knows his material. It
 cannot tell him what happens when an interviewer says "that sounds like
 your team's win, not yours" and waits.
 
-Opt-in per session, never the default, never scheduled. Kenechukwu asks for it.
+Opt-in per session, never the default, never scheduled. the candidate asks for it.
 
 **How it runs.** Same voice-first interaction as Part 3
-(`voice-interview-mode.md`). Kenechukwu gives a STAR answer; the drill responds
+(`voice-interview-mode.md`). the candidate gives a STAR answer; the drill responds
 as a sceptical interviewer would, then follows the thread:
 
 - **Attribution pressure** — "what did *you* do, specifically, as opposed
   to the team?" The single most common real follow-up and the one most
   STAR answers are weakest against.
 - **Number pressure** — "where does 40% come from? Measured against
-  what baseline, over what period?" Directly useful: a number Kenechukwu can't
+  what baseline, over what period?" Directly useful: a number the candidate can't
   source is one `09-risk-tactics-gate` should have caught, and this finds
   the survivors.
 - **Counterfactual** — "what would have happened if you'd done nothing?"
@@ -428,7 +428,7 @@ as a sceptical interviewer would, then follows the thread:
    rudeness teaches nothing about the answers and just feels bad.
 2. **Never against protected characteristics or personal circumstances.**
    Real interviewers occasionally ask illegal questions; simulating them
-   is not preparation, it is rehearsing a bad afternoon. If Kenechukwu
+   is not preparation, it is rehearsing a bad afternoon. If the candidate
    specifically wants to practise *deflecting* one, that is a different,
    narrower request he has to make explicitly.
 3. **Three follow-ups maximum per story**, then stop and debrief. The
@@ -437,13 +437,13 @@ as a sceptical interviewer would, then follows the thread:
    which need a number, which need the "I" separated from the "we". Those
    route back to `07-context-architect` as story revisions under Rule 5 —
    this skill still originates nothing.
-5. **Read the room.** If Kenechukwu is prepping for something tomorrow and the
+5. **Read the room.** If the candidate is prepping for something tomorrow and the
    drill is going badly, say so plainly and stop. Shaking someone's
    confidence the night before an interview is a real cost and the drill
    is not worth it.
 6. **Never from cron.** Same rule as Part 3, for stronger reasons.
 
-**Where it gets its material.** Kenechukwu's own STAR bank, plus
+**Where it gets its material.** the candidate's own STAR bank, plus
 `references/interview-intel-research.md`'s scrub where the target
 employer is known to interview a particular way. A company reported to
 press hard on metrics gets a drill weighted toward number pressure.
@@ -452,11 +452,11 @@ press hard on metrics gets a drill weighted toward number pressure.
 
 Doesn't originate new STAR stories or career facts (that's still
 `07-context-architect`'s job alone, per Rule 5 — if a study session
-surfaces that Kenechukwu wants a genuinely new story on record, route back to
+surfaces that the candidate wants a genuinely new story on record, route back to
 that skill, don't improvise one here). Doesn't research anything beyond
 public, professional-context information about an interviewer. Doesn't
 run a live study session from cron, ever. Doesn't delete a flashcard
-collection automatically — that's Kenechukwu's call, once he's actually done
+collection automatically — that's the candidate's call, once he's actually done
 with a given application's process.
 
 On interviewer research specifically, the boundary is worth stating in

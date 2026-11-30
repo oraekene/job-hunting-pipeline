@@ -187,7 +187,7 @@ The rules:
    `build_artifacts_path` + `.failed-{n}/` rather than being deleted —
    they are the best available evidence of what went wrong.
 2. **Three attempts, then stop.** At `build_attempts >= 3` the row stays
-   `failed` and is surfaced to Kenechukwu once, with the reason. It is not
+   `failed` and is surfaced to the candidate once, with the reason. It is not
    retried again on any later tick. A posting failing three times is a
    signal about the posting or the pipeline, and burning tokens on a
    fourth attempt is not the response to it.
@@ -351,7 +351,7 @@ problem the hook is only masking.
 ## Syncthing and synced folders — read this before enabling WAL
 
 **This is the one item here that can destroy data rather than merely
-fail a write, and it applies to Kenechukwu's setup specifically.**
+fail a write, and it applies to the candidate's setup specifically.**
 
 WAL mode creates two sidecar files next to the database:
 `applications.db-wal` (committed transactions not yet checkpointed) and
@@ -416,7 +416,7 @@ operational surface bought to solve a problem the design does not have.
 
 **The case that is real, and is not about concurrency: replication.** A
 Hermes agent on a cloud host with a laptop kept in sync is a normal and
-sensible setup — it is how Kenechukwu's own environment is arranged, with
+sensible setup — it is how the candidate's own environment is arranged, with
 Syncthing between the two. The pull toward "make the DB work across
 machines" comes from wanting the *data* in both places, not from wanting
 concurrent writes.

@@ -15,7 +15,7 @@ exactly as if this file didn't exist.
 
 Sites and repos that specifically exist to collate "how people get
 from A to B" content — structured or narrative. Named explicitly
-because Kenechukwu asked for them by name, but treated as a **category to
+because the candidate asked for them by name, but treated as a **category to
 keep discovering**, not a fixed list:
 
 - Teal HQ's career paths (`tealhq.com/career-paths/`)
@@ -47,7 +47,7 @@ already established — reused directly, not reinvented:
 
 ## What to extract — a fixed checklist, not a vague scrub
 
-Six categories, matching exactly what Kenechukwu asked for, so extraction is
+Six categories, matching exactly what the candidate asked for, so extraction is
 systematic rather than whatever happens to be easy to find:
 
 1. **Certifications** obtained, by name, where specific ones are named

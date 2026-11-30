@@ -1,5 +1,5 @@
 #!/bin/bash
-DB="C:/Users/rotim/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
+DB="C:$HOME/AppData/Local/hermes/skills/job-hunting/shared/applications.db"
 
 echo "===== COLUMNS in applications ====="
 sqlite3 "$DB" "PRAGMA table_info(applications);" 2>&1

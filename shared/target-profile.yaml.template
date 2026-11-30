@@ -37,7 +37,7 @@ companies_exclude: []
 #   strict     - (default) unsupported claims are stripped/weakened, gap logged
 #   balanced   - unsupported claims still applied, flagged [UNVERIFIED] and
 #                held for review before 10-approval-and-submit shows the
-#                package to Kenechukwu
+#                package to the candidate
 #   embellish  - unsupported claims applied and logged [UNVERIFIED] for the
 #                audit trail, but not held up as a separate approval-time flag
 # Confirmed the same way as every other field here — never hand-edit.
@@ -60,7 +60,7 @@ discovery_mode: "poll_only"
 # title expansion" sub-step (07-context-architect/references/title-taxonomy.md)
 # proposes entries with source: taxonomy_suggested; only source: held or
 # source: applied are auto-suggested from resume/application history.
-# Whatever the source, nothing here is written without Kenechukwu confirming it
+# Whatever the source, nothing here is written without the candidate confirming it
 # (same Phase 0 discipline as every other field on this page). Only the
 # `title` string is what 01-job-discovery actually matches against —
 # source/confidence/rationale are for your own audit trail, not consumed

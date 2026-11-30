@@ -2,7 +2,7 @@
 --
 -- 23-portfolio-onepager's content selection lives in
 -- shared/portfolio-manifest.yaml, which is right: it is configuration
--- Kenechukwu edits and reads. What does NOT belong in a YAML file is the
+-- the candidate edits and reads. What does NOT belong in a YAML file is the
 -- time-series — every link check, every publish, every variant's history
 -- — because that grows without bound and nobody wants it in a file they
 -- open to change an ordering.
@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS portfolio_artifacts (
       -- A link can resolve and still prove nothing. A repo whose README
       -- does not say what the thing is, or a notebook with cleared
       -- outputs that opens as a wall of code, is a link the reader
-      -- closes. Flagged, never auto-fixed — fixing it is real work Kenechukwu
+      -- closes. Flagged, never auto-fixed — fixing it is real work the candidate
       -- has to do.
 
   added_at          TEXT NOT NULL DEFAULT (datetime('now')),
@@ -101,7 +101,7 @@ CREATE TABLE IF NOT EXISTS portfolio_publishes (
   item_ids          TEXT,      -- JSON array, the ordered selection as published
   gate_passed_at    TEXT,      -- 09-risk-tactics-gate over the page content
   dead_links_at_publish INTEGER NOT NULL DEFAULT 0,
-      -- Should be 0. A failing link blocks the publish until Kenechukwu decides,
+      -- Should be 0. A failing link blocks the publish until the candidate decides,
       -- so a non-zero value here means he decided to ship anyway — which is
       -- his call, and worth having on the record.
   unpublished_at    TEXT,

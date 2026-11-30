@@ -17,7 +17,7 @@ metadata:
 
 ## When this skill applies
 
-Use when Kenechukwu wants a single public page representing his work — for a
+Use when the candidate wants a single public page representing his work — for a
 link in an application, a cold-outreach signature, a social profile, or
 because a role explicitly asks for a portfolio. Triggers: "I need a
 portfolio page," "what do I link to when they ask for work samples,"
@@ -38,7 +38,7 @@ already confirmed under Rule 5. The STAR bank has the stories, the
 quantification gate has the numbers, `09-risk-tactics-gate` has the
 claim-verification pass, `21-output-templates` has the structure system,
 and `17-cold-prospecting` already wants something to link to. Not
-building it means Kenechukwu assembles by hand, from a corpus this pipeline
+building it means the candidate assembles by hand, from a corpus this pipeline
 maintains, the one artifact that is *most* reusable across applications.
 
 The case against, and why it shapes the scope: a portfolio is a design
@@ -49,7 +49,7 @@ pipeline.
 
 So the scope is deliberately narrow: **one page, generated from confirmed
 memory, published as static HTML, versioned per target role.** No CMS, no
-multi-page site, no theme system, no visitor analytics. If Kenechukwu wants a
+multi-page site, no theme system, no visitor analytics. If the candidate wants a
 real personal site, this produces a good starting file and he takes it
 elsewhere — and this skill should say so plainly rather than growing
 toward it.
@@ -98,7 +98,7 @@ enforces this (see "Artifact links" below).
 **The current-employer consideration.** A CV goes to one recipient. A
 portfolio is findable by anyone, including a current employer, and
 publishing one is a mildly visible act. `16-career-pulse`'s
-discretion-mode handling applies: if Kenechukwu is searching quietly, that is a
+discretion-mode handling applies: if the candidate is searching quietly, that is a
 real input to whether this gets published at all, and the skill raises it
 once at first publish rather than assuming either way.
 
@@ -130,7 +130,7 @@ is `import pandas as pd` is a link the reader closes.
 **A repo needs a README that survives thirty seconds.** If the repo's
 README doesn't say what the thing is and why it exists, linking it is
 worse than not linking it. This skill flags that; it does not fix it,
-because fixing it is real work Kenechukwu has to do.
+because fixing it is real work the candidate has to do.
 
 **Link rot is checked, because the failure is silent and total.** A
 portfolio with dead links is worse than one with no links: it looks
@@ -142,12 +142,12 @@ now requires permission are all reported by URL — never silently dropped
 from the page, because a silently removed artifact means the page quietly
 gets weaker and nobody notices.
 
-**What is safe to link — the hard boundary.** Only artifacts Kenechukwu owns or
+**What is safe to link — the hard boundary.** Only artifacts the candidate owns or
 that are already public with permission. Employer-owned code, internal
 documents, anything under NDA, and anything containing a third party's
 data do not go on a public page. This is checked at add time and again at
 publish, and it is the one check in this skill that does not have a
-"Kenechukwu can override" path — the failure mode is publishing something he
+"the candidate can override" path — the failure mode is publishing something he
 didn't own, and that ends careers rather than jobs.
 
 Where the underlying work can't be shown, the `writeup` and `demo` types
@@ -160,7 +160,7 @@ this skill originates no facts (Rule 5).
 
 1. **Positioning line** — one sentence, what he does and for whom.
    Derived from `target-profile.yaml`'s current target title and
-   `content-model-overlap.md`'s framing, confirmed by Kenechukwu before it
+   `content-model-overlap.md`'s framing, confirmed by the candidate before it
    ships. This is the hardest line on the page and the one worth the most
    iteration.
 2. **Three to five work items** — from the STAR bank, selected for the
@@ -176,7 +176,7 @@ this skill originates no facts (Rule 5).
    separately at the bottom. A link sitting next to the claim it evidences
    is doing work; the same link in a "selected work" appendix is a list
    the reader skips. See "Artifact links" above.
-5. **Contact** — whatever Kenechukwu has already chosen to make public.
+5. **Contact** — whatever the candidate has already chosen to make public.
    Defaults to nothing until he says otherwise.
 6. **Last updated** — a real date. A portfolio with a stale date reads
    worse than one with no date, which is an argument for the refresh
@@ -206,7 +206,7 @@ question differs:
 
 **Role-fit outreach usually needs no separate variant** — it reuses the
 matching target-title one. Only role-creation and service pitches
-generally justify their own, and only if Kenechukwu pitches that way often
+generally justify their own, and only if the candidate pitches that way often
 enough to be worth maintaining.
 
 **Per-outreach relevance without per-outreach variants.** Rather than a
@@ -225,7 +225,7 @@ usually whether two existing ones have converged.
 Variants live in `shared/portfolio/{variant_slug}/`, each recording what
 it was built for, what it selected, and when.
 
-## Choosing what goes on the page — Kenechukwu picks
+## Choosing what goes on the page — the candidate picks
 
 This skill proposes and he adjusts. Same propose-confirm-save shape as
 everything else here, not a page he discovers after the fact.
@@ -234,7 +234,7 @@ everything else here, not a page he discovers after the fact.
 
 1. **The eligible pool** — every STAR entry, capability and artifact
    already confirmed in memory, each with a one-line summary and an id.
-   Built by scanning; Kenechukwu never types it. This is the menu, and it is
+   Built by scanning; the candidate never types it. This is the menu, and it is
    the answer to "what *could* go on a page."
 2. **Global rules** — `always_include` for the one or two flagship items
    that belong on every variant regardless of target, and
@@ -248,12 +248,12 @@ everything else here, not a page he discovers after the fact.
 
 **How the conversation goes.** On a new variant, this skill proposes a
 selection from the pool with a reason per item, ranked for that target.
-Kenechukwu adds, drops and reorders in plain language — "drop the second one,
+the candidate adds, drops and reorders in plain language — "drop the second one,
 move the payments work to the top, add the thing I did for the co-op."
 Confirmed once, written to the manifest.
 
 **A rebuild never silently re-selects.** The existing selection is the
-starting point every time. A page Kenechukwu curated should not quietly
+starting point every time. A page the candidate curated should not quietly
 rearrange itself because a new STAR entry landed.
 
 **New material is offered, never inserted.** When something enters the
@@ -264,7 +264,7 @@ variant, add it?" A question, not a diff applied on his behalf.
 ## Publishing
 
 Static HTML, one file plus assets, no build step and no framework. The
-output is readable and editable by hand, because Kenechukwu will want to edit
+output is readable and editable by hand, because the candidate will want to edit
 it by hand and a generated file he cannot touch is worse than no file.
 
 ### Where hosting is asked, and what happens if he doesn't care
@@ -352,7 +352,7 @@ now wrong.
   did not own, and it ends careers rather than jobs.
 - **It does not become a website.** One page. If the answer to a request
   is "add a blog", "add a projects section with sub-pages", or "add a
-  theme picker", the answer is that Kenechukwu should take the generated file
+  theme picker", the answer is that the candidate should take the generated file
   to a real site builder.
 - **It does not track visitors.** No analytics, no pixels, no
   link-shortener telemetry. Knowing that someone looked would be mildly
@@ -370,7 +370,7 @@ now wrong.
 - `assets/portfolio-template.html` — the page itself. Plain HTML, no
   build step, no JS, editable by hand.
 - `shared/portfolio-manifest.yaml` — the eligible pool, the global
-  include/exclude rules, and Kenechukwu's ordered selection per variant.
+  include/exclude rules, and the candidate's ordered selection per variant.
 - `shared/applications_db_schema_addendum_18.sql` — artifact registry,
   link-health checks, publish history.
 - `07-context-architect` — the STAR bank, `domain-knowledge.md`, and the

@@ -7,7 +7,7 @@ active_tier: starter
 
 tiers:
   starter:
-    daily_staging_cap: 15          # range Kenechukwu described: 10-20/day
+    daily_staging_cap: 15          # range the candidate described: 10-20/day
     description: "Default tier — enough volume for one person's active search."
 
   pro:
@@ -16,7 +16,7 @@ tiers:
 
   max:
     daily_staging_cap: 200
-    description: "Upper end Kenechukwu described. At this volume, Kenechukwu's own
+    description: "Upper end the candidate described. At this volume, the candidate's own
       approval throughput becomes the real bottleneck, not the pipeline —
       see approval_rate and approval_latency in weekly_metrics_snapshots.
       If this tier is ever offered externally, each customer still
