@@ -61,6 +61,31 @@ listed here is unwired.
 | OpenCode | 27 stage skills, registered by adding the repo to the `skills` array as a source root | `opencode.jsonc` `mcp.servers.jobhunting` | not wired | paragraph in `~/.claude/CLAUDE.md`, which OpenCode also reads |
 | Claude Code | one router skill at `~/.claude/skills/job-hunting/SKILL.md` | `settings.json` `mcpServers.jobhunting` | `settings.json` `PostToolUse` | paragraph in `~/.claude/CLAUDE.md` |
 | Codex | the same router, reached through a junction at `~/.agents/skills/job-hunting` | `codex mcp add jobhunting` | `~/.codex/hooks.json` `PostToolUse` | paragraph in `~/.codex/AGENTS.md` |
+| OpenClaw | junction at `~/.openclaw/skills/job-hunting`, exposing all 31 | `openclaw.json` `mcp.servers.jobhunting` | not wired | `TOOLS.md` and `HEARTBEAT.md` authored in the workspace |
+| Hermes Bot (`jobhunt` profile) | the global skills path, 31 SKILL.md files visible | `profiles/jobhunt/config.yaml` `mcp_servers.jobhunting` | not wired | the profile's own `SOUL.md` |
+
+Two notes on Phase 4 specifically, because both carry a responsibility the
+earlier phases did not.
+
+**The Hermes Bot profile is the only host that gets its own credentials.**
+Per the Bot Mode docs, a Bot is a Hermes profile with isolated config,
+memory, skills, credentials and chat history under
+`~/.hermes/profiles/<name>/`. `hermes profile create jobhunt --clone-from
+default` made one, and Hermes deliberately did not clone the Telegram
+channel because two gateways would fight over one bot token. That profile
+carries its own API keys, its own memory and its own cron, so it is the
+one host where the pipeline cannot reach anything the rest of the machine
+can. `hermes -p jobhunt doctor` validates the config, confirms it sees the
+31 stage skills, and reports the added MCP stdio command as clean.
+
+**Writing `HEARTBEAT.md` is writing an agent's operating manual.** The plan
+flagged this: the heartbeat agent may be more capable than the pipeline,
+so `HEARTBEAT.md` is deliberately narrow. It reconciles, lists what awaits
+a human, and hands the request over. It explicitly does not claim, commit,
+fill, or submit, and it says so in a list of things it does not authorize.
+If the file ever appears to authorize one of those, `pipeline-rules.md`
+Rule 1 wins. `TOOLS.md` carries the same boundary from the other side:
+what the pipeline does, and the four things it refuses.
 
 Two notes on how those were done, because both are choices a fork has to
 make again.
