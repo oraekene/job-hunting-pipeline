@@ -72,14 +72,14 @@ is the native habitat. Integrating with a closed consumer agent means seam D.
 | Claude Code | A B C D E | skill dir + `PostToolUse` hook + MCP | 2 |
 | Codex | A B C D E | skill dir + MCP + automation | 3 |
 | Hermes (agent) | A B C D E | already the native host, no adapter | 0 |
+| **Hermes bot (Bot Mode)** | **A B C D E** | **a dedicated Bot profile; skills + routines + bot-to-bot messaging** | **4** |
 | OpenClaw | A B C D E | plugin, authors `TOOLS.md` and `HEARTBEAT.md` | 4 |
 | Meta Muse | **B** D E | MCP Custom Connector, Streamable HTTP + OAuth | 5 |
 | ChatGPT / Dots / ChatGPT Work | B D E | MCP + scheduled task + Wallet approval class | 5 |
-| Grok Bot | D (+thin E) | message seam, submit-check gated only | 6 |
+| Grok Bot | D (+thin E) | message seam, submit-check gated only | 6, **confirmed shipping** |
 | Instinct | D | message seam, study only | not built |
 | Prism (`Mirantis/prism`) | unknown | new entrant, assess before building | not built |
 | Folk, Iris, Vellum, Miso, Martin, Caddy | B D | MCP where available | 7 |
-| **Hermes bot** | **unknown** | **blocked: distinct product, needs definition** | blocked |
 
 ## 5. Build order
 
@@ -130,11 +130,30 @@ directory existing.
 **Phase 3 — Codex and the remaining shell hosts.** Same directory shape, plus
 an automation in `AGENTS.md` for Codex.
 
-**Phase 4 — OpenClaw.** Install into the workspace, author `TOOLS.md` and
-`HEARTBEAT.md` so the host's own operating manual points at the pipeline as its
-tool layer. This is the deepest seam and only possible because the machine is
-owned. Note the responsibility that comes with it: writing `HEARTBEAT.md` means
-writing rules a more capable agent than the pipeline will follow.
+**Phase 4 — OpenClaw and Hermes Bot.** Install into the workspace, author
+`TOOLS.md` and `HEARTBEAT.md` so the host's own operating manual points at the
+pipeline as its tool layer. Note the responsibility that comes with it: writing
+`HEARTBEAT.md` means writing rules a more capable agent than the pipeline will
+follow.
+
+**Hermes Bot (Bot Mode) is a full-seam host and the cleanest isolation
+available.** Per
+[hermes-agent.nousresearch.com/docs/user-guide/bot-mode](https://hermes-agent.nousresearch.com/docs/user-guide/bot-mode),
+Bot Mode ships inside the desktop app, on by default, with no install. A Bot is
+not a new primitive: it is a Hermes profile, carrying isolated config, memory,
+skills, credentials and chat history under `~/.hermes/profiles/<name>/`. That
+makes it seam A (skills), seam C (bot routines appear in `hermes cron list` and
+are edited beside the chat), seam D (Bots message each other with `@mentions`
+and `message_agent`, and share group chats), and seam E (routines). CLI parity is
+total: `hermes -p <bot> chat` opens the same agent, so the pipeline installs into
+a Bot profile and is reachable from both the UI and the shell.
+
+The reason this row matters more than its effort suggests: a dedicated Bot
+profile is the only host in the matrix that gives the pipeline its own isolated
+credentials and memory. That is exactly the containment the Muse risk row asks
+for, on a host the user already runs, with no third-party permission model
+involved. The pipeline installs as skills into a `jobhunt` Bot, and the Bot's
+credentials are the only ones it can reach.
 
 **Phase 5 — The closed bots, over MCP where it now exists.** Meta Muse is a
 build target rather than a study target as of the 2026-11-27 connector
@@ -184,6 +203,21 @@ Decisions taken, with the reason, so they are not relitigated.
   refresh, while its October failure modes were not contradicted. Building
   against an unverified surface with known failure modes is the worst
   combination available.
+- **The message seam uses the existing Gmail account, with a filter.** The user
+  is a solo developer and asked directly. The seam needs only one labelled
+  thread type, so a filter plus an app password is sufficient and a second
+  account adds setup and a second credential to protect for no gain. The
+  consequence is accepted: the pipeline's credential can read the whole inbox,
+  not one label, so the filter is a routing rule rather than a security
+  boundary. If that later feels wrong, the change is a new address and one
+  config line.
+- **Grok Bot ships.** Confirmed. Built with the submit check as the only path.
+- **The synthetic candidate is enough.** Confirmed. The user is a solo developer
+  and Phase 8 proves the port, not the market. A real opt-in second user is a
+  later decision, not a gate.
+- **Hermes Bot is in scope at Phase 4, not blocked.** It is Bot Mode, a UI over
+  Hermes profiles, which is a full-seam host rather than an unknown surface. The
+  user's link resolved the last unknown in the matrix.
 - **Per-tool data minimisation declared in the tool description.** The pushed
   PII scrub protects the repository. It does nothing about identity in flight
   at runtime, which is where the Muse and Hermes incidents actually landed.
@@ -198,20 +232,48 @@ Decisions taken, with the reason, so they are not relitigated.
 
 ## 7. Open questions
 
-Only these remain, and each needs the user.
+One remains.
 
-1. **What is Hermes bot?** It is a distinct product from the Hermes agent. It
-   appears in neither research doc and the current refresh did not surface it,
-   so its seam set is unknown. It stays blocked rather than guessed.
-2. **Which address does the message seam own?** A new Gmail account, or the
-   existing one with a filter. This is Phase 5 and it is a real decision with
-   real consequences for what data leaves the machine.
-3. **Does the Phase 8 synthetic candidate stand in for a real second user, or
-   is a real opt-in second candidate wanted?** The synthetic one proves the port;
-   a real one proves the product.
-4. **Should the Grok Bot integration ship at all if it needs a paid seat?**
-   Documented at $120 per seat per month, with an enterprise edition existing
-   because the consumer one is not built for governance.
+1. **Prism is unassessed.** `Mirantis/prism` is a Rust, open-source alternative
+   to Grok Bot and OpenClaw that surfaced on 2026-11-30. Nothing is known about
+   its seams, its maturity, or its governance posture. It is parked until
+   someone wants it assessed, and building against it is explicitly not on the
+   path.
+
+Grok Bot shipping, the synthetic candidate, the existing Gmail account and
+Hermes Bot's seam set are all resolved, and each is recorded in the decision log
+with its reason.
+
+## 7a. What the message seam is for, and why Gmail works
+
+The message seam exists for hosts with no plugin, skill, MCP or partner surface.
+Those are Dots, Grok Bot, Instinct and the small-bot cohort. They are not
+integrated by shipping code the host loads; they are integrated the way a person
+is, over an address the host already has.
+
+Concretely, and this is the whole mechanism:
+
+1. The pipeline owns an email address and monitors one labelled thread type.
+2. A human emails a request in plain language: "app 233 needs a salary answer".
+3. The pipeline records the request, runs the relevant stage, and replies with
+   the artifact or the approval request.
+4. The human replies `approve 233` or `skip 233`.
+5. The reply is parsed into `approval.py --record`, so the database stays the
+   authority and the channel is interchangeable.
+6. Anything irreversible still passes `verify-submit-approval.py --check` first.
+
+The point is that this requires no API, no SDK, no app review and no partnership,
+which is why it reaches hosts the other four seams cannot. The cost is that the
+host has no idea the pipeline is a plugin, so it cannot vouch for it and the
+pipeline cannot register as a first-class integration.
+
+Using the existing Gmail account is acceptable because the seam only ever needs
+one thread type, so a filter and an app password are enough, and a second account
+would add a second credential to protect for no functional gain. The accepted
+trade-off is written into the decision log: the pipeline's credential can read
+the whole inbox, not one label, so the filter is a routing rule rather than a
+security boundary. Upgrading to a dedicated address later is a new address plus
+one config line, so this is reversible.
 
 ## 8. Risk register
 
@@ -219,6 +281,7 @@ Only these remain, and each needs the user.
 |---|---|---|
 | A host leaks application identity at runtime | Phases 5, 6 | per-tool minimisation; no identity leaves the machine for Muse |
 | A host acts without approval | Phase 6 | submit check is the only path; no route skips it |
+| The Gmail credential can read the whole inbox | Phase 5 | the filter is routing, not security; state it rather than imply otherwise; a dedicated address is one config line away |
 | Vendor skill edit is reverted | research lanes | documented file and line; re-apply after upgrade |
 | Partial install reads as working | every phase | `install-check.py` is the gate and fails closed |
 | Adapter duplicates pipeline logic | every phase | every tool is a wrapper over an existing script |
