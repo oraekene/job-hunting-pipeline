@@ -51,6 +51,53 @@ Claude Code, `.mcp.json` at the project root or `~/.claude.json`:
 Any other MCP host: run `python mcp-server/server.py` over stdio and speak
 JSON-RPC 2.0. That is the whole contract.
 
+## Host registration matrix
+
+What each host on this machine now has, and how it got there. Anything not
+listed here is unwired.
+
+| host | stage skills | MCP server | verification hook | instructions |
+|---|---|---|---|---|
+| OpenCode | 27 stage skills, registered by adding the repo to the `skills` array as a source root | `opencode.jsonc` `mcp.servers.jobhunting` | not wired | paragraph in `~/.claude/CLAUDE.md`, which OpenCode also reads |
+| Claude Code | one router skill at `~/.claude/skills/job-hunting/SKILL.md` | `settings.json` `mcpServers.jobhunting` | `settings.json` `PostToolUse` | paragraph in `~/.claude/CLAUDE.md` |
+| Codex | the same router, reached through a junction at `~/.agents/skills/job-hunting` | `codex mcp add jobhunting` | `~/.codex/hooks.json` `PostToolUse` | paragraph in `~/.codex/AGENTS.md` |
+
+Two notes on how those were done, because both are choices a fork has to
+make again.
+
+**One router file, not three.** The router at
+`~/.claude/skills/job-hunting/SKILL.md` is the single physical copy. Codex
+reaches it through a junction at `~/.agents/skills/job-hunting`, which
+Codex supports explicitly. OpenCode reads both directories as sources, so
+it may see the skill twice and log a duplicate; that is the cost of one
+file serving three hosts, and it is cheaper than three copies drifting.
+The alternative was 27 directories per host, which is worse.
+
+**Codex was registered with its own command, not a hand-edited file.**
+`codex mcp add jobhunting -- python <path to server.py>` lets Codex write
+its own TOML, which is right because the schema is Codex's to own. The
+same reasoning applies to the hook and skills directories: junction and
+append, never a rewrite. Every config touched was backed up first
+(`config.toml.bak-before-jobhunting-2026-12-02`,
+`hooks.json.bak-before-jobhunting-2026-12-02`,
+`settings.json.bak-before-jobhunting-2026-12-02`).
+
+## Verifying a registration
+
+Do not trust the directory. Run the tool inside the host:
+
+```
+python mcp-server/server.py --selftest
+python mcp-server/test_tools.py
+python mcp-server/test_protocol.py
+```
+
+`test_protocol.py` is the one that matters for a host: it opens a real
+stdio JSON-RPC pipe to a child process and completes `initialize`,
+`tools/list` and `tools/call`. The other two prove the tools behave; this
+one proves the server speaks the protocol at all, which is the only thing
+a host ever does.
+
 ## Tool surface
 
 Eleven tools. None of them submits an application, and no tool can be
