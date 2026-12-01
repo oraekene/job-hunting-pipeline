@@ -28,8 +28,10 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import fixture_db  # noqa: E402
 import server as srv  # noqa: E402
 
 PASS, FAIL = "  ok  ", "FAIL  "
@@ -42,38 +44,9 @@ def check(name: str, cond: bool, detail: str = "") -> None:
 
 
 def build_db(path: Path) -> None:
-    """Apply the real migration chain to an empty database.
-
-    Same ordering rule as `00-orchestrator/scripts/dry-run.py`, which got
-    this right after two independent hand-lists drifted. A derived order
-    cannot drift; a hand-listed one did, twice.
-    """
-    import re as _re
-
-    def order(name: str) -> tuple[int, int]:
-        m = _re.search(r"addendum_(\d+)\.sql$", name)
-        return (1, int(m.group(1))) if m else (0, 0)
-
-    files = [p.name for p in (ROOT / "shared").glob("*.sql")]
-    base = "applications_db_schema.sql"
-    superseded = {"applications_db_schema_addendum_3.sql"}
-    # key=order is not optional: without it the names sort as strings and
-    # addendum_10 lands before addendum_2, which makes addendum_10 write to
-    # a schema_version table addendum_7 has not created yet.
-    rest = sorted(
-        (f for f in files if f != base and f not in superseded),
-        key=order,
-    )
-    migrations = ([base] if base in files else []) + rest
-
-    for name in migrations:
-        sql = (ROOT / "shared" / name).read_text(encoding="utf-8")
-        con = sqlite3.connect(str(path))
-        try:
-            con.executescript(sql)
-            con.commit()
-        finally:
-            con.close()
+    """Apply the real migration chain. See fixture_db for why the order
+    rule matters and why a hand-listed chain is not an option."""
+    fixture_db.build(path)
     # A row to approve, shaped like a real staged application.
     con = sqlite3.connect(str(path))
     con.execute(
@@ -88,15 +61,7 @@ def build_db(path: Path) -> None:
 def seed_contact_details(db: Path) -> None:
     """Put a real-looking contact detail in the database, so a tool that
     reads it and echoes it would be caught."""
-    con = sqlite3.connect(str(db))
-    try:
-        con.execute("ALTER TABLE applications ADD COLUMN _probe_contact TEXT")
-        con.execute("UPDATE applications SET _probe_contact='probe.person@example.com' WHERE id=9001")
-        con.commit()
-    except sqlite3.OperationalError:
-        pass
-    finally:
-        con.close()
+    fixture_db.seed_contact_detail(db, 9001)
 
 
 CONTACT_SHAPES = (
