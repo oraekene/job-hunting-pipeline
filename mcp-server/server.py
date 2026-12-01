@@ -261,6 +261,52 @@ for _fn, _name, _desc in TOOLS:
     server.add_tool(_fn, name=_name, description=_desc)
 
 
+# ------------------------------------------------------- transport scoping
+# A local stdio host is trusted: it is the machine owner's own agent, and it
+# gets every tool. A network host is not, so the tools that can change state
+# or execute code are not registered on that instance at all.
+#
+# This is the boundary, and it is placed here on purpose. A middleware filter
+# can be mis-wired, forgotten, or bypassed by a future tool. A tool that was
+# never registered cannot be called: `tools/list` does not advertise it and
+# `tools/call` for it returns an error, which the protocol test proves.
+#
+# The network set is read-only by construction. `approval_record` and
+# `sweep_commit` are the two that grant or advance an application, and
+# `generate_resume` and `verify_artifacts` both shell out to scripts. None of
+# them can be reached over HTTP.
+NETWORK_TOOLS = {
+    "install_check", "approval_list", "approval_request",
+    "submit_check", "approval_queue",
+}
+
+
+def _is_network_safe(name: str) -> bool:
+    return name in NETWORK_TOOLS
+
+
+def build_server(network: bool = False) -> MCPServer:
+    """Build a server instance. `network=True` exposes only the read tools."""
+    if not network:
+        return server
+    net = MCPServer(
+        name="job-hunting",
+        title="Job-hunting pipeline (read-only)",
+        version="1.0.0",
+        instructions=(
+            "Read-only tools for the job-hunting pipeline. This instance "
+            "cannot record an approval, cannot advance an application, and "
+            "cannot run a script. Use submit_check to test whether an "
+            "application is approved. To record a decision, use the local "
+            "stdio server on the machine that owns shared/applications.db."
+        ),
+    )
+    for fn, name, desc in TOOLS:
+        if _is_network_safe(name):
+            net.add_tool(fn, name=name, description=desc)
+    return net
+
+
 # ----------------------------------------------------------------- self test
 def _selftest() -> int:
     """Offline check: the scrubber works and no submit tool exists."""
@@ -322,9 +368,38 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--selftest", action="store_true",
                     help="offline scrubber and tool-surface check; no host needed")
+    ap.add_argument("--http", action="store_true",
+                    help="serve over streamable HTTP. Read-only toolset only; "
+                         "binds to 127.0.0.1 unless --host is given")
+    ap.add_argument("--host", default="127.0.0.1",
+                    help="interface to bind for --http (default 127.0.0.1)")
+    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--path", default="/mcp")
     args = ap.parse_args()
     if args.selftest:
         sys.exit(_selftest())
+    if args.http:
+        if args.host not in ("127.0.0.1", "localhost", "::1"):
+            print(
+                f"REFUSING to bind {args.host}: this would expose the pipeline "
+                "to a network. Run it on 127.0.0.1 and put a tunnel with "
+                "authentication in front. The read-only toolset limits the "
+                "damage but does not remove the reason to bind locally.",
+                file=sys.stderr,
+            )
+            sys.exit(2)
+        print(
+            f"[job-hunting] streamable HTTP on {args.host}:{args.port}{args.path} "
+            f"with the read-only toolset ({len(NETWORK_TOOLS)} of {len(TOOLS)} tools). "
+            "No tool on this instance can record an approval, advance an "
+            "application, or run a script.",
+            file=sys.stderr,
+        )
+        build_server(network=True).run(
+            "streamable-http", host=args.host, port=args.port,
+            streamable_http_path=args.path,
+        )
+        return
     server.run("stdio")
 
 
