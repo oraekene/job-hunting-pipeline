@@ -134,7 +134,7 @@ SUBMIT_KEYWORDS = (
     "submit",
 )
 
-DB_PATH = SKILL_ROOT / "shared" / "applications.db"
+DB_PATH = Path(os.environ.get("JOB_HUNTING_DB", str(SKILL_ROOT / "shared" / "applications.db")))
 ACTIVE_APP_DIR = SKILL_ROOT / "shared" / ".active_application"
 
 
