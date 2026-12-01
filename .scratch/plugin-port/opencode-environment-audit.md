@@ -70,21 +70,54 @@ Before-and-after on one topic, same engine, same window:
 |---|---|---|
 | Reddit | 0 threads (HTTP 403) | 20 threads |
 | X | 0 posts (`ProductDisabled`) | 31 posts |
-| Web | 0 results (HTTP 402, no key) | 15 results |
+| Web | 0 results (HTTP 402, no key) | 14 results |
 | HN | 3 stories | 14 stories |
 | arXiv | 0 papers (30s timeout) | 3 papers |
 | Techmeme | 0 headlines (30s timeout) | 10 headlines |
 | Polymarket | 0 markets | 1 market |
-| YouTube | 0 videos | 0 videos |
+| YouTube | 0 videos | 4 videos |
 | Digg | 0 clusters (30s timeout) | 0 clusters (HTTP 404 upstream) |
 
-**YouTube and Digg are not fixed by settings.** Digg's API endpoint
-`https://di.gg/api/search/stories` now returns HTTP 404, so the failure is an
-upstream API change and no local timeout change helps. YouTube now finds videos
-in range but returns 0 because transcript extraction fails, which is YouTube's
-bot detection on the transcript path, not the search timeout. Raising
-`LAST30DAYS_YT_SEARCH_TIMEOUT` was worth doing regardless, because the 120s
-default was being consumed by multi-entity comparison runs.
+## YouTube was fixable, in two steps
+
+**The real cause was bot detection, not the timeout.** `yt-dlp --version` was
+2026.08.19 and every video returned "Sign in to confirm you're not a bot.
+Use --cookies-from-browser". Updating to 2026.11.23 did not clear it, and
+neither did the `web`, `ios`, `mweb` or `tv` player clients. The `android`
+player client works with no cookies and no browser read:
+
+```
+$ yt-dlp --skip-download --print "%(title)s" \
+    --extractor-args "youtube:player_client=android" \
+    "https://www.youtube.com/watch?v=ZTQ_c6Rq85o"
+Gemini's New Personal Agent Is Here (Muse Killer?)
+```
+
+So `LAST30DAYS_YT_PLAYER_CLIENT=android` is set in
+`~/.config/last30days/.env`. No cookies were read, which matters because the
+skill contract requires asking before any browser-cookie read and none was
+needed.
+
+**A second, hidden timeout then discarded the whole lane.** With transcripts
+fetching again, the run reported "YouTube timeout: youtube timed out after
+180s" and dropped every video. That 180s is `STREAM_FUTURE_TIMEOUT_SECONDS` on
+line 149 of `scripts/lib/pipeline.py`, a bare constant with no environment
+override, and it is the per-lane budget. It was raised to 420.
+
+**That edit is vendor code and will be reverted by a skill update.** Two source
+files in `~/.agents/skills/last30days/scripts/lib/` are now modified locally:
+
+- `pipeline.py` line 149, `STREAM_FUTURE_TIMEOUT_SECONDS = 420.0`
+- nothing else; the YouTube timeouts are proper env overrides and need no edit
+
+Re-apply that one-line change after any skill upgrade, or ask for an env
+override to be added upstream.
+
+## Digg is not fixable locally
+
+Digg's API endpoint `https://di.gg/api/search/stories` returns HTTP 404 and the
+CLI falls back to a local FTS5 index that has no data. That is an upstream API
+change.
 
 ## If you want OpenCode's own web search working
 
