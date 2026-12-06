@@ -65,10 +65,9 @@ def seed_contact_details(db: Path) -> None:
 
 
 CONTACT_SHAPES = (
-    "oraelosikenny@gmail.com",
-    "kenechukwu.oraelosi",
-    "+234 814 938 6184",
-    "Asaba, Nigeria",
+    "firstname.lastname@example.com",
+    "+234 800 000 0000",
+    "City, Country",
 )
 
 

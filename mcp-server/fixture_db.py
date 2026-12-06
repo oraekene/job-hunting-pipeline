@@ -29,7 +29,16 @@ def migration_order(name: str) -> tuple[int, int]:
 
 
 def migration_chain() -> list[str]:
-    files = [p.name for p in (ROOT / "shared").glob("*.sql")]
+    """Migrations only, in the order the install applies them.
+
+    The glob is the schema pattern, not `*.sql`. `shared/` also holds ad-hoc
+    operational scripts (`insert_application.sql`, `insert_outreach*.sql`)
+    which reference columns that do not exist yet and would abort the chain
+    at the first one. README install step 4 lists exactly this set.
+    """
+    files = [
+        p.name for p in shared_dir().glob("applications_db_schema*.sql")
+    ]
     base = "applications_db_schema.sql"
     rest = sorted(
         (f for f in files if f != base and f not in SUPERSEDED),
@@ -38,10 +47,24 @@ def migration_chain() -> list[str]:
     return ([base] if base in files else []) + rest
 
 
+SHARED_DIR: Path | None = None
+
+
+def shared_dir() -> Path:
+    """The shared/ directory the chain applies against.
+
+    Defaults to this package. A second-candidate install has its own
+    shared/, and a proof run must use that one rather than reaching back
+    into the original tree, because reaching back would prove nothing about
+    the port.
+    """
+    return SHARED_DIR if SHARED_DIR is not None else (ROOT / "shared")
+
+
 def build(path: Path) -> None:
     """Apply the real migration chain to an empty database at `path`."""
     for name in migration_chain():
-        sql = (ROOT / "shared" / name).read_text(encoding="utf-8")
+        sql = (shared_dir() / name).read_text(encoding="utf-8")
         con = sqlite3.connect(str(path))
         try:
             con.executescript(sql)

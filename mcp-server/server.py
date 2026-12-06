@@ -312,13 +312,17 @@ def _selftest() -> int:
     """Offline check: the scrubber works and no submit tool exists."""
     failures: list[str] = []
 
+    # Deliberately NOT this candidate's real values. The scrubber is
+    # shape-based, so the probe needs one value per shape and nothing else.
+    # Hardcoding a real address here would put it in a file that ships, and
+    # the second-candidate proof run catches exactly that.
     probes = [
-        ("oraelosikenny@gmail.com", True),
-        ("+234 814 938 6184", True),
+        ("firstname.lastname@gmail.com", True),
+        ("+234 800 000 0000", True),
         ("you@gmail.com", False),
         ("jane@company.com", False),
         ("no contact here at all", False),
-        ("Asaba, Nigeria", False),
+        ("City, Country", False),
     ]
     for sample, should_redact in probes:
         hit = REDACTED in scrub(sample)
