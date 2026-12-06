@@ -112,16 +112,33 @@ append, never a rewrite. Every config touched was backed up first
 Do not trust the directory. Run the tool inside the host:
 
 ```
-python mcp-server/server.py --selftest
-python mcp-server/test_tools.py
-python mcp-server/test_protocol.py
+python mcp-server/server.py --selftest      # scrubber + tool surface
+python mcp-server/test_tools.py             # 22 assertions, throwaway DB
+python mcp-server/test_protocol.py          # 12 assertions, real stdio pipe
+python mcp-server/test_transport.py         # 12 assertions, HTTP boundary
+python mcp-server/test_second_candidate.py  # 22 assertions, full port
 ```
 
 `test_protocol.py` is the one that matters for a host: it opens a real
 stdio JSON-RPC pipe to a child process and completes `initialize`,
-`tools/list` and `tools/call`. The other two prove the tools behave; this
-one proves the server speaks the protocol at all, which is the only thing
-a host ever does.
+`tools/list` and `tools/call`. The others prove the tools behave, the
+boundary holds, and the port works.
+
+## What Phase 8 proves, and what it does not
+
+`test_second_candidate.py` builds a whole independent install from
+`git archive HEAD` in a temp directory, writes a synthetic candidate
+record, and runs the pipeline against it end to end: install-check, the
+migration chain, a verified artifact package, a generated resume, claim
+and commit through the sweep, approval request and record, and
+submit_check. It then greps every file in the second install for the
+original candidate's identity. All 22 assertions pass, so the port works
+for a stranger.
+
+What it does not prove, stated rather than implied: that a closed bot can
+reach it. That needs a tunnel and the bot's own account, and neither
+exists yet. The transport test proves the write tools are absent on the
+network instance; it does not prove a bot is connected.
 
 ## Tool surface
 

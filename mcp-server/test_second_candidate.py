@@ -131,9 +131,16 @@ def _original_identity() -> list[str]:
             return values
         ident = data.get("identity") or {}
         contacts = ident.get("contacts") or {}
-        for key in ("name", "city", "email", "phone", "github", "website", "linkedin"):
+        for key in ("name", "city", "email", "phone"):
             v = ident.get(key) or contacts.get(key)
             if v and isinstance(v, str):
+                values.append(v.strip())
+        # Links are identifying only when they are real links. "Not currently
+        # on LinkedIn" is a placeholder that appears throughout the package
+        # and would fail the sweep on its own documentation.
+        for key in ("github", "website", "linkedin"):
+            v = contacts.get(key) or ident.get(key)
+            if isinstance(v, str) and v.startswith("http"):
                 values.append(v.strip())
         # The local part on its own is worth catching, because a leak often
         # carries the name without the whole address. The domain is not:
@@ -250,14 +257,27 @@ def main() -> int:
                 "total_keywords_found": 10, "total_possible_points": 20,
                 "earned_points": 12, "match_score_percentage": 60,
                 "match_rating": "Good", "penalty_applied": "none",
-                "penalized_score_percentage": 60, "recommendation": "Apply",
+                "penalized_score_percentage": 60,
             },
+            # The verifier reads `recommendation` from the top level, not from
+            # analysis, and requires more than 20 characters.
+            "recommendation": "Apply. The synthetic record covers the core "
+                              "backend keywords; the stated gaps are Rust, "
+                              "Kubernetes, Terraform and Kafka.",
+            # twelve of twenty points earned, so the recomputed raw really is
+            # 60. The verifier recomputes the score from the keyword list, so
+            # a declared number that disagrees with the list fails.
             "keywords": [
                 {"term": t, "category": "A", "priority_weight": 2,
                  "found_in_resume": True, "context_note": "synthetic"}
                 for t in ["Python", "TypeScript", "SQL", "PostgreSQL",
                           "Data Pipelines", "Git", "Batch Processing",
-                          "Backend", "API", "Testing"]
+                          "Backend", "API", "Testing"][:6]
+            ]
+            + [
+                {"term": t, "category": "B", "priority_weight": 2,
+                 "found_in_resume": False, "context_note": "synthetic gap"}
+                for t in ["Rust", "Kubernetes", "Terraform", "Kafka"]
             ],
         }
         (pkg / "keyword_analysis.json").write_text(json.dumps(kw), encoding="utf-8")
